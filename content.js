@@ -161,9 +161,9 @@ window.ENTRIES = [
     },
   },
   {
-    slug: 'amr', kind: 'project', title: 'Warehouse AMR', year: '2026', org: 'CDE2310 Fundamentals of System Design',
+    slug: 'amr', kind: 'project', title: 'Autonomous Mobile Robot (AMR) for modern warehouse intralogistics', year: '2026', org: 'CDE2310 Fundamentals of System Design',
     thumb: 'img/amr.png', main: ['SOLIDWORKS', 'ROS 2', '3D printing', 'System integration'],
-    short: 'A TurtleBot3 that maps a warehouse, finds its docking markers and launches payloads.',
+    short: 'Designing, implementing and validating an AMR workflow inspired by modern warehouse intralogistics, using the TurtleBot3 platform, self-designed mechanisms and ROS 2 Humble, deployed after simulation in Gazebo Fortress.',
     meta: [['Role', 'Payload mechanism & integration'], ['Period', 'Jan – Apr 2026'], ['Team', 'Group 10'], ['Stack', 'ROS 2 Humble · SOLIDWORKS']],
     model: 'turtlebot',
     metrics: [['4', 'launcher body iterations'], ['1', 'ROS 2 package for the whole stack']],
@@ -208,25 +208,6 @@ window.ENTRIES = [
     },
   },
   {
-    slug: 'oceanus', kind: 'experience', title: 'Project OceaNUS', year: '2025 – 26', org: 'Publicity Associate · NUS',
-    short: 'Sustainable infrastructure for ASEAN communities, from fundraising to building on site.',
-    desc: 'Ran publicity that raised over $5,000, then helped build solar-powered lamp posts in a village in Laos.',
-    meta: [['Role', 'Publicity Associate'], ['Period', 'Aug 2025 – Jun 2026'], ['Where', 'Singapore · Na Xath, Lao PDR']],
-    model: null, media: 'PHOTO · the solar lamp posts in Na Xath village',
-    metrics: [['$5,000+', 'raised for the trip']],
-    links: [],
-    body: [
-      `Project OceaNUS is a student-led community project started by NUS Environmental Engineering students, aiming to improve
-      living conditions in ASEAN communities with sustainable infrastructure.`,
-      `I produced the publicity and marketing for our fundraising campaigns and workshops, which raised over $5,000. On the
-      overseas trip to Na Xath village in Lao PDR, we built solar-powered lamp posts and other village infrastructure. Back home
-      we ran tree planting, mangrove clean-ups and upcycling workshops with Children's Wishing Well.`,
-      `Standing under a lamp post we had wired ourselves, in a village that had been dark at night, made sustainability feel
-      concrete in a way no lecture had.`,
-    ],
-    skills: { used: ['Photography', 'Videography', 'Content design'], gained: ['Fundraising', 'Community engagement', 'Solar installation basics'] },
-  },
-  {
     slug: 'teaching', kind: 'experience', title: 'TinkerTanker', year: '2023 – 25', org: 'Software Development Intern · Trainer',
     exp: ['TinkerTanker', 'Software Development Intern · Trainer'],
     short: 'Building classroom tools as an intern, then going back to teach Swift, micro:bit and Figma in schools.',
@@ -242,23 +223,6 @@ window.ENTRIES = [
       is the fastest way to find out you only half understand it, and students will find every edge case you missed.`,
     ],
     skills: { used: ['JavaScript', 'Apps Script'], gained: ['API integration', 'Discord bots', 'Classroom instruction', 'Public speaking'] },
-  },
-  {
-    slug: 'ming-photo', kind: 'experience', title: 'MING.PHOTO', year: '2025 –', org: 'Founder and lead photographer',
-    short: 'Turning eight years of photography into a sports and events business.',
-    desc: 'Shoot and deliver sports, corporate and event work for clients like HYROX Singapore and the Singapore Floorball League.',
-    meta: [['Role', 'Founder'], ['Period', 'Jan 2025 – now'], ['Clients', 'HYROX Singapore, Singapore Floorball League, SIA']],
-    model: null, media: 'PHOTO · your best sports frame',
-    metrics: [['300K+', 'likes across platforms'], ['8+', 'years shooting']],
-    links: [['Instagram', 'https://www.instagram.com/ming.photo/']],
-    body: [
-      `MING.PHOTO is my photography and videography business for sports, corporate work and events, from HYROX Singapore and
-      the Singapore Floorball League to the SIA Cabin Crew Games.`,
-      `Running it next to a degree forced me to build systems: how I quote, how I hand over, how I keep several clients on
-      schedule in the same week. Sport doesn't give you a second take, so I plan positions, backups and delivery before the
-      event starts. That habit of preparing for the moment you only get once carries straight into field testing.`,
-    ],
-    skills: { used: ['Lightroom', 'Photoshop', 'DaVinci Resolve'], gained: ['Client management', 'Pricing', 'Content distribution', 'AI workflow automation'] },
   },
   {
     slug: 'fkh69', kind: 'project', title: 'FKH-69 MK II', year: '2022', org: 'SAFMC 2022 · Victoria Junior College',
@@ -301,5 +265,43 @@ window.ENTRIES = [
       hardware description languages, where you describe a circuit instead of writing steps, and it changed how I think about
       what a chip is doing.`],
     skills: { used: [], gained: ['Verilog', 'FPGA basics'] },
+  },
+  {
+    slug: 'oceanus', kind: 'experience', title: 'Project OceaNUS', year: '2025 – 26', org: 'Engineering Volunteer & Publicity Associate · NUS',
+    exp: ['Project OceaNUS', 'Engineering Volunteer & Publicity Associate'],
+    short: 'Sustainable infrastructure for ASEAN communities, from fundraising to building on site.',
+    desc: 'Ran publicity that raised over $5,000, then helped build sustainable infrastructure and solar-powered lamp posts in a village in Laos.',
+    meta: [['Role', 'Engineering Volunteer & Publicity Associate'], ['Period', 'Aug 2025 – Jun 2026'], ['Where', 'Singapore · Na Xath, Lao PDR']],
+    model: null, media: 'PHOTO · the solar lamp posts in Na Xath village',
+    metrics: [['$5,000+', 'raised for the trip']],
+    links: [],
+    body: [
+      `Project OceaNUS is a student-led community project started by NUS Environmental Engineering students, aiming to improve
+      living conditions in ASEAN communities with sustainable infrastructure.`,
+      `I was both an engineering volunteer and a publicity associate. I produced the publicity for our fundraising campaigns and
+      workshops, which raised over $5,000. On the overseas trip to Na Xath village in Lao PDR, we built sustainable infrastructure
+      and solar-powered lamp posts. Back home
+      we ran tree planting, mangrove clean-ups and upcycling workshops with Children's Wishing Well.`,
+      `Standing under a lamp post we had wired ourselves, in a village that had been dark at night, made sustainability feel
+      concrete in a way no lecture had.`,
+    ],
+    skills: { used: ['Photography', 'Videography', 'Content design'], gained: ['Fundraising', 'Community engagement', 'Solar installation basics'] },
+  },
+  {
+    slug: 'ming-photo', kind: 'experience', title: 'MING.PHOTO', year: '2025 –', org: 'Founder and lead photographer',
+    short: 'Turning eight years of photography into a sports and events business.',
+    desc: 'Shoot and deliver sports, corporate and event work for clients like HYROX Singapore and the Singapore Floorball League.',
+    meta: [['Role', 'Founder'], ['Period', 'Jan 2025 – now'], ['Clients', 'HYROX Singapore, Singapore Floorball League, SIA']],
+    model: null, media: 'PHOTO · your best sports frame',
+    metrics: [['300K+', 'likes across platforms'], ['8+', 'years shooting']],
+    links: [['Instagram', 'https://www.instagram.com/ming.photo/']],
+    body: [
+      `MING.PHOTO is my photography and videography business for sports, corporate work and events, from HYROX Singapore and
+      the Singapore Floorball League to the SIA Cabin Crew Games.`,
+      `Running it next to a degree forced me to build systems: how I quote, how I hand over, how I keep several clients on
+      schedule in the same week. Sport doesn't give you a second take, so I plan positions, backups and delivery before the
+      event starts. That habit of preparing for the moment you only get once carries straight into field testing.`,
+    ],
+    skills: { used: ['Lightroom', 'Photoshop', 'DaVinci Resolve'], gained: ['Client management', 'Pricing', 'Content distribution', 'AI workflow automation'] },
   },
 ];
