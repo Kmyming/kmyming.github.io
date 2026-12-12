@@ -208,23 +208,6 @@ window.ENTRIES = [
     },
   },
   {
-    slug: 'ming-photo', kind: 'experience', title: 'MING.PHOTO', year: '2025 –', org: 'Founder and lead photographer',
-    short: 'Turning eight years of photography into a sports and events business.',
-    desc: 'Shoot and deliver sports, corporate and event work for clients like HYROX Singapore and the Singapore Floorball League.',
-    meta: [['Role', 'Founder'], ['Period', 'Jan 2025 – now'], ['Clients', 'HYROX Singapore, Singapore Floorball League, SIA']],
-    model: null, media: 'PHOTO · your best sports frame',
-    metrics: [['300K+', 'likes across platforms'], ['8+', 'years shooting']],
-    links: [['Instagram', 'https://www.instagram.com/ming.photo/']],
-    body: [
-      `MING.PHOTO is my photography and videography business for sports, corporate work and events, from HYROX Singapore and
-      the Singapore Floorball League to the SIA Cabin Crew Games.`,
-      `Running it next to a degree forced me to build systems: how I quote, how I hand over, how I keep several clients on
-      schedule in the same week. Sport doesn't give you a second take, so I plan positions, backups and delivery before the
-      event starts. That habit of preparing for the moment you only get once carries straight into field testing.`,
-    ],
-    skills: { used: ['Lightroom', 'Photoshop', 'DaVinci Resolve'], gained: ['Client management', 'Pricing', 'Content distribution', 'AI workflow automation'] },
-  },
-  {
     slug: 'oceanus', kind: 'experience', title: 'Project OceaNUS', year: '2025 – 26', org: 'Publicity Associate · NUS',
     short: 'Sustainable infrastructure for ASEAN communities, from fundraising to building on site.',
     desc: 'Ran publicity that raised over $5,000, then helped build solar-powered lamp posts in a village in Laos.',
@@ -244,38 +227,38 @@ window.ENTRIES = [
     skills: { used: ['Photography', 'Videography', 'Content design'], gained: ['Fundraising', 'Community engagement', 'Solar installation basics'] },
   },
   {
-    slug: 'teaching', kind: 'experience', title: 'Teaching & facilitation', year: '2023 – 25', org: 'TinkerTanker · Acorn Training',
-    short: 'Building classroom tools, then teaching Swift, micro:bit and Figma in schools.',
-    desc: 'Automated proposals and built a class submission tracker, then taught Swift, micro:bit and Figma across schools.',
-    meta: [['Roles', 'Software intern, then trainer'], ['Period', 'Feb 2023 · Feb – Jul 2025']],
+    slug: 'teaching', kind: 'experience', title: 'TinkerTanker', year: '2023 – 25', org: 'Software Development Intern · Trainer',
+    exp: ['TinkerTanker', 'Software Development Intern · Trainer'],
+    short: 'Building classroom tools as an intern, then going back to teach Swift, micro:bit and Figma in schools.',
+    desc: 'Automated proposal writing and built a class submission tracker, then returned to teach Swift, micro:bit and Figma across several schools.',
+    meta: [['Roles', 'Software Development Intern, then Trainer'], ['Period', 'Feb 2023 · Feb – Jul 2025']],
     model: null, media: 'PHOTO · a micro:bit or Swift class',
     metrics: [],
     links: [],
     body: [
-      `As a software intern at TinkerTanker in 2023, I automated proposal writing with Google Workspace add-ons and built a class
-      submission tracker on the Mastodon API with Discord bots.`,
-      `In 2025 I went back as a trainer and taught Swift, micro:bit and Figma across schools, while facilitating youth leadership
-      programmes with Acorn Training. Explaining something to a class of twelve-year-olds is the fastest way to find out you only
-      half understand it, and they will find every edge case you missed.`,
+      `As a software development intern at TinkerTanker in 2023, I automated proposal writing with Google Workspace add-ons and built
+      a class submission tracker on the Mastodon API with Discord bots.`,
+      `In 2025 I went back as a trainer and taught Swift, micro:bit and Figma across several schools. Explaining something to a class
+      is the fastest way to find out you only half understand it, and students will find every edge case you missed.`,
     ],
-    skills: { used: ['JavaScript', 'Apps Script'], gained: ['API integration', 'Discord bots', 'Classroom instruction', 'Public speaking', 'Facilitation'] },
+    skills: { used: ['JavaScript', 'Apps Script'], gained: ['API integration', 'Discord bots', 'Classroom instruction', 'Public speaking'] },
   },
   {
-    slug: 'saf', kind: 'experience', title: 'Training coordinator', year: '2023 – 25', org: 'Singapore Army · HQ BMTC',
-    short: 'Planning training and resources for School 2 companies.',
-    desc: 'Planned training and resources for School 2 companies and helped run visits by the PM and the Chief of Defence Force.',
-    meta: [['Role', '3SG, Training Coordination & Resource Supervisor'], ['Period', 'Dec 2023 – Jan 2025']],
-    model: null, media: null,
-    metrics: [],
-    links: [],
+    slug: 'ming-photo', kind: 'experience', title: 'MING.PHOTO', year: '2025 –', org: 'Founder and lead photographer',
+    short: 'Turning eight years of photography into a sports and events business.',
+    desc: 'Shoot and deliver sports, corporate and event work for clients like HYROX Singapore and the Singapore Floorball League.',
+    meta: [['Role', 'Founder'], ['Period', 'Jan 2025 – now'], ['Clients', 'HYROX Singapore, Singapore Floorball League, SIA']],
+    model: null, media: 'PHOTO · your best sports frame',
+    metrics: [['300K+', 'likes across platforms'], ['8+', 'years shooting']],
+    links: [['Instagram', 'https://www.instagram.com/ming.photo/']],
     body: [
-      `I planned training and managed resources for School 2's companies, coordinated with partners like Singapore Discovery
-      Centre and SingLife, and helped run visits by the Prime Minister and the Chief of Defence Force. I received the
-      Commanding Officer Coin for the work.`,
-      `Plans meet reality at 0600 every morning. Running training for whole companies of recruits taught me to build slack into
-      every schedule and to tell the people affected early, which matters just as much on an engineering project.`,
+      `MING.PHOTO is my photography and videography business for sports, corporate work and events, from HYROX Singapore and
+      the Singapore Floorball League to the SIA Cabin Crew Games.`,
+      `Running it next to a degree forced me to build systems: how I quote, how I hand over, how I keep several clients on
+      schedule in the same week. Sport doesn't give you a second take, so I plan positions, backups and delivery before the
+      event starts. That habit of preparing for the moment you only get once carries straight into field testing.`,
     ],
-    skills: { used: [], gained: ['Planning', 'Stakeholder coordination', 'Team leadership'] },
+    skills: { used: ['Lightroom', 'Photoshop', 'DaVinci Resolve'], gained: ['Client management', 'Pricing', 'Content distribution', 'AI workflow automation'] },
   },
   {
     slug: 'fkh69', kind: 'project', title: 'FKH-69 MK II', year: '2022', org: 'SAFMC 2022 · Victoria Junior College',

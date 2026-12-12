@@ -148,7 +148,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=4"></script>
+<script src="content.js?v=5"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -218,7 +218,7 @@ const nodeKey = (re, fallback) => o => { let n = o; while (n && !re.test(n.name 
 let _bb2 = null, _tb = null;
 const loadBeachBoy2 = () => _bb2 ||= loadGLB('models/beachboy.glb?v=2').then(s => partsFromScene(s, o => { let n = o; while (n && !/__m\d+/.test(n.name || '')) n = n.parent; return SUB_OF((n ? n.name : o.name).split('__')[0]); }));
 const TB_NAME = {base: 'TurtleBot3 base', launcher: 'Launcher & magazine', camera: 'Camera mount'};
-const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb?v=2').then(s => {
+const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb?v=3').then(s => {
   s.rotation.x = Math.PI;  // SOLIDWORKS export comes out upside down
   const key = nodeKey(/^(base|launcher|helix|camera)$/, 'base');
   const r = partsFromScene(s, o => { const k = key(o); return k === 'helix' ? 'launcher' : k; });  // export's 'helix' node is only the payload ball
@@ -319,8 +319,8 @@ const Hero = {
     this.vh = Math.tan(T.MathUtils.degToRad(15)) * 10; this.vw = this.vh * this.cam.aspect;
     const land = this.cam.aspect > 1.05, vw = this.vw, vh = this.vh;
     this.L = land
-      ? {land, line: [[-0.66, 0], [0, 0], [0.66, 0]], lineR: Math.min(0.34 * vw, 0.62 * vh), rx: 0.8, ry: 0.76, floatR: 0.23 * vh}
-      : {land, line: [[0, 0.62], [0, 0], [0, -0.62]], lineR: Math.min(0.32 * vh, 0.86 * vw), rx: 0.68, ry: 0.74, floatR: 0.24 * vw};
+      ? {land, line: [[-0.76, 0], [0, 0], [0.76, 0]], R: {bb: Math.min(0.75 * vw, 1.12 * vh), tb: Math.min(0.24 * vw, 0.5 * vh), spot: Math.min(0.24 * vw, 0.5 * vh)}, rx: 0.8, ry: 0.76, floatR: 0.23 * vh}
+      : {land, line: [[0, 0.66], [0, 0], [0, -0.66]], R: {bb: Math.min(1.15 * vw, 0.5 * vh), tb: Math.min(0.28 * vh, 0.8 * vw), spot: Math.min(0.28 * vh, 0.8 * vw)}, rx: 0.68, ry: 0.74, floatR: 0.24 * vw};  // BeachBoy leads, near title width
     this.drawTitle();
   },
   drawTitle() {
@@ -350,7 +350,7 @@ const Hero = {
     const k = ct < 4.5 ? 0 : ct < 6.3 ? ease((ct - 4.5) / 1.8) : ct < 13 ? 1 : ct < 14.8 ? 1 - ease((ct - 13) / 1.8) : 0;
     const {L, vw, vh, q, v} = H, n = RING.length;
     for (const it of H.items) {
-      const g = H.groups[it.g], lp = L.line[g.line], S = L.lineR / g.radius * (it.spot ? 0.95 : 1);
+      const g = H.groups[it.g], lp = L.line[g.line], S = L.R[it.g] / g.radius;
       const bob = Math.sin(t * 0.7 + g.line * 2) * 0.03 * vh;
       // assembled: whole robot turning slowly at its place in the line
       q.e.set(it.spot ? 0.12 : 0.3, t * 0.3 + g.line * 2.1, 0, 'YXZ'); q.a.setFromEuler(q.e);
