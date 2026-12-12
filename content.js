@@ -271,7 +271,7 @@ window.ENTRIES = [
     slug: 'oceanus', kind: 'experience', title: 'Project OceaNUS', year: '2025 – 26', org: 'Engineering Volunteer & Publicity Associate · NUS',
     exp: ['Project OceaNUS', 'Engineering Volunteer & Publicity Associate'],
     short: 'Sustainable infrastructure for ASEAN communities, from fundraising to building on site.',
-    desc: 'Ran publicity campaigns fundraising over $5000, and helped build sustainable infrastructure & solar-power lamp posts in Na Xath Village, Laos.',
+    desc: 'Ran publicity campaigns fundraising over $5,000, and helped build sustainable infrastructure & solar-powered lamp posts in Na Xath Village, Laos.',
     meta: [['Role', 'Engineering Volunteer & Publicity Associate'], ['Period', 'Aug 2025 – Jun 2026'], ['Where', 'Singapore · Na Xath, Lao PDR']],
     model: null, media: 'PHOTO · the solar lamp posts in Na Xath village',
     metrics: [['$5,000+', 'raised for the trip']],
