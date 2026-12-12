@@ -35,7 +35,8 @@ code{font-family:'JetBrains Mono',monospace;font-size:.88em}
 #hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ink);color:var(--paper)}
 #hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;padding:0 var(--pad)}
-.hero-copy h1{margin:0;font-weight:800;font-size:clamp(58px,15.5vw,230px);line-height:.86;letter-spacing:-.045em;mix-blend-mode:difference;color:#f5f3ee}
+.hero-copy h1{margin:0;font-weight:800;font-size:clamp(58px,15.5vw,230px);line-height:.86;letter-spacing:-.045em;color:#f5f3ee}
+#hero.gl .hero-copy h1{color:transparent}  /* title is drawn in WebGL so it inverts over the models */
 .hero-copy .sub{margin-top:22px;mix-blend-mode:difference;color:#f5f3ee}
 .hero-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
 .hero-foot .cap{max-width:60%;line-height:1.7}
@@ -61,6 +62,8 @@ section.block{padding:clamp(64px,10vw,130px) var(--pad);border-top:1px solid var
 @media(max-width:600px){.cards{grid-template-columns:1fr}}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:10px}
 .thumb{aspect-ratio:4/3;background:#1b1b19;border:1px solid var(--border);overflow:hidden}
+.thumb.live{background:transparent;border:0;pointer-events:none}
+.thumb.live canvas{width:100%;height:100%;display:block}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .card:hover .thumb img{transform:scale(1.04)}
 .cmeta{display:flex;justify-content:space-between;margin-top:6px}
@@ -145,7 +148,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js"></script>
+<script src="content.js?v=4"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -280,7 +283,7 @@ const Hero = {
     const tbTones = {base: 0x9c9789, launcher: 0xf5f3ee, camera: 0xc6c2b6};
     try {
       const [bb, tb, spot] = await Promise.all([loadBeachBoy2(), loadTurtle(), makeSpot(n => /body/.test(n) ? 0xe9e5da : /lower/.test(n) ? 0x8a867b : 0xc6c2b6)]);
-      this.groups = {bb: {radius: bb.radius, line: 0}, tb: {radius: tb.radius, line: 1}, spot: {radius: spot.radius, line: 2}};
+      this.groups = {tb: {radius: tb.radius, line: 0}, bb: {radius: bb.radius, line: 1}, spot: {radius: spot.radius, line: 2}};
       for (const [k, p] of Object.entries(bb.parts)) {
         const m = new T.Mesh(p.geo, mat(tones[k] || 0xdddddd)); this.root.add(m);
         this.items.push({m, k, g: 'bb', centre: p.centre, radius: p.radius});
@@ -293,6 +296,14 @@ const Hero = {
       this.items.forEach((it, i) => { it.spin = (i % 2 ? -1 : 1) * (0.22 + 0.05 * (i % 4)); it.ph = i * 1.7; it.tilt = 0.3 + 0.08 * (i % 3); it.slot = RING.indexOf(it.k); });
       $('#heroLoading').remove();
     } catch (e) { $('#heroLoading').textContent = 'Could not load CAD (' + e.message + ')'; return; }
+    // title as a full-screen quad with exclusion blending: white text inverts whatever is behind it
+    this.tc = document.createElement('canvas'); this.tex = new T.CanvasTexture(this.tc);
+    this.tScene = new T.Scene(); this.tCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    this.tScene.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({uniforms: {map: {value: this.tex}}, depthTest: false, depthWrite: false, transparent: true,
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: 'uniform sampler2D map; varying vec2 vUv; void main(){ gl_FragColor = vec4(vec3(texture2D(map, vUv).r), 1.0); }',
+      blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.OneMinusDstColorFactor, blendDst: T.OneMinusSrcColorFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor})));
+    if (document.fonts) document.fonts.ready.then(() => this.drawTitle());
     this.t0 = performance.now();
     this.q = {a: new T.Quaternion(), f: new T.Quaternion(), e: new T.Euler()}; this.v = {a: new T.Vector3(), f: new T.Vector3()};
     window.addEventListener('resize', () => this.resize()); this.resize();
@@ -307,8 +318,24 @@ const Hero = {
     this.vh = Math.tan(T.MathUtils.degToRad(15)) * 10; this.vw = this.vh * this.cam.aspect;
     const land = this.cam.aspect > 1.05, vw = this.vw, vh = this.vh;
     this.L = land
-      ? {land, line: [[-0.64, 0], [0, 0], [0.64, 0]], lineR: Math.min(0.27 * vw, 0.5 * vh), rx: 0.8, ry: 0.78, floatR: 0.17 * vh}
-      : {land, line: [[0, 0.6], [0, 0], [0, -0.6]], lineR: Math.min(0.26 * vh, 0.66 * vw), rx: 0.68, ry: 0.7, floatR: 0.2 * vw};
+      ? {land, line: [[-0.66, 0], [0, 0], [0.66, 0]], lineR: Math.min(0.34 * vw, 0.62 * vh), rx: 0.8, ry: 0.76, floatR: 0.23 * vh}
+      : {land, line: [[0, 0.62], [0, 0], [0, -0.62]], lineR: Math.min(0.32 * vh, 0.86 * vw), rx: 0.68, ry: 0.74, floatR: 0.24 * vw};
+    this.drawTitle();
+  },
+  drawTitle() {
+    if (!this.tc) return;
+    const c = this.r.domElement, W = c.width, Hh = c.height, dpr = W / Math.max(1, c.clientWidth), h1 = $('.hero-copy h1');
+    this.tc.width = W; this.tc.height = Hh;
+    const x = this.tc.getContext('2d'), hr = $('#hero').getBoundingClientRect(), rr = h1.getBoundingClientRect();
+    const fs = parseFloat(getComputedStyle(h1).fontSize) * dpr, lh = fs * 0.86, ls = -0.045 * fs;
+    x.fillStyle = '#000'; x.fillRect(0, 0, W, Hh); x.fillStyle = '#fff';
+    x.font = `800 ${fs}px Archivo, 'Helvetica Neue', Arial, sans-serif`; x.textBaseline = 'middle';
+    const top = (rr.top - hr.top) * dpr, cx = (rr.left - hr.left + rr.width / 2) * dpr;
+    ['KOW', 'MING YUAN'].forEach((line, i) => {
+      const ws = [...line].map(ch => x.measureText(ch).width), w = ws.reduce((a, b) => a + b, 0) + ls * (ws.length - 1);
+      let px = cx - w / 2; [...line].forEach((ch, j) => { x.fillText(ch, px, top + lh * (i + 0.5)); px += ws[j] + ls; });
+    });
+    this.tex.needsUpdate = true; $('#hero').classList.add('gl');
   },
   loop() {
     const want = this.visible && !document.hidden && ['home','contact'].includes(route().name);
@@ -332,13 +359,14 @@ const Hero = {
       const ang = -Math.PI / 2 + it.slot * 2 * Math.PI / n, big = it.spot || it.k === 'tb_base' || it.k === 'carrier';
       v.f.set(Math.cos(ang) * L.rx * vw, Math.sin(ang) * L.ry * vh + Math.sin(t * 0.7 + it.ph) * 0.04 * vh, 0);
       q.e.set(it.spot ? 0.12 : it.tilt * Math.sin(t * 0.3 + it.ph), t * it.spin + it.ph, 0, 'YXZ'); q.f.setFromEuler(q.e);
-      const fR = L.floatR * (big ? 1.35 : 1), sf = it.spot ? fR / it.radius : Math.min(fR / it.radius, S * 2.6);
+      const fR = L.floatR * (big ? (L.land ? 1.35 : 1.2) : 1), sf = it.spot ? fR / it.radius : Math.min(fR / it.radius, S * 2.6);
       it.m.position.lerpVectors(v.a, v.f, k);
       it.m.quaternion.slerpQuaternions(q.a, q.f, k);
       it.m.scale.setScalar(S + (sf - S) * k);
       if (it.spot) poseSpot(it.spot, t, 1);
     }
     H.r.render(H.scene, H.cam);
+    if (H.tScene) { H.r.autoClear = false; H.r.render(H.tScene, H.tCam); H.r.autoClear = true; }
     requestAnimationFrame(H.frame);
   },
 };
@@ -354,11 +382,11 @@ class Viewer {
   async init() {
     const c = document.createElement('canvas'); this.el.prepend(c);
     try { this.r = makeRenderer(c, this.bg); } catch (e) { const h = this.el.querySelector('.hint'); if (h) h.textContent = '3D unavailable'; return; }
-    this.scene = new T.Scene(); lightScene(this.scene, this.r, this.bg === 0x1b1b19 ? 0.55 : 0.45);
+    this.scene = new T.Scene(); lightScene(this.scene, this.r, this.bg < 0x808080 ? 0.55 : 0.45);
     this.cam = new T.PerspectiveCamera(28, 1, 0.01, 100);
     this.root = new T.Group(); this.scene.add(this.root);
     this.parts = [];
-    const dark = this.bg === 0x1b1b19, tone = dark ? [0xe9e5da, 0xc6c2b6, 0xf5f3ee, 0x9c9789, 0xd8d3c6] : [0x2b2a27, 0x55534d, 0x6e6b64, 0x8a867b, 0x3d3b37];
+    const dark = this.bg < 0x808080, tone = dark ? [0xe9e5da, 0xc6c2b6, 0xf5f3ee, 0x9c9789, 0xd8d3c6] : [0x2b2a27, 0x55534d, 0x6e6b64, 0x8a867b, 0x3d3b37];
     if (this.kind === 'spot') {
       this.spot = await makeSpot(n => /body/.test(n) ? tone[dark ? 0 : 1] : /lower/.test(n) ? tone[3] : tone[dark ? 1 : 0]);
       this.root.add(this.spot.obj); this.radius = this.spot.radius * 0.95;
@@ -406,10 +434,10 @@ class Viewer {
     if (Math.abs(this.cam.far - d * 4) > d) { this.cam.near = d / 100; this.cam.far = d * 4; this.cam.updateProjectionMatrix(); }
     this.r.render(this.scene, this.cam);
   }
-  tick = () => { if (!this.alive) return; if (!RENDER) this.draw(); requestAnimationFrame(this.tick); };
-  dispose() { this.alive = false; this.ro && this.ro.disconnect(); this.parts.forEach(p => p.m.material.dispose()); this.r && (this.r.dispose(), this.r.forceContextLoss && this.r.forceContextLoss()); }
+  tick = () => { if (!this.alive) return; if (!RENDER && !this.paused) this.draw(); requestAnimationFrame(this.tick); };
+  dispose() { this.alive = false; this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); this.parts.forEach(p => p.m.material.dispose()); this.r && (this.r.dispose(), this.r.forceContextLoss && this.r.forceContextLoss()); }
 }
-let viewer = null;
+let viewer = null, cardViewers = [];
 
 /* ---------------- pages ---------------- */
 const route = () => { const h = location.hash.replace(/^#\/?/, '').split('/'); return h[0] === 'work' && h[1] ? {name: 'detail', slug: h[1]} : {name: h[0] || 'home', filter: decodeURIComponent(h[1] || '')}; };
@@ -418,7 +446,7 @@ const short = e => e.card || e.title;
 const rowHTML = (e, i) => `<a class="row" href="#/work/${e.slug}"><span class="mono muted">${pad2(i + 1)}</span>
   <div><h3>${esc(short(e))}</h3><p>${esc(e.short)}</p></div><span class="tags mono muted">${e.year}<br>${kindOf(e)}</span></a>`;
 const cardHTML = e => `<a class="card" href="#/work/${e.slug}">
-  <div class="thumb"><img src="${e.thumb}" alt="${esc(short(e))}" loading="lazy"></div>
+  ${e.model ? `<div class="thumb live" data-model="${e.model}" role="img" aria-label="${esc(short(e))} CAD model"></div>` : `<div class="thumb"><img src="${e.thumb}" alt="${esc(short(e))}" loading="lazy"></div>`}
   <div class="mono muted cmeta"><span>${kindOf(e)}</span><span>${e.year}</span></div>
   <h3 class="${short(e).length > 26 ? 'long' : ''}">${esc(short(e))}</h3><p>${esc(e.short)}</p>
   <div class="chips">${e.main.map(k => `<span class="chip mono">${esc(k)}</span>`).join('')}</div></a>`;
@@ -484,14 +512,19 @@ const footHTML = () => `<footer class="mono muted"><span>© 2026 Kow Ming Yuan</
 function render() {
   const r = route();
   if (viewer) { viewer.dispose(); viewer = null; }
+  cardViewers.forEach(v => v.dispose()); cardViewers = [];
   const home = r.name === 'home' || r.name === 'contact';
   document.body.dataset.theme = home ? 'dark' : 'light';
   $('meta[name=theme-color]').content = home ? '#111110' : '#f5f3ee';
   $('#hero').style.display = home ? '' : 'none';
   $('#app').innerHTML = (pages[r.name] || pages.home)(r);
   document.querySelectorAll('.navlinks a').forEach(a => a.classList.toggle('on', a.dataset.r === r.name || (a.dataset.r === 'work' && r.name === 'detail')));
-  if (home) { Hero.start(); Hero.loop(); } else Hero.loop();
+  if (home) { if (Hero.r && Hero.groups) Hero.resize(); Hero.start(); Hero.loop(); } else Hero.loop();
   if (r.name === 'contact') $('#contact').scrollIntoView(); else window.scrollTo(0, 0);
+  document.querySelectorAll('.thumb.live').forEach(el => {
+    const cv = new Viewer(el, el.dataset.model, 0x111110); cv.idle = 99; cv.zoom = el.dataset.model === 'beachboy' ? 0.74 : 0.92; cardViewers.push(cv);
+    cv.io = new IntersectionObserver(([en]) => cv.paused = !en.isIntersecting); cv.io.observe(el);
+  });
   const v = $('#viewer');
   if (v) {
     const e = E.find(x => x.slug === r.slug); viewer = new Viewer(v, e.model);
