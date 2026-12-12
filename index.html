@@ -166,8 +166,10 @@ const EXPLODE = {conveyor:[0.42,0.16,0], drum:[0,0.36,0], tray:[-0.52,0.02,0], c
 
 function cleanGeo(g) {
   const out = new T.BufferGeometry();
-  out.setAttribute('position', g.getAttribute('position').clone());  // clone: instanced meshes share buffers
-  if (g.getAttribute('normal')) out.setAttribute('normal', g.getAttribute('normal').clone());
+  // copy to float32: models are quantised (int16/int8) and instanced meshes share buffers
+  const f32 = a => { const o = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { o[i * 3] = a.getX(i); o[i * 3 + 1] = a.getY(i); o[i * 3 + 2] = a.getZ(i); } return new T.BufferAttribute(o, 3); };
+  out.setAttribute('position', f32(g.getAttribute('position')));
+  if (g.getAttribute('normal')) out.setAttribute('normal', f32(g.getAttribute('normal')));
   if (g.index) out.setIndex(g.index.clone());
   if (!out.getAttribute('normal')) out.computeVertexNormals();
   return out;
@@ -214,20 +216,19 @@ function partsFromScene(scene, keyOf) {
 }
 const nodeKey = (re, fallback) => o => { let n = o; while (n && !re.test(n.name || '')) n = n.parent; return n ? n.name : fallback; };
 let _bb2 = null, _tb = null;
-const loadBeachBoy2 = () => _bb2 ||= loadGLB('models/beachboy.glb').then(s => partsFromScene(s, o => { let n = o; while (n && !/__m\d+/.test(n.name || '')) n = n.parent; return SUB_OF((n ? n.name : o.name).split('__')[0]); }));
+const loadBeachBoy2 = () => _bb2 ||= loadGLB('models/beachboy.glb?v=2').then(s => partsFromScene(s, o => { let n = o; while (n && !/__m\d+/.test(n.name || '')) n = n.parent; return SUB_OF((n ? n.name : o.name).split('__')[0]); }));
 const TB_NAME = {base: 'TurtleBot3 base', launcher: 'Launcher & magazine', camera: 'Camera mount'};
-const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb').then(s => {
+const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb?v=2').then(s => {
   s.rotation.x = Math.PI;  // SOLIDWORKS export comes out upside down
   const key = nodeKey(/^(base|launcher|helix|camera)$/, 'base');
   const r = partsFromScene(s, o => { const k = key(o); return k === 'helix' ? 'launcher' : k; });  // export's 'helix' node is only the payload ball
-  for (const p of Object.values(r.parts)) { p.geo = window.BGU.toCreasedNormals(p.geo, 0.6); p.geo.computeBoundingSphere(); }
   for (const [k, p] of Object.entries(r.parts)) p.ex = k === 'base' ? new T.Vector3() : p.centre.clone().setY(Math.max(p.centre.y, 0)).normalize().multiplyScalar(r.radius * 0.55);
   return r;
 });
 /* Spot: articulated clone, posed by setting hip_y / knee joints (URDF frames, legs straight at zero) */
 const LEGS = ['front_left', 'front_right', 'rear_left', 'rear_right'];
 async function makeSpot(tone) {
-  const src = await loadGLB('models/spot.glb'), s = src.clone(true), J = {};
+  const src = await loadGLB('models/spot.glb?v=2'), s = src.clone(true), J = {};
   s.traverse(o => { if (o.isMesh) { if (!o.geometry.getAttribute('normal')) o.geometry.computeVertexNormals(); o.material = mat(tone(o.name)); } J[o.name] = o; });
   const spot = {obj: new T.Group(), J, legs: {}};
   LEGS.forEach(p => spot.legs[p] = {hy: J[p + '_hipy'], kn: J[p + '_knee'], hx: J[p + '_hipx'], meshes: [J[p + '_hip'], J[p + '_upper'], J[p + '_lower']]});
