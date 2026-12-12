@@ -148,7 +148,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=6"></script>
+<script src="content.js?v=7"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -462,7 +462,7 @@ const pages = {
     <section class="block"><div class="label mono muted"><span>Selected work</span><a href="#/work">All work →</a></div>
       <div class="cards">${sel.map(cardHTML).join('')}</div></section>
     <section class="block"><div class="label mono muted"><span>Experience</span></div>
-      <div class="rows">${E.filter(e => e.kind === 'experience').map((e, i) => `<a class="row" href="#/work/${e.slug}"><span class="mono muted">${pad2(i+1)}</span><div><h3 style="font-size:clamp(22px,3.2vw,40px)">${esc(e.exp ? e.exp[0] : short(e))}</h3><p><span style="color:var(--fg)">${esc(e.exp ? e.exp[1] : e.org || '')}</span><br>${esc(e.exp ? e.title : e.desc || e.short)}</p></div><span class="tags mono muted">${e.year}</span></a>`).join('')}</div></section>
+      <div class="rows">${E.filter(e => e.kind === 'experience').map((e, i) => `<a class="row" href="#/work/${e.slug}"><span class="mono muted">${pad2(i+1)}</span><div><h3 style="font-size:clamp(22px,3.2vw,40px)">${esc(e.exp ? e.exp[0] : short(e))}</h3><p><span style="color:var(--fg)">${esc(e.exp ? e.exp[1] : e.org || '')}</span><br>${esc(e.exp && e.exp[2] || e.desc || e.short)}</p></div><span class="tags mono muted">${e.year}</span></a>`).join('')}</div></section>
     ${contactHTML()}`;
   },
   work(r) {
