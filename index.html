@@ -27,7 +27,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.88em}
 /* skills marquee */
 .marquee{overflow:hidden;border-top:1px solid var(--border);padding:clamp(18px,2.6vw,30px) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;width:max-content;animation:mq 55s linear infinite}
-.track span{font-size:clamp(22px,3.2vw,42px);font-weight:800;letter-spacing:-.03em;white-space:nowrap;padding-right:clamp(22px,3vw,40px)}
+.track span{text-transform:uppercase;font-size:clamp(22px,3.2vw,42px);font-weight:800;letter-spacing:-.03em;white-space:nowrap;padding-right:clamp(22px,3vw,40px)}
 .track span::after{content:'\2726';font-size:.42em;vertical-align:middle;margin-left:clamp(22px,3vw,40px);color:var(--muted)}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.track{animation-duration:160s}}
@@ -433,7 +433,7 @@ const pages = {
     <section class="block"><div class="label mono muted"><span>Selected work</span><a href="#/work">All work →</a></div>
       <div class="cards">${sel.map(cardHTML).join('')}</div></section>
     <section class="block"><div class="label mono muted"><span>Experience</span></div>
-      <div class="rows">${E.filter(e => e.kind === 'experience').map((e, i) => `<a class="row" href="#/work/${e.slug}"><span class="mono muted">${pad2(i+1)}</span><div><h3 style="font-size:clamp(22px,3.2vw,40px)">${esc(short(e))}</h3><p><span style="color:var(--fg)">${esc(e.org || '')}</span><br>${esc(e.desc || e.short)}</p></div><span class="tags mono muted">${e.year}</span></a>`).join('')}</div></section>
+      <div class="rows">${E.filter(e => e.kind === 'experience').map((e, i) => `<a class="row" href="#/work/${e.slug}"><span class="mono muted">${pad2(i+1)}</span><div><h3 style="font-size:clamp(22px,3.2vw,40px)">${esc(e.exp ? e.exp[0] : short(e))}</h3><p><span style="color:var(--fg)">${esc(e.exp ? e.exp[1] : e.org || '')}</span><br>${esc(e.exp ? e.title : e.desc || e.short)}</p></div><span class="tags mono muted">${e.year}</span></a>`).join('')}</div></section>
     ${contactHTML()}`;
   },
   work(r) {

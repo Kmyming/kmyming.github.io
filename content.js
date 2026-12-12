@@ -4,7 +4,7 @@ window.SITE = {
   hello: [
     `Hi! I'm Ming, a penultimate-year Mechanical Engineering student at NUS on the Engineering Scholars Programme. I want
     to build scalable, intelligent solutions to hard engineering problems through robotics, especially where engineering
-    meets sustainability and wildlife conservation.`,
+    meets energy, sustainability and wildlife conservation.`,
     `I'm minoring in the Innovation &amp; Design Programme (iDP) and Computer Science, with specialisations in Robotics and in
     Energy &amp; Sustainability.`,
     `I'm looking for a summer internship from May to August 2027 in robotics and mechanical engineering, energy and
@@ -105,6 +105,7 @@ window.ENTRIES = [
     slug: 'spot', kind: 'experience', year: '2026', org: 'UROP · Engineering Design & Innovation Centre, NUS',
     title: 'Reviving a State-of-the-Art Quadruped: Systems Diagnostics, Failure Analysis, and Restoration of the Boston Dynamics SPOT Robot',
     card: 'Reviving a State-of-the-Art Quadruped',
+    exp: ['Engineering Design & Innovation Centre @ NUS', 'Robotics Research Intern (UROP)'],
     thumb: 'img/spot.png', main: ['Fault diagnosis', 'ROS 2', 'Spot SDK', 'KiCad'],
     short: 'Diagnosing and repairing a Boston Dynamics Spot without vendor parts or joint-level access.',
     desc: 'Rebuilt both battery packs, traced a frozen hind leg to its encoder and brought Spot back to autonomous missions.',
