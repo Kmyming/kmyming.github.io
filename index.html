@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<title>Kow Ming Yuan · Mechanical engineering &amp; robotics</title>
+<meta name="description" content="Kow Ming Yuan, Mechanical Engineering student at NUS. Robotics, mechanical design, and engineering for sustainability.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111110;--paper:#f5f3ee;--border-light:#ddd9cf;--border-dark:#2b2a27;--muted-light:#6e6b64;--muted-dark:#8a867b;--ph:#b8b3a4;--pad:clamp(20px,4vw,40px)}
+[data-theme=light]{--bg:var(--paper);--fg:var(--ink);--border:var(--border-light);--muted:var(--muted-light)}
+[data-theme=dark]{--bg:var(--ink);--fg:var(--paper);--border:var(--border-dark);--muted:var(--muted-dark)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+a{color:inherit}
+code{font-family:'JetBrains Mono',monospace;font-size:.88em}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.muted{color:var(--muted)}
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 14px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.logo{font-weight:800;font-size:15px;letter-spacing:-.02em;text-decoration:none}
+.navlinks a{text-decoration:none;margin-left:clamp(14px,3vw,28px)}
+.navlinks a.on{border-bottom:1px solid currentColor;padding-bottom:2px}
+/* skills marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--border);padding:clamp(18px,2.6vw,30px) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:mq 55s linear infinite}
+.track span{font-size:clamp(22px,3.2vw,42px);font-weight:800;letter-spacing:-.03em;white-space:nowrap;padding-right:clamp(22px,3vw,40px)}
+.track span::after{content:'\2726';font-size:.42em;vertical-align:middle;margin-left:clamp(22px,3vw,40px);color:var(--muted)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation-duration:160s}}
+/* hero */
+#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ink);color:var(--paper)}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;padding:0 var(--pad)}
+.hero-copy h1{margin:0;font-weight:800;font-size:clamp(58px,15.5vw,230px);line-height:.86;letter-spacing:-.045em;mix-blend-mode:difference;color:#f5f3ee}
+.hero-copy .sub{margin-top:22px;mix-blend-mode:difference;color:#f5f3ee}
+.hero-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
+.hero-foot .cap{max-width:60%;line-height:1.7}
+.hero-foot .cap b{color:var(--paper);font-weight:500}
+.loading{position:absolute;left:50%;bottom:30%;transform:translateX(-50%)}
+/* sections */
+section.block{padding:clamp(64px,10vw,130px) var(--pad);border-top:1px solid var(--border)}
+.label{display:flex;justify-content:space-between;margin-bottom:clamp(28px,5vw,56px)}
+.statement{font-size:clamp(26px,4.2vw,54px);font-weight:500;line-height:1.12;letter-spacing:-.02em;max-width:1100px;margin:0}
+.statement + p{margin-top:28px}
+.lede{font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:680px}
+/* work rows */
+.rows{border-top:1px solid var(--border)}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--border);text-decoration:none}
+.row h3{margin:0;font-size:clamp(26px,4.6vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.row p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.45;max-width:560px}
+.row .tags{text-align:right;line-height:1.8}
+.row:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media(max-width:640px){.row{grid-template-columns:30px 1fr}.row .tags{grid-column:2;text-align:left}}
+/* selected work cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.thumb{aspect-ratio:4/3;background:#1b1b19;border:1px solid var(--border);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover .thumb img{transform:scale(1.04)}
+.cmeta{display:flex;justify-content:space-between;margin-top:6px}
+.card h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.card .chips{margin-top:4px}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{text-decoration:none;display:inline-block;border:1px solid var(--border);padding:7px 11px;background:transparent;color:var(--fg);cursor:pointer}
+.chip.on,.chip:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips .chip{cursor:default}
+.chip.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+/* skills grid */
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:34px}
+.grid5 h4{margin:0 0 14px}
+/* contact */
+.big{font-size:clamp(54px,13vw,190px);font-weight:800;letter-spacing:-.045em;line-height:.88;margin:0}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:14px 22px;text-decoration:none;border:1px solid var(--fg)}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* detail */
+.page{padding:calc(110px + env(safe-area-inset-top)) var(--pad) 40px}
+.back{text-decoration:none}
+.dhead h1{font-size:clamp(48px,10vw,150px);font-weight:800;letter-spacing:-.045em;line-height:.9;margin:18px 0 18px}
+.dhead .lede{margin:0}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0;margin:36px 0}
+.meta div div{margin-top:6px;font-size:15px;line-height:1.4}
+.viewer{position:relative;width:100%;aspect-ratio:16/10;background:#ebe8e1;border:1px solid var(--border);overflow:hidden;touch-action:none}
+@media(max-width:700px){.viewer{aspect-ratio:4/4.2}}
+.viewer canvas{width:100%;height:100%;display:block}
+.viewer .hint{position:absolute;left:14px;top:12px;color:var(--muted)}
+.viewer .tag{position:absolute;right:14px;bottom:12px;color:var(--muted);text-align:right}
+.vctrl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ph{position:relative;width:100%;aspect-ratio:16/9;background:var(--ph);display:flex;align-items:flex-end;padding:14px;color:#5f5c54}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px;margin:46px 0 10px}
+.metrics b{display:block;font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.metrics span{display:block;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.4}
+.sec{display:grid;grid-template-columns:220px 1fr;gap:30px;padding:34px 0;border-top:1px solid var(--border)}
+.sec h2{margin:0;font-size:13px}
+.sec .body{font-size:clamp(17px,1.45vw,19px);line-height:1.65;max-width:720px}
+.gap{background:#f0e2a8;color:#5c4a00;padding:0 3px}
+.prose{max-width:720px;margin:46px 0 10px}
+.prose p{font-size:clamp(17px,1.45vw,19px);line-height:1.7;margin:0 0 1.15em}
+.dhead h1.long{font-size:clamp(30px,4.6vw,66px);line-height:1.02;letter-spacing:-.03em;max-width:1100px}
+.card h3.long{font-size:clamp(21px,2vw,26px);line-height:1.08}
+.h2{margin:0 0 6px;font-size:13px}
+.about-sec{padding:34px 0;border-top:1px solid var(--border);max-width:1000px}
+@media(max-width:760px){.sec{grid-template-columns:1fr;gap:12px}}
+.skillset{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:34px 0;border-top:1px solid var(--border)}
+@media(max-width:600px){.skillset{grid-template-columns:1fr}}
+.skillset h3{margin:0 0 14px}
+.pager{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);margin-top:40px}
+.pager a{padding:26px 0;text-decoration:none}
+.pager a:last-child{text-align:right;border-left:1px solid var(--border);padding-left:16px}
+.pager b{display:block;margin-top:8px;font-size:clamp(20px,3vw,34px);font-weight:800;letter-spacing:-.02em}
+.edu{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:18px 0;border-top:1px solid var(--border)}
+.edu b{font-size:18px}.edu span{color:var(--muted);line-height:1.5}
+.fade{animation:fade .5s ease both}@keyframes fade{from{transform:translateY(10px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+</head>
+<body data-theme="dark">
+<nav class="nav">
+  <a class="logo" href="#/">KOW MING YUAN</a>
+  <div class="navlinks mono"><a href="#/work" data-r="work">Work</a><a href="#/about" data-r="about">About</a><a href="#/contact" data-r="contact">Contact</a></div>
+</nav>
+
+<section id="hero">
+  <canvas id="heroCanvas" aria-label="CAD models of BeachBoy, the CDE2310 TurtleBot and Spot, separating into their parts"></canvas>
+  <div class="hero-copy">
+    <h1>KOW<br>MING YUAN</h1>
+    <div class="sub mono">Mechanical engineering · Robotics · NUS</div>
+  </div>
+  <div class="loading mono muted" id="heroLoading">Loading CAD…</div>
+  <div class="hero-foot mono muted">
+    <div></div>
+    <div>Scroll ↓</div>
+  </div>
+</section>
+<main id="app"></main>
+
+<script src="three.bundle.js"></script>
+<script src="content.js"></script>
+<script>
+'use strict';
+const T = window.THREE, S = window.SITE, E = window.ENTRIES;
+const RENDER = new URLSearchParams(location.search).get('render');
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gaps = html => html.replace(/\[([^\]]+)\]/g, '<span class="gap">[$1]</span>');
+const pad2 = n => String(n).padStart(2, '0');
+
+/* ---------------- 3D: model loading (shared between hero and viewers) ---------------- */
+const SUB_OF = k => ({carrier_body:'carrier',carrier_wheels:'carrier',binmount:'carrier',bin:'tray',tray:'tray',vplate:'drum'})[k]
+  || (k.startsWith('conv_') ? 'conveyor' : k.startsWith('drum_') ? 'drum' : k.startsWith('elec_') ? 'elec' : 'carrier');
+const SUB_NAME = {conveyor:'Conveyor', drum:'Trommel half-drum', tray:'Storage tray', carrier:'Carrier (Copernicus)', elec:'Electronics'};
+const EXPLODE = {conveyor:[0.42,0.16,0], drum:[0,0.36,0], tray:[-0.52,0.02,0], carrier:[0,0,0], elec:[0,0.12,0.3]};
+
+function cleanGeo(g) {
+  const out = new T.BufferGeometry();
+  out.setAttribute('position', g.getAttribute('position').clone());  // clone: instanced meshes share buffers
+  if (g.getAttribute('normal')) out.setAttribute('normal', g.getAttribute('normal').clone());
+  if (g.index) out.setIndex(g.index.clone());
+  if (!out.getAttribute('normal')) out.computeVertexNormals();
+  return out;
+}
+function parseSTL(buf) {
+  const dv = new DataView(buf), n = dv.getUint32(80, true);
+  let pos;
+  if (84 + n * 50 === buf.byteLength) {
+    pos = new Float32Array(n * 9);
+    for (let i = 0; i < n; i++) for (let j = 0; j < 9; j++) pos[i * 9 + j] = dv.getFloat32(84 + i * 50 + 12 + j * 4, true);
+  } else {
+    const nums = [...new TextDecoder().decode(buf).matchAll(/vertex\s+(\S+)\s+(\S+)\s+(\S+)/g)].flatMap(m => [+m[1], +m[2], +m[3]]);
+    pos = new Float32Array(nums);
+  }
+  let g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3));
+  g.rotateX(-Math.PI / 2);
+  g = window.BGU.toCreasedNormals ? window.BGU.toCreasedNormals(g, 0.6) : (g.computeVertexNormals(), g);
+  g.computeBoundingBox(); const c = g.boundingBox.getCenter(new T.Vector3()); g.translate(-c.x, -c.y, -c.z);
+  g.computeBoundingSphere();
+  return g;
+}
+const _stl = {};
+const loadSTL = url => _stl[url] ||= fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); }).then(parseSTL);
+const _glb = {};
+const loadGLB = url => _glb[url] ||= new Promise((res, rej) => new window.GLTFLoader().load(url, g => res(g.scene), undefined, rej));
+/* merge the meshes of a GLB scene into one geometry per part key, each re-centred on its own pivot */
+function partsFromScene(scene, keyOf) {
+  scene.updateMatrixWorld(true);
+  const all = new T.Box3().setFromObject(scene), c = all.getCenter(new T.Vector3()), raw = {};
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    const geo = cleanGeo(o.geometry).applyMatrix4(o.matrixWorld); geo.translate(-c.x, -c.y, -c.z);
+    (raw[keyOf(o)] ||= []).push(geo);
+  });
+  const parts = {};
+  for (const [k, list] of Object.entries(raw)) {
+    let geos = list; if (!geos.every(x => x.index)) geos = geos.map(x => x.index ? x.toNonIndexed() : x);
+    const merged = window.BGU.mergeGeometries(geos, false) || geos[0];
+    merged.computeBoundingBox(); const pc = merged.boundingBox.getCenter(new T.Vector3());
+    merged.translate(-pc.x, -pc.y, -pc.z); merged.computeBoundingSphere();
+    parts[k] = {geo: merged, centre: pc, radius: merged.boundingSphere.radius};
+  }
+  return {parts, radius: all.getSize(new T.Vector3()).length() / 2};
+}
+const nodeKey = (re, fallback) => o => { let n = o; while (n && !re.test(n.name || '')) n = n.parent; return n ? n.name : fallback; };
+let _bb2 = null, _tb = null;
+const loadBeachBoy2 = () => _bb2 ||= loadGLB('models/beachboy.glb').then(s => partsFromScene(s, o => { let n = o; while (n && !/__m\d+/.test(n.name || '')) n = n.parent; return SUB_OF((n ? n.name : o.name).split('__')[0]); }));
+const TB_NAME = {base: 'TurtleBot3 base', launcher: 'Launcher & magazine', camera: 'Camera mount'};
+const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb').then(s => {
+  s.rotation.x = Math.PI;  // SOLIDWORKS export comes out upside down
+  const key = nodeKey(/^(base|launcher|helix|camera)$/, 'base');
+  const r = partsFromScene(s, o => { const k = key(o); return k === 'helix' ? 'launcher' : k; });  // export's 'helix' node is only the payload ball
+  for (const p of Object.values(r.parts)) { p.geo = window.BGU.toCreasedNormals(p.geo, 0.6); p.geo.computeBoundingSphere(); }
+  for (const [k, p] of Object.entries(r.parts)) p.ex = k === 'base' ? new T.Vector3() : p.centre.clone().setY(Math.max(p.centre.y, 0)).normalize().multiplyScalar(r.radius * 0.55);
+  return r;
+});
+/* Spot: articulated clone, posed by setting hip_y / knee joints (URDF frames, legs straight at zero) */
+const LEGS = ['front_left', 'front_right', 'rear_left', 'rear_right'];
+async function makeSpot(tone) {
+  const src = await loadGLB('models/spot.glb'), s = src.clone(true), J = {};
+  s.traverse(o => { if (o.isMesh) { if (!o.geometry.getAttribute('normal')) o.geometry.computeVertexNormals(); o.material = mat(tone(o.name)); } J[o.name] = o; });
+  const spot = {obj: new T.Group(), J, legs: {}};
+  LEGS.forEach(p => spot.legs[p] = {hy: J[p + '_hipy'], kn: J[p + '_knee'], hx: J[p + '_hipx'], meshes: [J[p + '_hip'], J[p + '_upper'], J[p + '_lower']]});
+  poseSpot(spot, 0, 0);
+  s.updateMatrixWorld(true);
+  const box = new T.Box3().setFromObject(s), c = box.getCenter(new T.Vector3());
+  s.position.sub(c); spot.obj.add(s); spot.radius = box.getSize(new T.Vector3()).length() / 2;
+  return spot;
+}
+function poseSpot(spot, t, walk) {
+  LEGS.forEach((p, i) => {
+    const L = spot.legs[p], ph = t * 5.2 + ((i === 0 || i === 3) ? 0 : Math.PI), lift = Math.max(0, Math.sin(ph)) * walk;
+    L.hy.rotation.y = 0.78 + 0.22 * Math.cos(ph) * walk;
+    L.kn.rotation.y = -1.52 - 0.55 * lift;
+    L.hx.rotation.x = 0.03 * Math.sin(t * 2.6) * walk;
+  });
+}
+
+function makeRenderer(canvas, bg) {
+  const r = new T.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!RENDER});
+  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  r.setClearColor(bg, 1);
+  r.outputColorSpace = T.SRGBColorSpace;
+  r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+  return r;
+}
+function lightScene(scene, renderer, envIntensity) {
+  const pm = new T.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new window.RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = envIntensity;
+  const key = new T.DirectionalLight(0xffffff, 1.6); key.position.set(3, 5, 4); scene.add(key);
+  const rim = new T.DirectionalLight(0xffffff, 0.6); rim.position.set(-4, 2, -3); scene.add(rim);
+}
+const mat = (hex, rough = 0.62) => new T.MeshStandardMaterial({color: hex, roughness: rough, metalness: 0.08});
+const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+/* ---------------- 3D: landing hero ----------------
+   Assembled: BeachBoy, TurtleBot and Spot in a line (vertical on portrait).
+   Expanded: every subsystem on an ellipse around the title. */
+const RING = ['spot', 'tb_launcher', 'elec', 'carrier', 'drum', 'tb_camera', 'conveyor', 'tray', 'tb_base'];  // from the bottom, anticlockwise
+const Hero = {
+  started: false, running: false, items: [],
+  async start() {
+    if (this.started) return; this.started = true;
+    const canvas = $('#heroCanvas');
+    let r;
+    try { r = this.r = makeRenderer(canvas, 0x111110); }
+    catch (e) { $('#heroLoading').textContent = '3D unavailable on this browser'; return; }
+    this.scene = new T.Scene(); lightScene(this.scene, r, 0.55);
+    this.cam = new T.PerspectiveCamera(30, 1, 0.1, 100); this.cam.position.set(0, 0, 10);
+    this.root = new T.Group(); this.scene.add(this.root);
+    const tones = {conveyor:0xe9e5da, drum:0xf5f3ee, tray:0xc6c2b6, carrier:0x9c9789, elec:0xd8d3c6};
+    const tbTones = {base: 0x9c9789, launcher: 0xf5f3ee, camera: 0xc6c2b6};
+    try {
+      const [bb, tb, spot] = await Promise.all([loadBeachBoy2(), loadTurtle(), makeSpot(n => /body/.test(n) ? 0xe9e5da : /lower/.test(n) ? 0x8a867b : 0xc6c2b6)]);
+      this.groups = {bb: {radius: bb.radius, line: 0}, tb: {radius: tb.radius, line: 1}, spot: {radius: spot.radius, line: 2}};
+      for (const [k, p] of Object.entries(bb.parts)) {
+        const m = new T.Mesh(p.geo, mat(tones[k] || 0xdddddd)); this.root.add(m);
+        this.items.push({m, k, g: 'bb', centre: p.centre, radius: p.radius});
+      }
+      for (const [k, p] of Object.entries(tb.parts)) {
+        const m = new T.Mesh(p.geo, mat(tbTones[k] || 0xdddddd)); this.root.add(m);
+        this.items.push({m, k: 'tb_' + k, g: 'tb', centre: p.centre, radius: p.radius});
+      }
+      this.root.add(spot.obj); this.items.push({m: spot.obj, k: 'spot', g: 'spot', radius: spot.radius, spot});
+      this.items.forEach((it, i) => { it.spin = (i % 2 ? -1 : 1) * (0.22 + 0.05 * (i % 4)); it.ph = i * 1.7; it.tilt = 0.3 + 0.08 * (i % 3); it.slot = RING.indexOf(it.k); });
+      $('#heroLoading').remove();
+    } catch (e) { $('#heroLoading').textContent = 'Could not load CAD (' + e.message + ')'; return; }
+    this.t0 = performance.now();
+    this.q = {a: new T.Quaternion(), f: new T.Quaternion(), e: new T.Euler()}; this.v = {a: new T.Vector3(), f: new T.Vector3()};
+    window.addEventListener('resize', () => this.resize()); this.resize();
+    new IntersectionObserver(([en]) => { this.visible = en.isIntersecting; this.loop(); }).observe($('#hero'));
+    document.addEventListener('visibilitychange', () => this.loop());
+    canvas.addEventListener('click', () => location.hash = '#/work');
+    this.visible = true; this.loop();
+  },
+  resize() {
+    const c = this.r.domElement, w = c.clientWidth, h = c.clientHeight;
+    this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix();
+    this.vh = Math.tan(T.MathUtils.degToRad(15)) * 10; this.vw = this.vh * this.cam.aspect;
+    const land = this.cam.aspect > 1.05, vw = this.vw, vh = this.vh;
+    this.L = land
+      ? {land, line: [[-0.64, 0], [0, 0], [0.64, 0]], lineR: Math.min(0.27 * vw, 0.5 * vh), rx: 0.8, ry: 0.78, floatR: 0.17 * vh}
+      : {land, line: [[0, 0.6], [0, 0], [0, -0.6]], lineR: Math.min(0.26 * vh, 0.66 * vw), rx: 0.68, ry: 0.7, floatR: 0.2 * vw};
+  },
+  loop() {
+    const want = this.visible && !document.hidden && ['home','contact'].includes(route().name);
+    if (want && !this.running) { this.running = true; requestAnimationFrame(this.frame); }
+    if (!want) this.running = false;
+  },
+  frame: now => {
+    const H = Hero; if (!H.running) return;
+    const t = (now - H.t0) / 1000, ct = t % 15;
+    // 0-4.5 line · 4.5-6.3 expand · 6.3-13 ring · 13-14.8 regroup
+    const k = ct < 4.5 ? 0 : ct < 6.3 ? ease((ct - 4.5) / 1.8) : ct < 13 ? 1 : ct < 14.8 ? 1 - ease((ct - 13) / 1.8) : 0;
+    const {L, vw, vh, q, v} = H, n = RING.length;
+    for (const it of H.items) {
+      const g = H.groups[it.g], lp = L.line[g.line], S = L.lineR / g.radius * (it.spot ? 0.95 : 1);
+      const bob = Math.sin(t * 0.7 + g.line * 2) * 0.03 * vh;
+      // assembled: whole robot turning slowly at its place in the line
+      q.e.set(it.spot ? 0.12 : 0.3, t * 0.3 + g.line * 2.1, 0, 'YXZ'); q.a.setFromEuler(q.e);
+      v.a.set(lp[0] * vw, lp[1] * vh + bob, 0);
+      if (!it.spot) v.a.add(it.centre.clone().multiplyScalar(S).applyQuaternion(q.a));
+      // expanded: own slot on the ellipse, spinning on its own axis
+      const ang = -Math.PI / 2 + it.slot * 2 * Math.PI / n, big = it.spot || it.k === 'tb_base' || it.k === 'carrier';
+      v.f.set(Math.cos(ang) * L.rx * vw, Math.sin(ang) * L.ry * vh + Math.sin(t * 0.7 + it.ph) * 0.04 * vh, 0);
+      q.e.set(it.spot ? 0.12 : it.tilt * Math.sin(t * 0.3 + it.ph), t * it.spin + it.ph, 0, 'YXZ'); q.f.setFromEuler(q.e);
+      const fR = L.floatR * (big ? 1.35 : 1), sf = it.spot ? fR / it.radius : Math.min(fR / it.radius, S * 2.6);
+      it.m.position.lerpVectors(v.a, v.f, k);
+      it.m.quaternion.slerpQuaternions(q.a, q.f, k);
+      it.m.scale.setScalar(S + (sf - S) * k);
+      if (it.spot) poseSpot(it.spot, t, 1);
+    }
+    H.r.render(H.scene, H.cam);
+    requestAnimationFrame(H.frame);
+  },
+};
+
+/* ---------------- 3D: project viewer (drag to rotate) ---------------- */
+const VIEW_CHIPS = {
+  beachboy: [['Assembled', 'assembled'], ['Exploded', 'exploded'], ...Object.entries(SUB_NAME).map(([k, v]) => [v, 'focus', k])],
+  turtlebot: [['Assembled', 'assembled'], ['Exploded', 'exploded'], ...Object.entries(TB_NAME).map(([k, v]) => [v, 'focus', k])],
+  spot: [['Walk', 'walk'], ['Stand', 'stand'], ['Left hind leg · the fault', 'focus', 'rear_left']],
+};
+class Viewer {
+  constructor(el, kind, bg = 0xebe8e1) { this.el = el; this.kind = kind; this.bg = bg; this.yaw = 0.7; this.pitch = 0.32; this.vy = 0; this.idle = 0; this.mode = kind === 'spot' ? 'walk' : 'assembled'; this.focus = null; this.t = 0; this.ready = this.init(); }
+  async init() {
+    const c = document.createElement('canvas'); this.el.prepend(c);
+    try { this.r = makeRenderer(c, this.bg); } catch (e) { const h = this.el.querySelector('.hint'); if (h) h.textContent = '3D unavailable'; return; }
+    this.scene = new T.Scene(); lightScene(this.scene, this.r, this.bg === 0x1b1b19 ? 0.55 : 0.45);
+    this.cam = new T.PerspectiveCamera(28, 1, 0.01, 100);
+    this.root = new T.Group(); this.scene.add(this.root);
+    this.parts = [];
+    const dark = this.bg === 0x1b1b19, tone = dark ? [0xe9e5da, 0xc6c2b6, 0xf5f3ee, 0x9c9789, 0xd8d3c6] : [0x2b2a27, 0x55534d, 0x6e6b64, 0x8a867b, 0x3d3b37];
+    if (this.kind === 'spot') {
+      this.spot = await makeSpot(n => /body/.test(n) ? tone[dark ? 0 : 1] : /lower/.test(n) ? tone[3] : tone[dark ? 1 : 0]);
+      this.root.add(this.spot.obj); this.radius = this.spot.radius * 0.95;
+      LEGS.forEach(p => this.spot.legs[p].meshes.forEach(m => { m.material.transparent = true; this.parts.push({k: p, m, fixed: true}); }));
+      this.spot.obj.traverse(o => { if (o.isMesh && /body/.test(o.name)) { o.material.transparent = true; this.parts.push({k: 'body', m: o, fixed: true}); } });
+    } else {
+      const src = this.kind === 'beachboy' ? await loadBeachBoy2() : await loadTurtle();
+      this.radius = src.radius * (this.kind === 'beachboy' ? 1.25 : 1.1);
+      Object.entries(src.parts).forEach(([k, p], i) => {
+        const m = new T.Mesh(p.geo, mat(tone[i % 5])); m.material.transparent = true; this.root.add(m);
+        const ex = this.kind === 'beachboy' ? new T.Vector3(...(EXPLODE[k] || [0, 0, 0])) : p.ex;
+        this.parts.push({k, m, home: p.centre.clone(), ex, cur: 0});
+      });
+    }
+    this.bind(); this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(this.el); this.resize();
+    this.alive = true; requestAnimationFrame(this.tick);
+  }
+  bind() {
+    let last = null; const pts = new Map(); let pinch = 0;
+    this.el.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); this.el.setPointerCapture(e.pointerId); last = [e.clientX, e.clientY]; this.idle = 0; });
+    this.el.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) this.zoom = Math.min(1.6, Math.max(0.45, (this.zoom || 1) * pinch / d)); pinch = d; return; }
+      const dx = e.clientX - last[0], dy = e.clientY - last[1]; last = [e.clientX, e.clientY];
+      this.vy = dx * 0.008; this.yaw += this.vy; this.pitch = Math.max(-0.4, Math.min(1.2, this.pitch + dy * 0.006)); this.idle = 0;
+    });
+    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; };
+    this.el.addEventListener('pointerup', up); this.el.addEventListener('pointercancel', up);
+    this.el.addEventListener('wheel', e => { e.preventDefault(); this.zoom = Math.min(1.6, Math.max(0.45, (this.zoom || 1) * (1 + e.deltaY * 0.001))); }, {passive: false});
+  }
+  resize() { const w = this.el.clientWidth, h = this.el.clientHeight; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+  set(mode, focus) { this.mode = mode; this.focus = focus || null; this.idle = 0; }
+  draw(step = true) {
+    if (step) { this.t += 1 / 60; this.idle += 1 / 60; if (this.idle > 2.5) this.yaw += 0.004; else { this.yaw += this.vy; this.vy *= 0.92; } }
+    const ex = this.mode === 'exploded' || this.focus ? 1 : 0;
+    if (this.spot) poseSpot(this.spot, this.t, this.mode === 'stand' ? 0 : 1);
+    for (const p of this.parts) {
+      if (!p.fixed) { p.cur += ((this.focus && this.focus !== p.k ? 1 : ex) - p.cur) * (step ? 0.08 : 1); p.m.position.copy(p.home).addScaledVector(p.ex, p.cur); }
+      const o = this.focus && this.focus !== p.k ? 0.12 : 1; p.m.material.opacity += (o - p.m.material.opacity) * (step ? 0.1 : 1);
+      p.m.material.depthWrite = p.m.material.opacity > 0.9;
+    }
+    const d = this.radius / Math.tan(T.MathUtils.degToRad(14)) * (this.cam.aspect < 1 ? 1.25 / this.cam.aspect * 0.8 : 1) * (this.zoom || 1);
+    this.cam.position.set(Math.sin(this.yaw) * Math.cos(this.pitch) * d, Math.sin(this.pitch) * d, Math.cos(this.yaw) * Math.cos(this.pitch) * d);
+    this.cam.lookAt(0, 0, 0);
+    if (Math.abs(this.cam.far - d * 4) > d) { this.cam.near = d / 100; this.cam.far = d * 4; this.cam.updateProjectionMatrix(); }
+    this.r.render(this.scene, this.cam);
+  }
+  tick = () => { if (!this.alive) return; if (!RENDER) this.draw(); requestAnimationFrame(this.tick); };
+  dispose() { this.alive = false; this.ro && this.ro.disconnect(); this.parts.forEach(p => p.m.material.dispose()); this.r && (this.r.dispose(), this.r.forceContextLoss && this.r.forceContextLoss()); }
+}
+let viewer = null;
+
+/* ---------------- pages ---------------- */
+const route = () => { const h = location.hash.replace(/^#\/?/, '').split('/'); return h[0] === 'work' && h[1] ? {name: 'detail', slug: h[1]} : {name: h[0] || 'home', filter: decodeURIComponent(h[1] || '')}; };
+const kindOf = e => e.kind === 'experience' ? 'Experience' : 'Project';
+const short = e => e.card || e.title;
+const rowHTML = (e, i) => `<a class="row" href="#/work/${e.slug}"><span class="mono muted">${pad2(i + 1)}</span>
+  <div><h3>${esc(short(e))}</h3><p>${esc(e.short)}</p></div><span class="tags mono muted">${e.year}<br>${kindOf(e)}</span></a>`;
+const cardHTML = e => `<a class="card" href="#/work/${e.slug}">
+  <div class="thumb"><img src="${e.thumb}" alt="${esc(short(e))}" loading="lazy"></div>
+  <div class="mono muted cmeta"><span>${kindOf(e)}</span><span>${e.year}</span></div>
+  <h3 class="${short(e).length > 26 ? 'long' : ''}">${esc(short(e))}</h3><p>${esc(e.short)}</p>
+  <div class="chips">${e.main.map(k => `<span class="chip mono">${esc(k)}</span>`).join('')}</div></a>`;
+const chips = (list, cls = '') => list.map(s => `<span class="chip mono ${cls}">${esc(s)}</span>`).join('');
+const pages = {
+  home() {
+    const sel = S.selected.map(slug => E.find(e => e.slug === slug));
+    const sk = S.topSkills.map(x => `<span>${esc(x)}</span>`).join('');
+    return `
+    <div class="marquee" aria-label="Top skills: ${esc(S.topSkills.join(', '))}"><div class="track" aria-hidden="true">${sk}${sk}</div></div>
+    <section class="block"><p class="statement">${S.hello[0]}</p>${S.hello.slice(1).map(p => `<p class="lede muted">${p}</p>`).join('')}</section>
+    <section class="block"><div class="label mono muted"><span>Selected work</span><a href="#/work">All work →</a></div>
+      <div class="cards">${sel.map(cardHTML).join('')}</div></section>
+    <section class="block"><div class="label mono muted"><span>Experience</span></div>
+      <div class="rows">${E.filter(e => e.kind === 'experience').map((e, i) => `<a class="row" href="#/work/${e.slug}"><span class="mono muted">${pad2(i+1)}</span><div><h3 style="font-size:clamp(22px,3.2vw,40px)">${esc(short(e))}</h3><p><span style="color:var(--fg)">${esc(e.org || '')}</span><br>${esc(e.desc || e.short)}</p></div><span class="tags mono muted">${e.year}</span></a>`).join('')}</div></section>
+    ${contactHTML()}`;
+  },
+  work(r) {
+    const cats = ['All', 'Projects', 'Experience'];
+    const f = cats.includes(r.filter) ? r.filter : 'All';
+    const list = E.filter(e => f === 'All' || (f === 'Projects' ? e.kind === 'project' : e.kind === 'experience'));
+    return `<div class="page"><div class="dhead"><h1>Work</h1></div>
+      <div class="filters">${cats.map(c => `<a class="chip mono ${c === f ? 'on' : ''}" href="#/work" data-f="${c}">${c}</a>`).join('')}</div>
+      <div class="rows">${list.map(rowHTML).join('')}</div></div>${footHTML()}`;
+  },
+  detail(r) {
+    const i = E.findIndex(e => e.slug === r.slug), e = E[i]; if (!e) return pages.work({});
+    const prev = E[(i - 1 + E.length) % E.length], next = E[(i + 1) % E.length];
+    const media = e.model ? `<div class="viewer" id="viewer"><div class="hint mono">Drag to rotate · pinch to zoom</div></div>
+        <div class="vctrl">${VIEW_CHIPS[e.model].map(([l, v, k], j) => `<button class="chip mono ${j ? '' : 'on'}" data-v="${v}" ${k ? `data-k="${k}"` : ''}>${l}</button>`).join('')}</div>`
+      : e.hero ? `<div class="thumb" style="aspect-ratio:16/9"><img src="${e.hero}" alt="${esc(e.title)}"></div>`
+      : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
+    return `<div class="page fade"><a class="back mono muted" href="#/work">← All work</a>
+      <div class="dhead"><div class="mono muted" style="margin-top:26px">${esc(e.org)}</div>
+        <h1 class="${e.title.length > 40 ? 'long' : ''}">${esc(e.title)}</h1><p class="lede">${esc(e.short)}</p></div>
+      <div class="meta">${e.meta.map(([k, v]) => `<div><span class="mono muted">${k}</span><div>${esc(v)}</div></div>`).join('')}</div>
+      ${media}
+      ${e.metrics.length ? `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>` : ''}
+      <div class="prose">${e.body.map(p => `<p>${gaps(p)}</p>`).join('')}</div>
+      <div class="skillset">${e.skills.used.length ? `<div><h3 class="mono muted">Skills used</h3><div class="chips">${chips(e.skills.used)}</div></div>` : ''}
+        <div><h3 class="mono muted">Skills picked up</h3><div class="chips">${chips(e.skills.gained, 'solid')}</div></div></div>
+      ${e.links.length ? `<div class="btns">${e.links.map(([l, u]) => `<a class="btn mono" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>` : ''}
+      <div class="pager"><a href="#/work/${prev.slug}"><span class="mono muted">← Previous</span><b>${esc(short(prev))}</b></a><a href="#/work/${next.slug}"><span class="mono muted">Next →</span><b>${esc(short(next))}</b></a></div>
+    </div>${footHTML()}`;
+  },
+  about() {
+    return `<div class="page fade"><div class="dhead"><h1>Hi, I'm Ming.</h1></div>
+      <div class="ph mono" style="aspect-ratio:3/2;max-width:760px">PORTRAIT</div>
+      <div class="prose">${S.about.map(p => `<p>${p}</p>`).join('')}</div>
+      <div class="about-sec"><h2 class="h2 mono muted">Education</h2>${S.education.map(([a, b, c]) => `<div class="edu"><b>${a}</b><span class="mono muted">${c}</span><span style="grid-column:1/-1">${b}</span></div>`).join('')}</div>
+      <div class="about-sec"><h2 class="h2 mono muted">Toolkit</h2><div class="grid5" style="margin-top:18px">${Object.entries(S.skills).map(([k, v]) => `<div><h4 class="mono muted">${k}</h4><div class="chips">${chips(v)}</div></div>`).join('')}</div></div>
+      <div class="about-sec"><h2 class="h2 mono muted">Recognition</h2>${S.awards.map(([a, y]) => `<div class="edu"><span style="color:var(--fg)">${a}</span><span class="mono muted">${y}</span></div>`).join('')}</div>
+    </div>${footHTML()}`;
+  },
+};
+function contactHTML() {
+  return `<section class="block" id="contact"><p class="big">Let's<br>build.</p>
+    <p class="lede muted" style="margin-top:28px">Open to summer internships from May to August 2027 in robotics, mechanical engineering, energy and sustainability, or conservation tech.</p>
+    <div class="btns"><a class="btn solid mono" href="mailto:${S.email}">Email me ↗</a>${S.links.map(([l, u]) => `<a class="btn mono" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div></section>${footHTML()}`;
+}
+const footHTML = () => `<footer class="mono muted"><span>© 2026 Kow Ming Yuan</span></footer>`;
+
+function render() {
+  const r = route();
+  if (viewer) { viewer.dispose(); viewer = null; }
+  const home = r.name === 'home' || r.name === 'contact';
+  document.body.dataset.theme = home ? 'dark' : 'light';
+  $('meta[name=theme-color]').content = home ? '#111110' : '#f5f3ee';
+  $('#hero').style.display = home ? '' : 'none';
+  $('#app').innerHTML = (pages[r.name] || pages.home)(r);
+  document.querySelectorAll('.navlinks a').forEach(a => a.classList.toggle('on', a.dataset.r === r.name || (a.dataset.r === 'work' && r.name === 'detail')));
+  if (home) { Hero.start(); Hero.loop(); } else Hero.loop();
+  if (r.name === 'contact') $('#contact').scrollIntoView(); else window.scrollTo(0, 0);
+  const v = $('#viewer');
+  if (v) {
+    const e = E.find(x => x.slug === r.slug); viewer = new Viewer(v, e.model);
+    document.querySelectorAll('.vctrl button').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.vctrl button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      viewer.set(b.dataset.v === 'focus' ? 'exploded' : b.dataset.v, b.dataset.k);
+    });
+  }
+  document.querySelectorAll('[data-f]').forEach(a => a.onclick = ev => { ev.preventDefault(); filterTo(a.dataset.f); });
+}
+function filterTo(f) { $('#app').innerHTML = pages.work({filter: f}); document.querySelectorAll('[data-f]').forEach(a => a.onclick = ev => { ev.preventDefault(); filterTo(a.dataset.f); }); }
+async function renderThumb() {
+  document.body.innerHTML = '<div id="rt" style="position:fixed;inset:0"></div><style>#rt canvas{width:100%;height:100%;display:block}</style>';
+  const v = new Viewer($('#rt'), RENDER, 0x1b1b19); await v.ready; v.resize();
+  v.yaw = {beachboy: 0.95, turtlebot: 0.8, spot: 0.75}[RENDER] ?? 0.8; v.pitch = 0.3; v.t = 0.35;
+  for (let i = 0; i < 3; i++) v.draw(false);
+  document.title = 'ready';
+}
+if (RENDER) renderThumb(); else { window.addEventListener('hashchange', render); render(); }
+</script>
+</body>
+</html>
