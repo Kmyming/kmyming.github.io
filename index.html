@@ -37,7 +37,7 @@ code{font-family:'JetBrains Mono',monospace;font-size:.88em}
 .hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;padding:0 var(--pad)}
 .hero-copy h1{margin:0;font-weight:800;font-size:clamp(58px,15.5vw,230px);line-height:.86;letter-spacing:-.045em;color:#f5f3ee}
 #hero.gl .hero-copy h1{color:transparent}  /* title is drawn in WebGL so it inverts over the models */
-.hero-copy .sub{margin-top:22px;mix-blend-mode:difference;color:#f5f3ee}
+.hero-copy .sub{margin-top:clamp(18px,3vw,28px);mix-blend-mode:difference;color:#f5f3ee}
 .hero-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
 .hero-foot .cap{max-width:60%;line-height:1.7}
 .hero-foot .cap b{color:var(--paper);font-weight:500}
@@ -330,11 +330,12 @@ const Hero = {
     const x = this.tc.getContext('2d'), hr = $('#hero').getBoundingClientRect(), rr = h1.getBoundingClientRect();
     const fs = parseFloat(getComputedStyle(h1).fontSize) * dpr, lh = fs * 0.86, ls = -0.045 * fs;
     x.fillStyle = '#000'; x.fillRect(0, 0, W, Hh); x.fillStyle = '#fff';
-    x.font = `800 ${fs}px Archivo, 'Helvetica Neue', Arial, sans-serif`; x.textBaseline = 'middle';
+    x.font = `800 ${fs}px Archivo, 'Helvetica Neue', Arial, sans-serif`; x.textBaseline = 'alphabetic';
     const top = (rr.top - hr.top) * dpr, cx = (rr.left - hr.left + rr.width / 2) * dpr;
+    const cap = x.measureText('KMGYUAN').actualBoundingBoxAscent || fs * 0.72;  // centre the caps in each line box (Safari's 'middle' sits low)
     ['KOW', 'MING YUAN'].forEach((line, i) => {
       const ws = [...line].map(ch => x.measureText(ch).width), w = ws.reduce((a, b) => a + b, 0) + ls * (ws.length - 1);
-      let px = cx - w / 2; [...line].forEach((ch, j) => { x.fillText(ch, px, top + lh * (i + 0.5)); px += ws[j] + ls; });
+      let px = cx - w / 2; [...line].forEach((ch, j) => { x.fillText(ch, px, top + lh * (i + 0.5) + cap / 2); px += ws[j] + ls; });
     });
     this.tex.needsUpdate = true; $('#hero').classList.add('gl');
   },
