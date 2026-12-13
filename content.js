@@ -244,17 +244,22 @@ window.ENTRIES = [
   },
   {
     slug: 'mars', kind: 'project', title: 'Mars 2026', year: '2022', org: 'VJC Science Research Programme · SSEF finalist',
-    short: 'Simulating future Mars missions to find energetically feasible transfers.',
-    meta: [['Role', 'Researcher'], ['Period', 'Dec 2021 – Mar 2022']],
-    model: null, media: 'FIGURE · a transfer orbit plot from the paper',
+    short: 'Finding the shortest feasible travel time to Mars with the FreeFlyer astrodynamics software.',
+    meta: [['Role', 'Researcher'], ['Period', 'Dec 2021 – Mar 2022'], ['Shown at', 'SSEF 2022 (finalist) · International Elementz Fair 2022']],
+    model: null, media: null, hero: 'img/mars-ssef.jpg', heroAlt: 'The Mars 2026 team at SSEF 2022',
     metrics: [],
-    links: [],
+    links: [['Read the paper', 'docs/mars-2026-research-paper.pdf']],
     body: [
-      `Which launch windows to Mars are cheap enough in energy to be worth flying? Under the VJC Science Research Programme we
-      simulated future Mars missions and the transfers between Earth and Mars, and wrote it up for the Singapore Science &amp;
-      Engineering Fair, where it reached the final round.`,
+      `Under the VJC Science Research Programme, my friends and I set out to find the shortest travel time to Mars and whether
+      that transfer was actually feasible, using the FreeFlyer astrodynamics software. The project made the finals of the
+      Singapore Science &amp; Engineering Fair 2022, and we also took it to the International Elementz Fair 2022.`,
+      `It was our first real research project, and most of it was learning from zero. We read paper after paper to understand
+      interplanetary transfers well enough to pick a topic that was actually viable. Then we had to learn FreeFlyer, change its
+      scripts to output the data we needed, and debug why it often didn't. Writing the paper taught me how to break a complex
+      idea down so someone else can follow it.`,
+      `School research isn't industry research, but this was where I first pictured myself doing this kind of work.`,
     ],
-    skills: { used: [], gained: ['Orbital mechanics', 'Mission simulation', 'Research writing'] },
+    skills: { used: [], gained: ['Orbital mechanics', 'FreeFlyer', 'Mission simulation', 'Literature review', 'Research writing'] },
   },
   {
     slug: 'realtek', kind: 'experience', title: 'IC design intern', year: '2022', org: 'Realtek Semiconductor',
