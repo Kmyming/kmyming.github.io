@@ -273,7 +273,7 @@ window.ENTRIES = [
     short: 'Sustainable infrastructure for ASEAN communities, from fundraising to building on site.',
     desc: 'Ran publicity campaigns fundraising over $5,000, and helped build sustainable infrastructure & solar-powered lamp posts in Na Xath Village, Laos.',
     meta: [['Role', 'Engineering Volunteer & Publicity Associate'], ['Period', 'Aug 2025 – Jun 2026'], ['Where', 'Singapore · Na Xath, Lao PDR']],
-    model: null, media: 'PHOTO · the solar lamp posts in Na Xath village',
+    model: null, media: null, hero: 'img/oceanus.jpg', heroAR: '1706/2560', heroAlt: 'Project OceaNUS AY 25/26 poster, Na Xath, Laos',
     metrics: [['$5,000+', 'raised for the trip']],
     links: [],
     body: [
