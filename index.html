@@ -495,7 +495,7 @@ const pages = {
   },
   about() {
     return `<div class="page fade"><div class="dhead"><h1>Hi, I'm Ming.</h1></div>
-      <div class="ph mono" style="aspect-ratio:3/2;max-width:760px">PORTRAIT</div>
+      <img src="img/portrait.jpg" alt="Kow Ming Yuan" style="display:block;width:100%;max-width:760px;aspect-ratio:3/2;object-fit:cover">
       <div class="prose">${S.about.map(p => `<p>${p}</p>`).join('')}</div>
       <div class="about-sec"><h2 class="h2 mono muted">Education</h2>${S.education.map(([a, b, c]) => `<div class="edu"><b>${a}</b><span class="mono muted">${c}</span><span style="grid-column:1/-1">${b}</span></div>`).join('')}</div>
       <div class="about-sec"><h2 class="h2 mono muted">Toolkit</h2><div class="grid5" style="margin-top:18px">${Object.entries(S.skills).map(([k, v]) => `<div><h4 class="mono muted">${k}</h4><div class="chips">${chips(v)}</div></div>`).join('')}</div></div>
