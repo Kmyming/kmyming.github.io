@@ -2,16 +2,16 @@
 window.SITE = {
   name: 'Kow Ming Yuan',
   hello: [
-    `Hi! I'm Ming, a penultimate-year Mechanical Engineering student at NUS on the Engineering Scholars Programme. I want
-    to build scalable, intelligent solutions to hard engineering problems through robotics, especially where engineering
-    meets energy, sustainability and wildlife conservation.`,
+    `Hi! I'm Ming, a penultimate-year Mechanical Engineering student at NUS on the Engineering Scholars Programme. I want to
+    do applied robotics and engineering work with direct, long-lasting positive impact on real problems, especially where
+    engineering meets energy, sustainability and wildlife conservation.`,
     `I'm minoring in the Innovation &amp; Design Programme (iDP) and Computer Science, with specialisations in Robotics and in
     Energy &amp; Sustainability.`,
     `I'm looking for a summer internship from May to August 2027 in robotics and mechanical engineering, energy and
     sustainability, or nature tech and wildlife conservation. Feel free to reach out!`,
     `I also founded MING.PHOTO, a photography and videography business built on 8+ years behind the camera, covering sports,
-    events, concerts, street and travel. Running it alongside a demanding degree has sharpened my project management,
-    client relations and marketing.`,
+    events, concerts, street and travel. Running it alongside a demanding degree has sharpened my project management, client
+    relations and marketing, as well as my skills in building agentic systems and optimising workflows with AI.`,
   ],
   topSkills: ['ROS 2', 'SOLIDWORKS', 'Fusion 360', 'Python', 'Rapid prototyping', '3D printing', 'Fault diagnosis',
     'Spot SDK', 'Path planning', 'Raspberry Pi', 'Embedded systems', 'Li-ion battery packs', 'KiCad', 'Systems design',
