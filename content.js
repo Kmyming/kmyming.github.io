@@ -293,7 +293,7 @@ window.ENTRIES = [
     short: 'Turning eight years of photography into a sports and events business.',
     desc: 'Shoot and deliver sports, corporate and event work for clients like HYROX Singapore and the Singapore Floorball League.',
     meta: [['Role', 'Founder'], ['Period', 'Jan 2025 – now'], ['Clients', 'HYROX Singapore, Singapore Floorball League, SIA']],
-    model: null, media: null, hero: 'img/mingphoto-floorball.jpg', heroAR: '3/4', heroAlt: 'VJC boys celebrating at the A Division floorball final, Our Tampines Hub',
+    model: null, media: null, hero: 'img/mingphoto-floorball.jpg?v=2', heroAR: '1800/1119', heroAlt: 'VJC boys celebrating at the A Division floorball final, Our Tampines Hub',
     metrics: [['300K+', 'likes across platforms'], ['8+', 'years shooting']],
     links: [['Instagram', 'https://www.instagram.com/ming.photo/']],
     body: [
