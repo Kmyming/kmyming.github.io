@@ -214,7 +214,7 @@ window.ENTRIES = [
     short: 'Building classroom tools as an intern, then going back to teach Swift, micro:bit and Figma in schools.',
     desc: 'Taught technology education classes across several schools, automated proposal writing and built a class submission tracker, automating company operations and enhancing the learning experience.',
     meta: [['Roles', 'Software Development Intern, then Trainer'], ['Period', 'Feb 2023 · Feb – Jul 2025']],
-    model: null, media: 'PHOTO · a micro:bit or Swift class',
+    model: null, media: null, hero: 'img/tinkertanker.jpg', heroAR: '4/3', heroAlt: 'SwiftUI Name Card App lesson set up on a monitor, iPad and laptop',
     metrics: [],
     links: [],
     body: [
