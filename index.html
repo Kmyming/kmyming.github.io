@@ -165,7 +165,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=15"></script>
+<script src="content.js?v=16"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -465,13 +465,11 @@ let viewer = null, cardViewers = [];
 const route = () => { const h = location.hash.replace(/^#\/?/, '').split('/'); return h[0] === 'work' && h[1] ? {name: 'detail', slug: h[1]} : {name: h[0] || 'home', filter: decodeURIComponent(h[1] || '')}; };
 const kindOf = e => e.kind === 'experience' ? 'Experience' : 'Project';
 const short = e => e.card || e.title;
-const rowHTML = (e, i) => `<a class="row" href="#/work/${e.slug}"><span class="mono muted">${pad2(i + 1)}</span>
-  <div><h3>${esc(short(e))}</h3><p>${esc(e.short)}</p></div><span class="tags mono muted">${e.year}<br>${kindOf(e)}</span></a>`;
 const cardHTML = e => `<a class="card" href="#/work/${e.slug}">
-  ${e.model ? `<div class="thumb live" data-model="${e.model}" role="img" aria-label="${esc(short(e))} CAD model"></div>` : `<div class="thumb"><img src="${e.thumb}" alt="${esc(short(e))}" loading="lazy"></div>`}
+  ${e.model ? `<div class="thumb live" data-model="${e.model}" role="img" aria-label="${esc(short(e))} CAD model"></div>` : `<div class="thumb"><img src="${e.thumb || e.hero}" alt="${esc(short(e))}" loading="lazy"${e.thumbPos ? ` style="object-position:${e.thumbPos}"` : ''}></div>`}
   <div class="mono muted cmeta"><span>${kindOf(e)}</span><span>${e.year}</span></div>
   <h3 class="${short(e).length > 26 ? 'long' : ''}">${esc(short(e))}</h3><p>${esc(e.short)}</p>
-  <div class="chips">${e.main.map(k => `<span class="chip mono">${esc(k)}</span>`).join('')}</div></a>`;
+  <div class="chips">${(e.main || e.skills.gained.slice(0, 4)).map(k => `<span class="chip mono">${esc(k)}</span>`).join('')}</div></a>`;
 const chips = (list, cls = '') => list.map(s => `<span class="chip mono ${cls}">${esc(s)}</span>`).join('');
 const pages = {
   home() {
@@ -493,14 +491,14 @@ const pages = {
     const list = E.filter(e => f === 'All' || (f === 'Projects' ? e.kind === 'project' : e.kind === 'experience'));
     return `<div class="page"><div class="dhead"><h1>Work</h1></div>
       <div class="filters">${cats.map(c => `<a class="chip mono ${c === f ? 'on' : ''}" href="#/work" data-f="${c}">${c}</a>`).join('')}</div>
-      <div class="rows">${list.map(rowHTML).join('')}</div></div>${footHTML()}`;
+      <div class="cards">${list.map(cardHTML).join('')}</div></div>${footHTML()}`;
   },
   detail(r) {
     const i = E.findIndex(e => e.slug === r.slug), e = E[i]; if (!e) return pages.work({});
     const prev = E[(i - 1 + E.length) % E.length], next = E[(i + 1) % E.length];
     const media = e.model ? `<div class="viewer" id="viewer"><div class="hint mono">Drag to rotate · pinch to zoom</div></div>
         <div class="vctrl">${VIEW_CHIPS[e.model].map(([l, v, k], j) => `<button class="chip mono ${j ? '' : 'on'}" data-v="${v}" ${k ? `data-k="${k}"` : ''}>${l}</button>`).join('')}</div>`
-      : e.hero ? `<div class="photo ${/\.svg/.test(e.hero) ? 'art' : ''}" style="aspect-ratio:${e.heroAR || (/\.svg|fkh69/.test(e.hero) ? '4/3' : '16/9')}"><img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"></div>`
+      : e.hero ? `<div class="photo ${/\.svg/.test(e.hero) ? 'art' : ''}" style="aspect-ratio:${e.heroAR || (/\.svg|fkh69/.test(e.hero) ? '4/3' : '16/9')}"><img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"${e.heroPos ? ` style="object-position:${e.heroPos}"` : ''}></div>`
       : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
     const prose = `<div class="prose">${e.body.map(p => `<p>${gaps(p)}</p>`).join('')}</div>`;
     const extras = `<div class="skillset">${e.skills.used.length ? `<div><h3 class="mono muted">Skills used</h3><div class="chips">${chips(e.skills.used)}</div></div>` : ''}
@@ -554,10 +552,17 @@ function balance() {
 }
 window.addEventListener('resize', balance); if (document.fonts) document.fonts.ready.then(balance);
 
+// live CAD on every card currently on the page, on the page's own background
+function mountCards() {
+  cardViewers.forEach(v => { v.io.disconnect(); v.dispose(); }); cardViewers = [];
+  document.querySelectorAll('.thumb.live').forEach(el => {
+    const cv = new Viewer(el, el.dataset.model, document.body.dataset.theme === 'dark' ? 0x111110 : 0xf5f3ee); cv.idle = 99; cv.zoom = el.dataset.model === 'beachboy' ? 0.74 : 0.92; cardViewers.push(cv);
+    cv.io = new IntersectionObserver(([en]) => cv.paused = !en.isIntersecting); cv.io.observe(el);
+  });
+}
 function render() {
   const r = route();
   if (viewer) { viewer.dispose(); viewer = null; }
-  cardViewers.forEach(v => v.dispose()); cardViewers = [];
   const home = r.name === 'home' || r.name === 'contact';
   document.body.dataset.theme = home ? 'dark' : 'light';
   $('meta[name=theme-color]').content = home ? '#111110' : '#f5f3ee';
@@ -566,10 +571,7 @@ function render() {
   document.querySelectorAll('.navlinks a').forEach(a => a.classList.toggle('on', a.dataset.r === r.name || (a.dataset.r === 'work' && r.name === 'detail')));
   if (home) { if (Hero.r && Hero.groups) Hero.resize(); Hero.start(); Hero.loop(); } else Hero.loop();
   if (r.name === 'contact') $('#contact').scrollIntoView(); else window.scrollTo(0, 0);
-  document.querySelectorAll('.thumb.live').forEach(el => {
-    const cv = new Viewer(el, el.dataset.model, 0x111110); cv.idle = 99; cv.zoom = el.dataset.model === 'beachboy' ? 0.74 : 0.92; cardViewers.push(cv);
-    cv.io = new IntersectionObserver(([en]) => cv.paused = !en.isIntersecting); cv.io.observe(el);
-  });
+  mountCards();
   balance();
   const v = $('#viewer');
   if (v) {
@@ -581,7 +583,7 @@ function render() {
   }
   document.querySelectorAll('[data-f]').forEach(a => a.onclick = ev => { ev.preventDefault(); filterTo(a.dataset.f); });
 }
-function filterTo(f) { $('#app').innerHTML = pages.work({filter: f}); document.querySelectorAll('[data-f]').forEach(a => a.onclick = ev => { ev.preventDefault(); filterTo(a.dataset.f); }); }
+function filterTo(f) { $('#app').innerHTML = pages.work({filter: f}); mountCards(); document.querySelectorAll('[data-f]').forEach(a => a.onclick = ev => { ev.preventDefault(); filterTo(a.dataset.f); }); }
 async function renderThumb() {
   document.body.innerHTML = '<div id="rt" style="position:fixed;inset:0"></div><style>#rt canvas{width:100%;height:100%;display:block}</style>';
   const v = new Viewer($('#rt'), RENDER, 0x1b1b19); await v.ready; v.resize();

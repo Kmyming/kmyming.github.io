@@ -262,7 +262,7 @@ window.ENTRIES = [
     skills: { used: [], gained: ['Orbital mechanics', 'FreeFlyer', 'Mission simulation', 'Literature review', 'Research writing'] },
   },
   {
-    slug: 'realtek', kind: 'experience', title: 'IC design intern', year: '2022', org: 'Realtek Semiconductor',
+    slug: 'realtek', thumb: 'img/realtek.svg', kind: 'experience', title: 'IC design intern', year: '2022', org: 'Realtek Semiconductor',
     short: 'A Verilog project on a BASYS3 FPGA, through the MOE STEM Talent Internship.',
     desc: 'Built a Verilog project on a BASYS3 FPGA through the MOE STEM Talent Internship.',
     meta: [['Period', 'Dec 2022']],
@@ -278,7 +278,7 @@ window.ENTRIES = [
     short: 'Sustainable infrastructure for ASEAN communities, from fundraising to building on site.',
     desc: 'Ran publicity campaigns fundraising over $5,000, and helped build sustainable infrastructure & solar-powered lamp posts in Na Xath Village, Laos.',
     meta: [['Role', 'Engineering Volunteer & Publicity Associate'], ['Period', 'Aug 2025 – Jun 2026'], ['Where', 'Singapore · Na Xath, Lao PDR']],
-    model: null, media: null, hero: 'img/oceanus.jpg', heroAR: '1706/2560', heroAlt: 'Project OceaNUS AY 25/26 poster, Na Xath, Laos',
+    model: null, media: null, hero: 'img/oceanus.jpg', heroAR: '1/1', heroPos: '50% 67%', thumbPos: '50% 44%', heroAlt: 'Project OceaNUS AY 25/26 poster, Na Xath, Laos',
     metrics: [['$5,000+', 'raised for the trip']],
     links: [],
     body: [
