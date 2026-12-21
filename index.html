@@ -123,6 +123,23 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 .pager b{display:block;margin-top:8px;font-size:clamp(18px,2.2vw,26px);font-weight:800;letter-spacing:-.02em}
 .edu{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:18px 0;border-top:1px solid var(--border)}
 .edu b{font-size:18px}.edu span{color:var(--muted);line-height:1.5}
+/* photo beside justified text; balance() evens out the two columns */
+.lede,.prose p,.row p,.card p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.statement{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:stretch}
+.split .statement{font-size:clamp(21px,2vw,29px);line-height:1.25}
+.split .lede,.split .prose{max-width:none}
+.split .lede{margin:18px 0 0}
+.split .prose{margin:0}.split .prose p:last-child{margin-bottom:0}
+.split.detail{margin:36px 0 0}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+.col .viewer{flex:1 1 auto;aspect-ratio:auto;min-height:460px}
+.col .vctrl{margin-top:-14px}
+.col .skillset{padding:22px 0 0}.col .btns{margin-top:0}
+.photo{position:relative;flex:1 1 auto;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.photo.art{background:#1b1b19}.photo.art img{object-fit:contain}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.col .viewer{min-height:0;aspect-ratio:4/4.2}.photo{flex:none}}
 .fade{animation:fade .5s ease both}@keyframes fade{from{transform:translateY(10px)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}}
 </style>
@@ -462,7 +479,8 @@ const pages = {
     const sk = S.topSkills.map(x => `<span>${esc(x)}</span>`).join('');
     return `
     <div class="marquee" aria-label="Top skills: ${esc(S.topSkills.join(', '))}"><div class="track" aria-hidden="true">${sk}${sk}</div></div>
-    <section class="block"><p class="statement">${S.hello[0]}</p>${S.hello.slice(1).map(p => `<p class="lede muted">${p}</p>`).join('')}</section>
+    <section class="block"><div class="split"><div class="col"><div class="photo" style="aspect-ratio:5/4"><img src="img/portrait.jpg" alt="Kow Ming Yuan" style="object-position:52% 50%"></div></div>
+      <div><p class="statement">${S.hello[0]}</p>${S.hello.slice(1).map(p => `<p class="lede muted">${p}</p>`).join('')}</div></div></section>
     <section class="block"><div class="label mono muted"><span>Selected work</span><a href="#/work">All work →</a></div>
       <div class="cards">${sel.map(cardHTML).join('')}</div></section>
     <section class="block"><div class="label mono muted"><span>Experience</span></div>
@@ -482,25 +500,25 @@ const pages = {
     const prev = E[(i - 1 + E.length) % E.length], next = E[(i + 1) % E.length];
     const media = e.model ? `<div class="viewer" id="viewer"><div class="hint mono">Drag to rotate · pinch to zoom</div></div>
         <div class="vctrl">${VIEW_CHIPS[e.model].map(([l, v, k], j) => `<button class="chip mono ${j ? '' : 'on'}" data-v="${v}" ${k ? `data-k="${k}"` : ''}>${l}</button>`).join('')}</div>`
-      : e.hero ? `<div class="thumb" style="aspect-ratio:${e.heroAR || '16/9'};${e.heroAR ? 'max-width:640px;border:0' : ''}"><img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"></div>`
+      : e.hero ? `<div class="photo ${/\.svg/.test(e.hero) ? 'art' : ''}" style="aspect-ratio:${e.heroAR || (/\.svg|fkh69/.test(e.hero) ? '4/3' : '16/9')}"><img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"></div>`
       : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
+    const prose = `<div class="prose">${e.body.map(p => `<p>${gaps(p)}</p>`).join('')}</div>`;
+    const extras = `<div class="skillset">${e.skills.used.length ? `<div><h3 class="mono muted">Skills used</h3><div class="chips">${chips(e.skills.used)}</div></div>` : ''}
+        <div><h3 class="mono muted">Skills picked up</h3><div class="chips">${chips(e.skills.gained, 'solid')}</div></div></div>
+      ${e.links.length ? `<div class="btns">${e.links.map(([l, u]) => `<a class="btn mono" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>` : ''}`;
     return `<div class="page fade"><a class="back mono muted" href="#/work">← All work</a>
       <div class="dhead"><div class="mono muted" style="margin-top:26px">${esc(e.org)}</div>
         <h1 class="${e.title.length > 40 ? 'long' : ''}">${esc(e.title)}</h1><p class="lede">${esc(e.short)}</p></div>
       <div class="meta">${e.meta.map(([k, v]) => `<div><span class="mono muted">${k}</span><div>${esc(v)}</div></div>`).join('')}</div>
-      ${media}
       ${e.metrics.length ? `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>` : ''}
-      <div class="prose">${e.body.map(p => `<p>${gaps(p)}</p>`).join('')}</div>
-      <div class="skillset">${e.skills.used.length ? `<div><h3 class="mono muted">Skills used</h3><div class="chips">${chips(e.skills.used)}</div></div>` : ''}
-        <div><h3 class="mono muted">Skills picked up</h3><div class="chips">${chips(e.skills.gained, 'solid')}</div></div></div>
-      ${e.links.length ? `<div class="btns">${e.links.map(([l, u]) => `<a class="btn mono" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>` : ''}
+      <div class="split detail"><div class="col">${media || prose}</div><div class="col">${media ? prose : ''}${extras}</div></div>
       <div class="pager"><a href="#/work/${prev.slug}"><span class="mono muted">← Previous</span><b>${esc(short(prev))}</b></a><a href="#/work/${next.slug}"><span class="mono muted">Next →</span><b>${esc(short(next))}</b></a></div>
     </div>${footHTML()}`;
   },
   about() {
     return `<div class="page fade"><div class="dhead"><h1>Hi, I'm Ming.</h1></div>
-      <img src="img/portrait.jpg" alt="Kow Ming Yuan" style="display:block;width:100%;max-width:760px;aspect-ratio:3/2;object-fit:cover">
-      <div class="prose">${S.about.map(p => `<p>${p}</p>`).join('')}</div>
+      <div class="split" style="margin:0 0 46px"><div class="col"><div class="photo" style="aspect-ratio:3/2"><img src="img/portrait.jpg" alt="Kow Ming Yuan" style="object-position:52% 50%"></div></div>
+      <div class="prose">${S.about.map(p => `<p>${p}</p>`).join('')}</div></div>
       <div class="about-sec"><h2 class="h2 mono muted">Education</h2>${S.education.map(([a, b, c]) => `<div class="edu"><b>${a}</b><span class="mono muted">${c}</span><span style="grid-column:1/-1">${b}</span></div>`).join('')}</div>
       <div class="about-sec"><h2 class="h2 mono muted">Toolkit</h2><div class="grid5" style="margin-top:18px">${Object.entries(S.skills).map(([k, v]) => `<div><h4 class="mono muted">${k}</h4><div class="chips">${chips(v)}</div></div>`).join('')}</div></div>
       <div class="about-sec"><h2 class="h2 mono muted">Recognition</h2>${S.awards.map(([a, y]) => `<div class="edu"><span style="color:var(--fg)">${a}</span><span class="mono muted">${y}</span></div>`).join('')}</div>
@@ -513,6 +531,28 @@ function contactHTML() {
     <div class="btns"><a class="btn solid mono" href="mailto:${S.email}">Email me ↗</a>${S.links.map(([l, u]) => `<a class="btn mono" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div></section>${footHTML()}`;
 }
 const footHTML = () => `<footer class="mono muted"><span>© 2026 Kow Ming Yuan</span></footer>`;
+
+// pick the media column width and where the skills/links go so the least space is left empty
+function balance() {
+  const sp = $('.split.detail'); if (!sp) return;
+  const [l, rt] = sp.children, media = l.querySelector('.photo,.viewer'); if (!media) return;
+  const ex = [...sp.querySelectorAll('.skillset,.btns')].sort((a, b) => a.matches('.btns') - b.matches('.btns'));
+  const put = n => ex.forEach((x, j) => (n >> j & 1 ? l : rt).appendChild(x));   // bit set = under the media
+  sp.style.gridTemplateColumns = ''; put(0); if (innerWidth <= 860) return;
+  // a short left column is filled by growing the media: viewers freely, photos up to ~12% crop, diagrams by padding in their own background
+  const isV = media.matches('.viewer'), art = media.matches('.art');
+  let best = null; sp.style.alignItems = 'start';
+  for (let n = 0; n < 1 << ex.length; n++) { put(n);
+    for (let f = 0.62; f >= 0.22; f -= 0.02) {
+      sp.style.gridTemplateColumns = `minmax(0,${f}fr) minmax(0,${1 - f}fr)`;
+      const d = l.offsetHeight - rt.offsetHeight, h = media.offsetHeight, w = media.offsetWidth;
+      const room = art ? h * 0.35 : isV ? Math.max(0, w * 1.15 - h) : h * 0.14;
+      const cost = (d > 0 ? d : Math.max(0, -d - room) + Math.min(-d, room) * 0.15) + Math.abs(0.5 - f) * 80;
+      if (!best || cost < best.cost) best = {cost, n, cols: sp.style.gridTemplateColumns};
+    } }
+  put(best.n); sp.style.gridTemplateColumns = best.cols; sp.style.alignItems = '';
+}
+window.addEventListener('resize', balance); if (document.fonts) document.fonts.ready.then(balance);
 
 function render() {
   const r = route();
@@ -530,6 +570,7 @@ function render() {
     const cv = new Viewer(el, el.dataset.model, 0x111110); cv.idle = 99; cv.zoom = el.dataset.model === 'beachboy' ? 0.74 : 0.92; cardViewers.push(cv);
     cv.io = new IntersectionObserver(([en]) => cv.paused = !en.isIntersecting); cv.io.observe(el);
   });
+  balance();
   const v = $('#viewer');
   if (v) {
     const e = E.find(x => x.slug === r.slug); viewer = new Viewer(v, e.model);
