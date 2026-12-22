@@ -145,7 +145,7 @@ window.ENTRIES = [
     thumb: 'img/me3243.svg',
     short: 'Upgrading a simulated TurtleBot3 from Dijkstra and Pure Pursuit to Theta* and Regulated Pure Pursuit.',
     meta: [['Role', 'Planner, controller & evaluation'], ['Period', 'Oct – Nov 2026'], ['Stack', 'ROS 2 · Gazebo · Python']],
-    layout: 'top', model: null, media: null, hero: 'img/me3243.svg',
+    layout: 'top', model: null, media: null, hero: 'img/me3243-poster.jpg', heroAR: '842/1190',
     metrics: [['−76%', 'RMS tracking error'], ['−10%', 'driven path length'], ['180 → 1', 'plans per run'], ['A', 'ME3243']],
     links: [],
     body: [
