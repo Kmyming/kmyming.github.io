@@ -52,7 +52,7 @@ section.block{padding:clamp(32px,3.4vw,48px) var(--pad);border-top:1px solid var
 .rows{border-top:1px solid var(--border)}
 .row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--border);text-decoration:none}
 .row h3{margin:0;font-size:clamp(24px,3.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.row p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.45;max-width:560px}
+.row p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
 .row .tags{text-align:right;line-height:1.8}
 .row:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 @media(max-width:640px){.row{grid-template-columns:30px 1fr}.row .tags{grid-column:2;text-align:left}}
@@ -235,7 +235,7 @@ const nodeKey = (re, fallback) => o => { let n = o; while (n && !re.test(n.name 
 let _bb2 = null, _tb = null;
 const loadBeachBoy2 = () => _bb2 ||= loadGLB('models/beachboy.glb?v=2').then(s => partsFromScene(s, o => { let n = o; while (n && !/__m\d+/.test(n.name || '')) n = n.parent; return SUB_OF((n ? n.name : o.name).split('__')[0]); }));
 const TB_NAME = {base: 'TurtleBot3 base', launcher: 'Launcher', storage: 'Helix storage', camera: 'Camera mount'};
-const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb?v=4').then(s => {
+const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb?v=5').then(s => {
   s.rotation.x = Math.PI;  // SOLIDWORKS export comes out upside down
   const key = nodeKey(/^(base|launcher|helix|storage|camera)$/, 'base');
   const r = partsFromScene(s, o => { const k = key(o); return k === 'helix' ? 'launcher' : k; });  // export's 'helix' node is only the payload ball
