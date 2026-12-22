@@ -145,7 +145,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 /* CAD on top with skills beside it, write-up full width below */
 .split.top{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:stretch}.split.top>.col:last-child{display:flex;flex-direction:column}.split.top>.col:last-child>.btns{margin-top:auto}
 .split.top .viewer{aspect-ratio:16/10;min-height:0;max-height:none}
-.split.top .col .skillset{padding:0;border-top:0}.split.top .col .metrics{grid-template-columns:1fr;gap:0;margin:0 0 30px;border-bottom:1px solid var(--border)}.split.top .metrics>div{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--border)}.split.top .metrics>div:first-child{border-top:0;padding-top:0}.split.top .metrics b{flex:none;width:3.3em;white-space:nowrap;font-size:clamp(30px,3.2vw,46px)}.split.top .metrics span{font-size:14px;margin-top:0}
+.split.top .col .skillset{padding:0;border-top:0}.split.top .col .facts{grid-template-columns:1fr;gap:0;margin:0 0 30px;border-bottom:1px solid var(--border)}.split.top .facts>div{padding:16px 0;border-top:1px solid var(--border)}.split.top .facts>div:first-child{border-top:0;padding-top:0}.split.top .facts p{font-size:clamp(16px,1.3vw,19px)}.split.top .col .metrics{grid-template-columns:1fr;gap:0;margin:0 0 30px;border-bottom:1px solid var(--border)}.split.top .metrics>div{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--border)}.split.top .metrics>div:first-child{border-top:0;padding-top:0}.split.top .metrics b{flex:none;width:3.3em;white-space:nowrap;font-size:clamp(30px,3.2vw,46px)}.split.top .metrics span{font-size:14px;margin-top:0}
 .prose.wide{max-width:none;margin:40px 0 0}@media(max-width:860px){.split.top{grid-template-columns:1fr}.prose.wide{margin-top:28px}}
 /* inline figures inside the prose: float beside the text they illustrate, full width on phones */
 .prose::after{content:'';display:block;clear:both}
@@ -514,6 +514,7 @@ const pages = {
       : e.hero ? `<div class="photo ${/\.svg/.test(e.hero) ? 'art' : ''}" style="aspect-ratio:${e.heroAR || (/\.svg|fkh69/.test(e.hero) ? '4/3' : '16/9')}"><img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"${e.heroPos ? ` style="object-position:${e.heroPos}"` : ''}></div>`
       : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
     const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
+    const facts = e.facts ? `<div class="facts">${e.facts.map(([h, t]) => `<div><div class="mono muted">${h}</div><p>${t}</p></div>`).join('')}</div>` : '';
     const mets = `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
     const prose = `<div class="prose">${e.body.map(p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : p.clear ? `<div style="clear:${p.clear}"></div>` : p.list ? `<ul>${p.list.map(li => `<li>${gaps(li)}</li>`).join('')}</ul>` : fig(p)).join('')}</div>`;
     const extras = `${e.skills.length ? `<div class="skillset"><div><h3 class="mono muted">Skills</h3><div class="chips">${chips(e.skills)}</div></div></div>` : ''}
@@ -523,8 +524,8 @@ const pages = {
         <h1 class="${e.title.length > 40 ? 'long' : ''}">${esc(e.title)}</h1><p class="lede">${esc(e.short)}</p></div>
       <div class="meta">${e.meta.map(([k, v]) => `<div><span class="mono muted">${k}</span><div>${esc(v)}</div></div>`).join('')}</div>
       ${e.metrics.length && e.layout !== 'top' ? mets : ''}
-      ${e.facts ? `<div class="facts">${e.facts.map(([h, t]) => `<div><div class="mono muted">${h}</div><p>${t}</p></div>`).join('')}</div>` : ''}
-      ${e.layout === 'top' ? `<div class="split detail top"><div class="col">${media}</div><div class="col">${e.metrics.length ? mets : ''}${extras}</div></div>${prose.replace('class="prose"', 'class="prose wide"')}`
+      ${e.facts && e.layout !== 'top' ? facts : ''}
+      ${e.layout === 'top' ? `<div class="split detail top"><div class="col">${media}</div><div class="col">${e.metrics.length ? mets : ''}${facts}${extras}</div></div>${prose.replace('class="prose"', 'class="prose wide"')}`
         : `<div class="split detail"><div class="col">${media || prose}</div><div class="col">${media ? prose : ''}${extras}</div></div>`}
       <div class="pager"><a href="#/work/${prev.slug}"><span class="mono muted">← Previous</span><b>${esc(short(prev))}</b></a><a href="#/work/${next.slug}"><span class="mono muted">Next →</span><b>${esc(short(next))}</b></a></div>
     </div>${footHTML()}`;
