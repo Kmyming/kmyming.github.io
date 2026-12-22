@@ -140,11 +140,16 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .photo.art{background:#1b1b19}.photo.art img{object-fit:contain}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.col .viewer{min-height:0;aspect-ratio:4/4.2}.photo{flex:none}}
+/* CAD on top with skills beside it, write-up full width below */
+.split.top{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:start}
+.split.top .viewer{aspect-ratio:16/10;min-height:0;max-height:none}
+.split.top .col .skillset{padding:0;border-top:0}
+.prose.wide{max-width:none;margin:40px 0 0}@media(max-width:860px){.split.top{grid-template-columns:1fr}.prose.wide{margin-top:28px}}
 /* inline figures inside the prose: float beside the text they illustrate, full width on phones */
 .prose::after{content:'';display:block;clear:both}
-.fig{margin:6px 0 22px;width:var(--w);clear:both}.fig img{display:block;width:100%;height:auto}
+.fig{margin:4px auto 12px;width:var(--w);clear:both}.fig.left{clear:left}.fig.right{clear:right}.fig img{display:block;width:100%;height:auto}
 .fig figcaption{margin-top:8px;font-size:11px;line-height:1.5;text-transform:none;letter-spacing:.02em}
-.fig.left{float:left;margin-right:28px}.fig.right{float:right;margin-left:28px}
+.fig.left{float:left;margin-right:20px}.fig.right{float:right;margin-left:20px}
 @media(max-width:860px){.fig{float:none!important;width:100%!important;margin:4px 0 22px!important}}
 .fade{animation:fade .5s ease both}@keyframes fade{from{transform:translateY(10px)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}}
@@ -171,7 +176,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=27"></script>
+<script src="content.js?v=28"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -515,7 +520,8 @@ const pages = {
         <h1 class="${e.title.length > 40 ? 'long' : ''}">${esc(e.title)}</h1><p class="lede">${esc(e.short)}</p></div>
       <div class="meta">${e.meta.map(([k, v]) => `<div><span class="mono muted">${k}</span><div>${esc(v)}</div></div>`).join('')}</div>
       ${e.metrics.length ? `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>` : ''}
-      <div class="split detail"><div class="col">${media || prose}</div><div class="col">${media ? prose : ''}${extras}</div></div>
+      ${e.layout === 'top' ? `<div class="split detail top"><div class="col">${media}</div><div class="col">${extras}</div></div>${prose.replace('class="prose"', 'class="prose wide"')}`
+        : `<div class="split detail"><div class="col">${media || prose}</div><div class="col">${media ? prose : ''}${extras}</div></div>`}
       <div class="pager"><a href="#/work/${prev.slug}"><span class="mono muted">← Previous</span><b>${esc(short(prev))}</b></a><a href="#/work/${next.slug}"><span class="mono muted">Next →</span><b>${esc(short(next))}</b></a></div>
     </div>${footHTML()}`;
   },
@@ -538,7 +544,7 @@ const footHTML = () => `<footer class="mono muted"><span>© 2026 Kow Ming Yuan</
 
 // pick the media column width and where the skills/links go so the least space is left empty
 function balance() {
-  const sp = $('.split.detail'); if (!sp) return;
+  const sp = $('.split.detail'); if (!sp || sp.classList.contains('top')) return;
   const [l, rt] = sp.children, media = l.querySelector('.photo,.viewer'); if (!media) return;
   const ex = [...sp.querySelectorAll('.skillset,.btns')].sort((a, b) => a.matches('.btns') - b.matches('.btns'));
   const put = n => ex.forEach((x, j) => (n >> j & 1 ? l : rt).appendChild(x));   // bit set = under the media
