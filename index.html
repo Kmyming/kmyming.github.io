@@ -235,7 +235,7 @@ const nodeKey = (re, fallback) => o => { let n = o; while (n && !re.test(n.name 
 let _bb2 = null, _tb = null;
 const loadBeachBoy2 = () => _bb2 ||= loadGLB('models/beachboy.glb?v=2').then(s => partsFromScene(s, o => { let n = o; while (n && !/__m\d+/.test(n.name || '')) n = n.parent; return SUB_OF((n ? n.name : o.name).split('__')[0]); }));
 const TB_NAME = {base: 'TurtleBot3 base', launcher: 'Launcher', storage: 'Helix storage', camera: 'Camera mount'};
-const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb?v=5').then(s => {
+const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb?v=6').then(s => {
   s.rotation.x = Math.PI;  // SOLIDWORKS export comes out upside down
   const key = nodeKey(/^(base|launcher|helix|storage|camera)$/, 'base');
   const r = partsFromScene(s, o => { const k = key(o); return k === 'helix' ? 'launcher' : k; });  // export's 'helix' node is only the payload ball
