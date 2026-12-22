@@ -545,7 +545,14 @@ const footHTML = () => `<footer class="mono muted"><span>© 2026 Kow Ming Yuan</
 
 // pick the media column width and where the skills/links go so the least space is left empty
 function balance() {
-  const sp = $('.split.detail'); if (!sp || sp.classList.contains('top')) return;
+  const sp = $('.split.detail'); if (!sp) return;
+  if (sp.classList.contains('top')) {
+    const [l, r] = sp.children, v = l.querySelector('.viewer,.photo,img');
+    r.style.paddingBottom = '';
+    if (v && getComputedStyle(sp).gridTemplateColumns.split(' ').length > 1)
+      r.style.paddingBottom = Math.max(0, l.getBoundingClientRect().bottom - v.getBoundingClientRect().bottom) + 'px';
+    return;
+  }
   const [l, rt] = sp.children, media = l.querySelector('.photo,.viewer'); if (!media) return;
   const ex = [...sp.querySelectorAll('.skillset,.btns')].sort((a, b) => a.matches('.btns') - b.matches('.btns'));
   const put = n => ex.forEach((x, j) => (n >> j & 1 ? l : rt).appendChild(x));   // bit set = under the media
