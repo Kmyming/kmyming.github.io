@@ -65,32 +65,19 @@ window.ENTRIES = [
     slug: 'beachboy', kind: 'project', title: 'BeachBoy', year: '2026', org: 'CDE3301 · with ReSustainability',
     thumb: 'img/beachboy.png',
     short: 'A beach-cleaning attachment for a robot base that picks litter out of wet and dry sand.',
-    meta: [['Role', 'Separator, storage & base revival'], ['Period', 'Jan – Nov 2026'], ['Team', '5 · CDE3301'], ['Partner', 'ReSustainability Pte Ltd']],
+    meta: [['Role', 'Testing & evaluation, mechanical design, project management, design engineering'], ['Period', 'Jan – Nov 2026'], ['Team', '5 · CDE3301 Ideas to Proof-of-Concept'], ['Partner', 'ReSustainability Pte Ltd']],
     model: 'beachboy', media: 'PHOTO · BeachBoy on Palawan Beach during the field test',
-    metrics: [['>80%', 'collection rate on the bench'], ['76 / 96', 'runs sand-to-bin at build 4, up from 5'], ['Top 5', 'CDE Innovation Challenge']],
+    metrics: [['>80%', 'collection rate on the bench'], ['Top 5', 'CDE Innovation Challenge'], ['A', 'CDE3301']],
     links: [['Project site', 'https://jeonwonje.github.io/beachboys/']],
     body: [
-      `Beach crews clear the wet strip by the waterline by hand. Wet sand clumps, sticks and clogs anything with a mesh, so
-      most cleaning machines stay on the dry sand. Our team of five found our own industry partner, ReSustainability, and
-      spent the year building a module for an existing robot base that could lift litter out of both.`,
-      `Before we could test anything, the base itself had to work. The BotSync Copernicus we were given had a dead onboard
-      computer, so I replaced it with a Raspberry Pi 5, cut the STM32 out of the loop and drove both motor drivers directly
-      over RS485.`,
-      `My part of the machine was the middle: the separator that shakes sand away from litter, and the bin it empties into.
-      It started as a full trommel drum, a rotating mesh cylinder like the ones used in quarries. The first rim was 3D printed
-      and too small. A bicycle rim replaced it, then we halved the drum into a rocking plate to save space, and the capstan
-      drive that rocked it died halfway through a test day. The version that worked is a friction drive held against the
-      rim by springs.`,
-      `The biggest lesson came from build 3. We changed four things at once, the numbers moved, and nobody could say which
-      change had done it. Build 4 tackled one problem at a time, and 76 of 96 runs carried debris all the way to the bin,
-      against 5 the build before. Intake in dry sand went from 67% to 92%.`,
-      `Then we took it to Palawan Beach, and intake fell to about a third. Nothing had broken; the sandpit just wasn't the
-      beach. I designed our test programme, including the NASA-TLX and System Usability Scale for the people who would
-      use it, and the field day taught us more than every bench run combined. If we built a sixth version, I would start
-      on the beach and design the intake around what we saw there. BeachBoy still reached the top five of the CDE
-      Innovation Challenge.`,
+      `Under CDE3301 Ideas to Proof-Of-Concept year-long project, my team of 5 developed and field-tested a beach-cleaning robotic platform using the BotSync Copernicus that works on both wet &amp; dry sand. Being a self-proposed project, we encountered numerous setbacks from the get go, but constantly pushed through the problems that seemed impossible to solve, eventually building a proof-of-concept that achieved Top 5 in CDE Innovation Challenge's EUREKA Track and A for CDE3301.`,
+      `When we first self-proposed our initial project idea for the module, we were met with a lot of skepticism and questioning about what we wanted to do. They felt we did not have the technical depth to execute the project and we wanted to do too many things at once, and many constantly warned us self-proposed projects usually do not do well as they tend to get lost in their own scope. Despite feeling very discouraged, we were confident in our idea, continued pitching our case and got approval to carry on the project.`,
+      `Starting from scratch while others already had pre-defined project scopes, industry partners, and even work from past batches to build on, we had to put in the extra work to catch up. The rigorous independent work, from securing partners to navigating ambiguity, was invaluable. We cold emailed various companies before securing ReSustainability Pte Ltd as our industry partner. My biggest takeaway was rediscovering the "lost engineering design mindset" Prof Aleks emphasised. Learning design engineering concepts such as the Double Diamond process, first principles thinking, morphological matrices etc massively aided us in scoping our problem &amp; finding solution gaps to form our morphological matrix, core user needs &amp; design requirements. We then could test and iterate on various low-fidelity prototypes, get feedback early on, and scope down onto our first proposed proof-of-concept. By fusing industry-focused thinking with design principles, we developed something business-viable that creates genuine societal impact. Constructing our problem-solution narrative allowed me to apply interdisciplinary frameworks, using RC4’s "fixes that fail" systems archetype to articulate exactly why current methods demand an automated solution.`,
+      `With the build phase, we were only met with setbacks after setbacks. Our only viable robotic platform available to us, the BotSync Copernicus, had to be repaired before we could even start work. As we didn't want to waste our budget procuring a new UGV, we spent the summer repairing it, reviving the base by replacing its dead onboard computer with a Raspberry Pi 5, bypassing the STM32 and driving both motor drives directly over RS485.`,
+      `The system can be split into the collection, separation and storage subsystems. I worked on the separation &amp; storage subsystems, building a friction driven oscillating half-drum separation inspired by trommel drum machinery and the detachable collection bin, testing various driving &amp; separation mechanisms, working through multiple iterations and improving the subsystems across tests. I also created and maintained our testing metrics and build log based on functional &amp; user metrics derived from design requirements and industry standards such as the NASA-TLX and System Usability Scale, improving collection across tests.`,
+      `Early in the semester, we prioritised building a complete system before testing, wanting to avoid testing a half-built machine. When we finally deployed to the sandpit, multiple failures occurred simultaneously. Most notably, debris falling off the conveyor because no one had designed the conveyor-to-drum transfer.`,
     ],
-    skills: ['Fusion 360', 'Rapid prototyping', 'Embedded systems (Raspberry Pi, RS485)', 'Test & evaluation', 'Systems design'],
+    skills: ['Fusion 360', 'Rapid prototyping', 'Embedded systems (Raspberry Pi, RS485)', 'Test & evaluation', 'Systems design', 'Design engineering'],
   },
   {
     slug: 'spot', kind: 'experience', year: '2026', org: 'UROP · Engineering Design & Innovation Centre, NUS',
