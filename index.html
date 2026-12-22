@@ -176,7 +176,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=29"></script>
+<script src="content.js?v=30"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -513,7 +513,7 @@ const pages = {
       : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
     const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
     const mets = `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
-    const prose = `<div class="prose">${e.body.map(p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : fig(p)).join('')}</div>`;
+    const prose = `<div class="prose">${e.body.map(p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : p.clear ? `<div style="clear:${p.clear}"></div>` : fig(p)).join('')}</div>`;
     const extras = `${e.skills.length ? `<div class="skillset"><div><h3 class="mono muted">Skills</h3><div class="chips">${chips(e.skills)}</div></div></div>` : ''}
       ${e.links.length ? `<div class="btns">${e.links.map(([l, u]) => `<a class="btn mono" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>` : ''}`;
     return `<div class="page fade"><a class="back mono muted" href="#/work">← All work</a>
