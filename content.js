@@ -297,7 +297,7 @@ window.ENTRIES = [
   {
     slug: 'ming-photo', kind: 'experience', title: 'MING.PHOTO', year: '2025 –', org: 'Founder and lead photographer',
     short: 'Turning eight years of photography into a sports and events business.',
-    desc: 'Shoot and deliver sports, corporate and event work for clients like HYROX Singapore and the Singapore Floorball League.',
+    desc: "Turned 8+ years of photography from a hobby into a profitable photography and videography business for sports, corporate & events. Notable events include HYROX Singapore, Singapore Floorball League, Pesta Sukan Basketball, National School Games, SIA Cabin Crew Games, PM Wong's Visit to AMGD.SG",
     meta: [['Role', 'Founder'], ['Period', 'Jan 2025 – now'], ['Clients', 'HYROX Singapore, Singapore Floorball League, SIA']],
     model: null, media: null, hero: 'img/mingphoto-floorball.jpg?v=2', heroAR: '1800/1119', heroAlt: 'VJC boys celebrating at the A Division floorball final, Our Tampines Hub',
     metrics: [['300K+', 'likes across platforms'], ['8+', 'years shooting']],
