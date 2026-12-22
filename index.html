@@ -189,7 +189,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=55"></script>
+<script src="content.js?v=56"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -569,12 +569,13 @@ function balance() {
     const [l, r] = sp.children, v = l.querySelector('.viewer,.photo,img');
     r.style.paddingBottom = ''; sp.style.gridTemplateColumns = '';
     const multi = getComputedStyle(sp).gridTemplateColumns.split(' ').length > 1, ph = l.querySelector('.photo');
-    if (multi && ph && ph.clientWidth < ph.clientHeight) {
-      // portrait hero: shrink it until its height matches the right column
-      const ar = ph.clientWidth / ph.clientHeight;
+    if (multi && ph) {
+      // photo hero: size it so its height matches the right column (within sensible widths)
+      const ar = ph.clientWidth / ph.clientHeight, W = sp.clientWidth, portrait = ar < 1;
       for (let k = 0; k < 3; k++) {
         sp.style.alignItems = 'start'; const h = r.getBoundingClientRect().height; sp.style.alignItems = '';
-        sp.style.gridTemplateColumns = `${Math.round(h * ar)}px minmax(0,1fr)`;
+        const w = Math.min(W * 0.66, Math.max(W * (portrait ? 0.34 : 0.4), h * ar));
+        sp.style.gridTemplateColumns = `${Math.round(w)}px minmax(0,1fr)`;
       }
     }
     if (v && multi)
