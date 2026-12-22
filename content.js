@@ -208,16 +208,23 @@ window.ENTRIES = [
     short: 'Building classroom tools as an intern, then going back to teach Swift, micro:bit and Figma in schools.',
     desc: 'Taught technology education classes across several schools, automated proposal writing and built a class submission tracker, automating company operations and enhancing the learning experience.',
     meta: [['Roles', 'Software Development Intern, then Trainer'], ['Period', 'Feb 2023 · Feb – Jul 2025']],
-    model: null, media: null, hero: 'img/tinkertanker.jpg', heroAR: '4/3', heroAlt: 'SwiftUI Name Card App lesson set up on a monitor, iPad and laptop',
+    model: null, media: null, hero: 'img/tinkertanker.jpg', heroAR: '4/3', heroPos: '0% 50%', heroAlt: 'SwiftUI Name Card App lesson set up on a monitor, iPad and laptop',
     metrics: [],
     links: [],
     body: [
-      `As a software development intern at TinkerTanker in 2023, I automated proposal writing with Google Workspace add-ons and built
-      a class submission tracker on the Mastodon API with Discord bots.`,
-      `In 2025 I went back as a trainer and taught Swift, micro:bit and Figma across several schools. Explaining something to a class
-      is the fastest way to find out you only half understand it, and students will find every edge case you missed.`,
+      `As a software development intern in Feb – Mar 2023 I built two tools. The first was Templater, a Google Docs add-on
+      written in Google Apps Script with HTML sidebars. It adds a Templater menu to a proposal, with forms for the intro, info and
+      closing pages. You fill in the client details and dates, and it inserts the formatted section at the cursor or at the end
+      of the document.`,
+      `The second was MastoTracker, a submission tracker for the Swift Accelerator 2023 classes. Students posted their work on the
+      company's own Mastodon server under a class hashtag. A Node.js script used the Mastodon API to search those tags, so it
+      could pull up one student's submissions, a whole class's or everyone's. It could also list who was in a class, create new
+      accounts and reply to a submission. New posts went into the class Discord through a webhook.`,
+      `In 2025 I went back as a technology education trainer and taught Swift and SwiftUI, micro:bit and Figma across several
+      schools. Explaining something to a class is the fastest way to find out you only half understand it, and students will
+      find every edge case you missed.`,
     ],
-    skills: { used: ['JavaScript', 'Apps Script'], gained: ['API integration', 'Discord bots', 'Classroom instruction', 'Public speaking'] },
+    skills: { used: ['JavaScript', 'Node.js', 'Google Apps Script', 'HTML', 'Mastodon API', 'Discord webhooks', 'Swift', 'micro:bit', 'Figma'], gained: ['API integration', 'Workflow automation', 'Classroom instruction', 'Public speaking'] },
   },
   {
     slug: 'fkh69', kind: 'project', title: 'FKH-69 MK II', year: '2022', org: 'SAFMC 2022 · Victoria Junior College',
