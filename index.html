@@ -189,7 +189,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=56"></script>
+<script src="content.js?v=57"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -310,7 +310,7 @@ const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 /* ---------------- 3D: landing hero ----------------
    Assembled: BeachBoy, TurtleBot and Spot in a line (vertical on portrait).
    Expanded: every subsystem on an ellipse around the title. */
-const RING = ['spot', 'tb_launcher', 'elec', 'carrier', 'drum', 'tb_camera', 'conveyor', 'tray', 'tb_base'];  // from the bottom, anticlockwise
+const RING = ['spot', 'tb_launcher', 'elec', 'carrier', 'drum', 'tb_camera', 'conveyor', 'tb_storage', 'tray', 'tb_base'];  // from the bottom, anticlockwise
 const Hero = {
   started: false, running: false, items: [],
   async start() {
