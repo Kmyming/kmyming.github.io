@@ -145,20 +145,19 @@ window.ENTRIES = [
     thumb: 'img/me3243.svg',
     short: 'Upgrading a simulated TurtleBot3 from Dijkstra and Pure Pursuit to Theta* and Regulated Pure Pursuit.',
     meta: [['Role', 'Planner, controller & evaluation'], ['Period', 'Oct – Nov 2026'], ['Stack', 'ROS 2 · Gazebo · Python']],
-    model: null, media: null, hero: 'img/me3243.svg',
-    metrics: [['−76%', 'RMS tracking error'], ['−10%', 'driven path length'], ['180 → 1', 'plans per run']],
+    layout: 'top', model: null, media: null, hero: 'img/me3243.svg',
+    metrics: [['−76%', 'RMS tracking error'], ['−10%', 'driven path length'], ['180 → 1', 'plans per run'], ['A', 'ME3243']],
     links: [],
     body: [
-      `The brief was a simulated TurtleBot3 with a basic Dijkstra planner and a Pure Pursuit controller, and the job was to
-      make it better. Before changing anything I wrote an evaluation node that logged every run, and a Bash script that re-ran
-      the course on its own. It felt slow at the time. It meant every change after that came with a number instead of a
-      feeling.`,
-      `Dijkstra became Theta*, which cuts corners across the grid, with Savitzky–Golay smoothing on top. Pure Pursuit became
-      Regulated Pure Pursuit with a rotate-to-heading step, so the robot slows into curves instead of swinging wide. Driven
-      paths got up to 10% shorter and RMS tracking error fell by up to 76%.`,
-      `The surprise was hiding in the logs: the robot was replanning 180 times per run. A small state machine for multi-goal
-      missions cut that to one, with almost no change to time-to-goal. On a real robot that is compute you get back. The next
-      step would be hardware, to see whether smoother paths survive wheel slip and sensor noise that a simulator never shows.`,
+      `Worked on this project under ME3243 Robotic System Design. Our group Implemented the baseline Dijkstra path planning and a pure pursuit motion controller, and developed improvements & a evaluation pipeline for results analysis. The final implementation used Theta* + SG Path Smoothing, Regulated Pure Pursuit + Rotate-to-heading, a Finite State Machine, with a evaluation node & pipeline for data analysis. This shortened driven paths by up to 10%, reducing RMS tracking error by up to 76% and reducing plans per run from 180 to 1 with minimal time to goal change.`,
+      `What I did:`,
+      { list: [
+        'Developed & implemented a Finite State Machine for multi-goal mission runs & state switching to reduce path requests from 180 to 1 per run with minimal time to goal change, potentially saving compute during sim2real deployments.',
+        'Developed a ROS 2 node and pipeline for results evaluation via published topics and data visualisation using Excel and Matplotlib, and automated evaluation runs via bash scripting.',
+        'Overall system implementation, testing & evaluation, and debugging.',
+      ] },
+      { pair: [{ img: 'img/me3243-nodes.jpg', cap: 'ROS 2 node graph', fit: 'contain', ar: '16/9' }, { img: 'img/me3243-pipeline.jpg', cap: 'testing pipeline with the evaluator node, bash scripting and analysis & plotting scripting', fit: 'contain', ar: '16/9' }] },
+      { pair: [{ img: 'img/me3243-fsm.jpg', cap: 'Behavior node state machine', fit: 'contain', ar: '16/9' }, { img: 'img/me3243-runs.jpg', cap: 'baseline vs fully improved runs', fit: 'contain', ar: '16/9' }] },
     ],
     skills: ['ROS 2', 'Path planning', 'Motion control', 'Python', 'Data analysis'],
   },
