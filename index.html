@@ -178,7 +178,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=37"></script>
+<script src="content.js?v=38"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -513,7 +513,7 @@ const pages = {
         <div class="vctrl">${VIEW_CHIPS[e.model].map(([l, v, k], j) => `<button class="chip mono ${j ? '' : 'on'}" data-v="${v}" ${k ? `data-k="${k}"` : ''}>${l}</button>`).join('')}</div>`
       : e.hero ? `<div class="photo ${/\.svg/.test(e.hero) ? 'art' : ''}" style="aspect-ratio:${e.heroAR || (/\.svg|fkh69/.test(e.hero) ? '4/3' : '16/9')}"><img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"${e.heroPos ? ` style="object-position:${e.heroPos}"` : ''}></div>`
       : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
-    const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
+    const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}${f.mt ? `;margin-top:${f.mt}` : ''}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
     const facts = e.facts ? `<div class="facts">${e.facts.map(([h, t]) => `<div><div class="mono muted">${h}</div><p>${t}</p></div>`).join('')}</div>` : '';
     const mets = `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
     const prose = `<div class="prose">${e.body.map(p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : p.clear ? `<div style="clear:${p.clear};height:${p.gap || '14px'}"></div>` : p.list ? `<ul>${p.list.map(li => `<li>${gaps(li)}</li>`).join('')}</ul>` : fig(p)).join('')}</div>`;
