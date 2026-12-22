@@ -156,7 +156,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 /* CAD on top with skills beside it, write-up full width below */
 .split.top{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:stretch}.split.top>.col:last-child{display:flex;flex-direction:column}.split.top>.col:last-child>.btns{margin-top:auto}
 .split.top .viewer{aspect-ratio:16/10;min-height:0;max-height:none}
-.split.top .col .skillset{padding:0;border-top:0}.split.top .col .facts{grid-template-columns:1fr;gap:0;margin:0 0 30px;border-bottom:1px solid var(--border)}.split.top .facts>div{padding:16px 0;border-top:1px solid var(--border)}.split.top .facts>div:first-child{border-top:0;padding-top:0}.split.top .facts p{font-size:clamp(16px,1.3vw,19px)}.split.top .col .metrics{grid-template-columns:1fr;gap:0;margin:0 0 30px;border-bottom:1px solid var(--border)}.split.top .metrics>div{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--border)}.split.top .metrics>div:first-child{border-top:0;padding-top:0}.split.top .metrics b{flex:none;min-width:3.3em;white-space:nowrap;font-size:clamp(30px,3.2vw,46px)}.split.top .metrics span{font-size:14px;margin-top:0}
+.split.top .col .skillset{padding:0;border-top:0}.split.top .col .facts{grid-template-columns:1fr;gap:0;margin:0 0 30px;border-bottom:1px solid var(--border)}.split.top .facts>div{padding:16px 0;border-top:1px solid var(--border)}.split.top .facts>div:first-child{border-top:0;padding-top:0}.split.top .facts p{font-size:clamp(16px,1.3vw,19px)}.facts ul{margin:0;padding-left:1.1em}.facts li{font-size:clamp(15px,1.15vw,17px);font-weight:600;line-height:1.45;margin:0 0 .3em;letter-spacing:-.01em}.split.top .col .metrics{grid-template-columns:1fr;gap:0;margin:0 0 30px;border-bottom:1px solid var(--border)}.split.top .metrics>div{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--border)}.split.top .metrics>div:first-child{border-top:0;padding-top:0}.split.top .metrics b{flex:none;min-width:3.3em;white-space:nowrap;font-size:clamp(30px,3.2vw,46px)}.split.top .metrics span{font-size:14px;margin-top:0}
 .prose.wide{max-width:none;margin:40px 0 0}@media(max-width:860px){.split.top{grid-template-columns:1fr}.prose.wide{margin-top:28px}}
 /* inline figures inside the prose: float beside the text they illustrate, full width on phones */
 .prose::after{content:'';display:block;clear:both}
@@ -189,7 +189,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=51"></script>
+<script src="content.js?v=52"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -525,7 +525,7 @@ const pages = {
       : e.hero ? `<div class="photo ${/\.svg/.test(e.hero) ? 'art' : ''}" style="aspect-ratio:${e.heroAR || (/\.svg|fkh69/.test(e.hero) ? '4/3' : '16/9')}">${e.heroLink ? `<a href="${e.hero}" target="_blank" rel="noopener" title="Open full size">` : ''}<img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"${e.heroPos ? ` style="object-position:${e.heroPos}"` : ''}>${e.heroLink ? '</a>' : ''}</div>`
       : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
     const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}${f.mt ? `;margin-top:${f.mt}` : ''}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
-    const facts = e.facts ? `<div class="facts">${e.facts.map(([h, t]) => `<div><div class="mono muted">${h}</div><p>${t}</p></div>`).join('')}</div>` : '';
+    const facts = e.facts ? `<div class="facts">${e.facts.map(([h, t]) => `<div><div class="mono muted">${h}</div>${Array.isArray(t) ? `<ul>${t.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${t}</p>`}</div>`).join('')}</div>` : '';
     const mets = `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
     const item = p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : p.clear ? `<div style="clear:${p.clear};height:${p.gap || '14px'}"></div>` : p.list ? `<ul>${p.list.map(li => `<li>${gaps(li)}</li>`).join('')}</ul>`
       : p.row ? `<div class="grow ${p.row}" style="--iw:${p.w || '32%'}"><div class="gimgs">${p.figs.map(f => `<figure class="gfig"><div class="gim"${f.ar ? ` style="--ar:${f.ar}"` : ''}><img src="${f.img}" alt="${esc(f.cap)}" style="object-position:${f.pos || '50% 50%'}"></div><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`).join('')}</div><div class="gtxt">${p.text.map(item).join('')}</div></div>`
