@@ -103,24 +103,22 @@ window.ENTRIES = [
     desc: 'Rebuilt both battery packs, traced a frozen hind leg to its encoder and brought Spot back to autonomous missions.',
     meta: [['Role', 'Robotics Research Intern (UROP)'], ['Period', 'May – Jul 2026'], ['Team', 'With Yi Zhang · supervised by Nicholas Chew'], ['Press', 'CDE News feature']],
     model: 'spot', media: 'PHOTO · Spot on the E2A stairs, or mid-teardown on the bench',
-    metrics: [['2', 'battery packs rebuilt from cells'], ['3', 'autonomous missions passed'], ['0', 'vendor parts used']],
+    metrics: [],
+    facts: [['Diagnosed faults', 'Chemically dead battery packs, faulty left hind leg post-reduction iC-Haus IC-MU Hall encoder'],
+      ['Repair work', 'Reverse engineered and rebuilt both battery packs, replacement of encoder IC using hotplate and reflow soldering']],
     links: [['CDE News', 'https://cde.nus.edu.sg/news/operation-spot-bringing-a-robot-dog-back-to-life/'], ['Repo', 'https://github.com/eggsacc/spot-rehab']],
     body: [
-      `Spot arrived dead. Both batteries were flat beyond saving and one hind leg froze on every boot. Boston Dynamics doesn't
-      sell parts to people like us, and the API stops above the joints, so everything we learnt had to come from the signals
-      the robot already exposed.`,
-      `I rebuilt both battery packs from Samsung 30Q cells, with ABS-GF brackets and laser-cut nickel strips. I wrote
-      <code>spot_diagnostics</code>, a ROS 2 package that plots every joint per leg, so a frozen joint shows up as a flat line.
-      Then we took the robot apart, mapped its electronics, designed a breakout board in KiCad and compared the encoder EEPROM
-      dumps byte by byte.`,
-      `Our first root cause was a bad encoder chip, and the evidence looked clean: the fault followed the chip when we swapped
-      legs. We replaced it, and both hind legs flagged. The breakout board I designed turned out to probe the wrong connector.
-      The real cause was quieter. Every teardown had worn the magnet discs the encoders read, and filing a spacer to bring the
-      air gap down to 0.15 mm brought the left leg back.`,
-      `Being wrong twice changed how I debug. I now write everything down with a date, because the log is what caught our wrong
-      assumptions, and I check whether my own testing is changing the thing I'm measuring.`,
-      `Our proof of repair was Spot standing, walking, climbing stairs and running three Autowalk missions around E2A with a
-      behaviour tree we built on the Spot SDK. We also brought the rear camera back by moving firmware over from a working one.`,
+      `Over the summer, my friend and I were presented with a unique opportunity to work on a State-of-the Art Quadruped, the Boston Dynamics SPOT as Robotics Research Interns under the Undergraduate Research Opportunity Programme (UROP), even being featured on CDE News. What made this unique was not just the robot, but what we were going to do. Instead of an application-based project with SPOT as our robotic platform, we were instead tasked to revive it, without vendor parts of joint-level API access. It was previously used in the NUS Beadz Lab as part of their IRBIS (Integrated Robotic BIM Inspection System) project, but was decommissioned due to battery failure and a faulty hind motor joint.`,
+      `The first step for diagnosis & fault analysis was to get SPOT up and running. To do so, we had to rebuilt the battery from scratch. What we did:`,
+      { list: [
+        'Reverse engineering of lithium cell layout & connections to BMS',
+        'Replication of original battery design in CAD',
+        'Custom 3D printed brackets to fit lithium cell replacement',
+        'Custom laser cut nickel tabs to join lithium cells',
+        'Rebuilt both packs on Samsung INR18650-30Q cells with reverse-engineered ABS-GF brackets and laser-cut nickel strips, spot welding 112 individual cells together.',
+      ] },
+      `With the battery fully repaired, we could finally power on the robot. We first ran a series of tests, attempting to sit, stand, walk, and ran SpotCheck which failed as the robot could not get into a sit pose. When powered on, we jogged all the legs, and identified the faulty leg to be the left hind leg as it was able to be rotated while they were meant to be locked and not back drivable. The fault could also be seen in the admin console visualiser where the leg was in an obviously awkward position, which led us to highly suspect an encoder issue. However, the visualiser only shows one instantaneous value at a time and keeps no history, so it can confirm that a joint is frozen but cannot show the shape of a joint's motion over time or compare joints side by side and had high latency of response, motivating the development of a custom diagnostics dashboard. We hence built spot_diagnostics, a ROS 2 package subscribing to /joint_states and serving per-leg time-series plots for fault analysis. From the dashboard, we could see left_hind_x as the frozen joint angle, but could not confirm which exact part of the left hind x joint was the faulty one. This led us to do a full robot teardown to understand the electronic architecture, actuator control electronics reverse engineering to understand control behaviour and location of electrical test points, and systematic component swap tests between faulty leg and working leg to isolate fault. The frozen-angle fault stayed local to the left hip through every swap, and when the cables were swapped the fault transferred to the console's right hip, which proved the boards and cables themselves work. This cleared the drivers, connectors, and communications, and directed the investigation into the sensor itself. A teardown of the hip-X motor then exposed the secondary output encoder at the harmonic-drive output, which became the prime suspect.`,
+      `We wanted actual data of the fault to check if it was a physical one or a software & configuration issue, and hence did in-circuit flash dumping of encoder config EEPROM and using the register map to decode the settings, which we compared between the healthy and faulty encoders and found them to be byte-for-byte identical, narrowing the fault to be a physical one.`,
     ],
     skills: ['Fault diagnosis', 'ROS 2', 'SPOT SDK', 'Basic KiCad PCB design', 'Li-ion battery packs', 'sensors & motors'],
   },
