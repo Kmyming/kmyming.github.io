@@ -189,7 +189,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=46"></script>
+<script src="content.js?v=47"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -529,7 +529,7 @@ const pages = {
     const mets = `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
     const item = p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : p.clear ? `<div style="clear:${p.clear};height:${p.gap || '14px'}"></div>` : p.list ? `<ul>${p.list.map(li => `<li>${gaps(li)}</li>`).join('')}</ul>`
       : p.row ? `<div class="grow ${p.row}" style="--iw:${p.w || '32%'}"><div class="gimgs">${p.figs.map(f => `<figure class="gfig"><div class="gim"${f.ar ? ` style="--ar:${f.ar}"` : ''}><img src="${f.img}" alt="${esc(f.cap)}" style="object-position:${f.pos || '50% 50%'}"></div><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`).join('')}</div><div class="gtxt">${p.text.map(item).join('')}</div></div>`
-      : p.pair ? `<div class="gpair">${p.pair.map(f => `<figure class="gfig"><div class="gim${f.fit ? ' ' + f.fit : ''}" style="aspect-ratio:${f.ar || '16/10'}"><img src="${f.img}" alt="${esc(f.cap)}" style="object-position:${f.pos || '50% 50%'}"></div><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`).join('')}</div>`
+      : p.pair ? `<div class="gpair"${p.w ? ` style="max-width:${p.w};margin-left:auto;margin-right:auto"` : ''}>${p.pair.map(f => `<figure class="gfig"><div class="gim${f.fit ? ' ' + f.fit : ''}" style="aspect-ratio:${f.ar || '16/10'}"><img src="${f.img}" alt="${esc(f.cap)}" style="object-position:${f.pos || '50% 50%'}"></div><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`).join('')}</div>`
       : fig(p);
     const prose = `<div class="prose">${e.body.map(item).join('')}</div>`;
     const extras = `${e.skills.length ? `<div class="skillset"><div><h3 class="mono muted">Skills</h3><div class="chips">${chips(e.skills)}</div></div></div>` : ''}
