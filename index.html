@@ -109,7 +109,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 .gap{background:#f0e2a8;color:#5c4a00;padding:0 3px}
 .prose{max-width:720px;margin:46px 0 10px}
 .prose p{font-size:clamp(16px,1.25vw,18px);line-height:1.7;margin:0 0 1.15em}
-.prose ul{margin:0 0 1.15em;padding-left:1.2em}.prose li{font-size:clamp(16px,1.25vw,18px);line-height:1.7;margin:0 0 .35em}
+.prose ul{margin:0 0 1.15em;padding-left:1.2em;overflow:hidden}.prose li{font-size:clamp(16px,1.25vw,18px);line-height:1.7;margin:0 0 .35em}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 40px;margin:28px 0 0}.facts .mono{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}.facts p{margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.45;font-weight:600;letter-spacing:-.01em}
 .dhead h1.long{font-size:clamp(28px,3.6vw,50px);line-height:1.02;letter-spacing:-.03em;max-width:1100px}
 .card h3.long{font-size:clamp(18px,1.6vw,22px);line-height:1.08}
@@ -178,7 +178,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=35"></script>
+<script src="content.js?v=36"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -516,7 +516,7 @@ const pages = {
     const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
     const facts = e.facts ? `<div class="facts">${e.facts.map(([h, t]) => `<div><div class="mono muted">${h}</div><p>${t}</p></div>`).join('')}</div>` : '';
     const mets = `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
-    const prose = `<div class="prose">${e.body.map(p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : p.clear ? `<div style="clear:${p.clear}"></div>` : p.list ? `<ul>${p.list.map(li => `<li>${gaps(li)}</li>`).join('')}</ul>` : fig(p)).join('')}</div>`;
+    const prose = `<div class="prose">${e.body.map(p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : p.clear ? `<div style="clear:${p.clear};height:${p.gap || '14px'}"></div>` : p.list ? `<ul>${p.list.map(li => `<li>${gaps(li)}</li>`).join('')}</ul>` : fig(p)).join('')}</div>`;
     const extras = `${e.skills.length ? `<div class="skillset"><div><h3 class="mono muted">Skills</h3><div class="chips">${chips(e.skills)}</div></div></div>` : ''}
       ${e.links.length ? `<div class="btns">${e.links.map(([l, u]) => `<a class="btn mono" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>` : ''}`;
     return `<div class="page fade"><a class="back mono muted" href="#/work">← All work</a>
