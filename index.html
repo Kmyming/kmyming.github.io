@@ -189,7 +189,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=45"></script>
+<script src="content.js?v=46"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -522,7 +522,7 @@ const pages = {
     const prev = E[(i - 1 + E.length) % E.length], next = E[(i + 1) % E.length];
     const media = e.model ? `<div class="viewer" id="viewer"><div class="hint mono">Drag to rotate · pinch to zoom</div></div>
         <div class="vctrl">${VIEW_CHIPS[e.model].map(([l, v, k], j) => `<button class="chip mono ${j ? '' : 'on'}" data-v="${v}" ${k ? `data-k="${k}"` : ''}>${l}</button>`).join('')}</div>`
-      : e.hero ? `<div class="photo ${/\.svg/.test(e.hero) ? 'art' : ''}" style="aspect-ratio:${e.heroAR || (/\.svg|fkh69/.test(e.hero) ? '4/3' : '16/9')}"><img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"${e.heroPos ? ` style="object-position:${e.heroPos}"` : ''}></div>`
+      : e.hero ? `<div class="photo ${/\.svg/.test(e.hero) ? 'art' : ''}" style="aspect-ratio:${e.heroAR || (/\.svg|fkh69/.test(e.hero) ? '4/3' : '16/9')}">${e.heroLink ? `<a href="${e.hero}" target="_blank" rel="noopener" title="Open full size">` : ''}<img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"${e.heroPos ? ` style="object-position:${e.heroPos}"` : ''}>${e.heroLink ? '</a>' : ''}</div>`
       : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
     const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}${f.mt ? `;margin-top:${f.mt}` : ''}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
     const facts = e.facts ? `<div class="facts">${e.facts.map(([h, t]) => `<div><div class="mono muted">${h}</div><p>${t}</p></div>`).join('')}</div>` : '';
@@ -567,8 +567,17 @@ function balance() {
   const sp = $('.split.detail'); if (!sp) return;
   if (sp.classList.contains('top')) {
     const [l, r] = sp.children, v = l.querySelector('.viewer,.photo,img');
-    r.style.paddingBottom = '';
-    if (v && getComputedStyle(sp).gridTemplateColumns.split(' ').length > 1)
+    r.style.paddingBottom = ''; sp.style.gridTemplateColumns = '';
+    const multi = getComputedStyle(sp).gridTemplateColumns.split(' ').length > 1, ph = l.querySelector('.photo');
+    if (multi && ph && ph.clientWidth < ph.clientHeight) {
+      // portrait hero: shrink it until its height matches the right column
+      const ar = ph.clientWidth / ph.clientHeight;
+      for (let k = 0; k < 3; k++) {
+        sp.style.alignItems = 'start'; const h = r.getBoundingClientRect().height; sp.style.alignItems = '';
+        sp.style.gridTemplateColumns = `${Math.round(h * ar)}px minmax(0,1fr)`;
+      }
+    }
+    if (v && multi)
       r.style.paddingBottom = Math.max(0, l.getBoundingClientRect().bottom - v.getBoundingClientRect().bottom) + 'px';
     return;
   }
