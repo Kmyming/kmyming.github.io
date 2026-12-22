@@ -140,6 +140,12 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .photo.art{background:#1b1b19}.photo.art img{object-fit:contain}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.col .viewer{min-height:0;aspect-ratio:4/4.2}.photo{flex:none}}
+/* inline figures inside the prose: float beside the text they illustrate, full width on phones */
+.prose::after{content:'';display:block;clear:both}
+.fig{margin:6px 0 22px;width:var(--w);clear:both}.fig img{display:block;width:100%;height:auto}
+.fig figcaption{margin-top:8px;font-size:11px;line-height:1.5;text-transform:none;letter-spacing:.02em}
+.fig.left{float:left;margin-right:28px}.fig.right{float:right;margin-left:28px}
+@media(max-width:860px){.fig{float:none!important;width:100%!important;margin:4px 0 22px!important}}
 .fade{animation:fade .5s ease both}@keyframes fade{from{transform:translateY(10px)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}}
 </style>
@@ -165,7 +171,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=23"></script>
+<script src="content.js?v=24"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -500,7 +506,8 @@ const pages = {
         <div class="vctrl">${VIEW_CHIPS[e.model].map(([l, v, k], j) => `<button class="chip mono ${j ? '' : 'on'}" data-v="${v}" ${k ? `data-k="${k}"` : ''}>${l}</button>`).join('')}</div>`
       : e.hero ? `<div class="photo ${/\.svg/.test(e.hero) ? 'art' : ''}" style="aspect-ratio:${e.heroAR || (/\.svg|fkh69/.test(e.hero) ? '4/3' : '16/9')}"><img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"${e.heroPos ? ` style="object-position:${e.heroPos}"` : ''}></div>`
       : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
-    const prose = `<div class="prose">${e.body.map(p => `<p>${gaps(p)}</p>`).join('')}</div>`;
+    const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
+    const prose = `<div class="prose">${e.body.map(p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : fig(p)).join('')}</div>`;
     const extras = `${e.skills.length ? `<div class="skillset"><div><h3 class="mono muted">Skills</h3><div class="chips">${chips(e.skills)}</div></div></div>` : ''}
       ${e.links.length ? `<div class="btns">${e.links.map(([l, u]) => `<a class="btn mono" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>` : ''}`;
     return `<div class="page fade"><a class="back mono muted" href="#/work">← All work</a>
@@ -574,7 +581,7 @@ function render() {
   if (home) { if (Hero.r && Hero.groups) Hero.resize(); Hero.start(); Hero.loop(); } else Hero.loop();
   if (r.name === 'contact') $('#contact').scrollIntoView(); else window.scrollTo(0, 0);
   mountCards();
-  balance();
+  balance(); document.querySelectorAll('.split.detail img').forEach(im => im.complete || im.addEventListener('load', balance, {once: true}));
   const v = $('#viewer');
   if (v) {
     const e = E.find(x => x.slug === r.slug); viewer = new Viewer(v, e.model);
