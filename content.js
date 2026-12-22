@@ -63,7 +63,7 @@ window.SITE = {
 window.ENTRIES = [
   {
     slug: 'beachboy', kind: 'project', title: 'BeachBoy', year: '2026', org: 'CDE3301 · with ReSustainability',
-    thumb: 'img/beachboy.png', main: ['Fusion 360', 'Mechanism design', 'Raspberry Pi 5', 'Test & evaluation'],
+    thumb: 'img/beachboy.png',
     short: 'A beach-cleaning attachment for a robot base that picks litter out of wet and dry sand.',
     meta: [['Role', 'Separator, storage & base revival'], ['Period', 'Jan – Nov 2026'], ['Team', '5 · CDE3301'], ['Partner', 'ReSustainability Pte Ltd']],
     model: 'beachboy', media: 'PHOTO · BeachBoy on Palawan Beach during the field test',
@@ -90,10 +90,7 @@ window.ENTRIES = [
       on the beach and design the intake around what we saw there. BeachBoy still reached the top five of the CDE
       Innovation Challenge.`,
     ],
-    skills: {
-      used: ['Fusion 360', '3D printing', 'Laser cutting', 'Raspberry Pi 5', 'Python'],
-      gained: ['Mechanism design', 'RS485 motor control', 'Test & evaluation design', 'NASA-TLX & SUS', 'Systems design', 'Working with an industry partner'],
-    },
+    skills: ['Fusion 360', 'Rapid prototyping', 'Embedded systems (Raspberry Pi, RS485)', 'Test & evaluation', 'Systems design'],
   },
   {
     slug: 'spot', kind: 'experience', year: '2026', org: 'UROP · Engineering Design & Innovation Centre, NUS',
@@ -101,7 +98,7 @@ window.ENTRIES = [
     card: 'Reviving a State-of-the-Art Quadruped',
     exp: ['Engineering Design & Innovation Centre @ NUS', 'Robotics Research Intern (UROP)',
       'Reviving a State-of-the-Art Quadruped: Systems Diagnostics, Failure Analysis, and Restoration of the Boston Dynamics SPOT Robot'],
-    thumb: 'img/spot.png', main: ['Fault diagnosis', 'ROS 2', 'Spot SDK', 'KiCad'],
+    thumb: 'img/spot.png',
     short: 'Diagnosing and repairing a Boston Dynamics Spot without vendor parts or joint-level access.',
     desc: 'Rebuilt both battery packs, traced a frozen hind leg to its encoder and brought Spot back to autonomous missions.',
     meta: [['Role', 'Robotics Research Intern (UROP)'], ['Period', 'May – Jul 2026'], ['Team', 'With Yi Zhang · supervised by Nicholas Chew'], ['Press', 'CDE News feature']],
@@ -125,14 +122,11 @@ window.ENTRIES = [
       `Our proof of repair was Spot standing, walking, climbing stairs and running three Autowalk missions around E2A with a
       behaviour tree we built on the Spot SDK. We also brought the rear camera back by moving firmware over from a working one.`,
     ],
-    skills: {
-      used: ['ROS 2', 'Python', 'Linux', 'Docker', 'Soldering'],
-      gained: ['Fault diagnosis', 'Spot SDK & Autowalk', 'KiCad (basic)', 'Li-ion pack building', 'Chip rework', 'EEPROM analysis', 'Engineering logbooks'],
-    },
+    skills: ['Fault diagnosis', 'ROS 2', 'SPOT SDK', 'Basic KiCad PCB design', 'Li-ion battery packs', 'sensors & motors'],
   },
   {
     slug: 'me3243', kind: 'project', title: 'Path planning & motion control', year: '2026', org: 'ME3243 Robotic System Design',
-    thumb: 'img/me3243.svg', main: ['ROS 2', 'Path planning', 'Motion control', 'Python'],
+    thumb: 'img/me3243.svg',
     short: 'Upgrading a simulated TurtleBot3 from Dijkstra and Pure Pursuit to Theta* and Regulated Pure Pursuit.',
     meta: [['Role', 'Planner, controller & evaluation'], ['Period', 'Oct – Nov 2026'], ['Stack', 'ROS 2 · Gazebo · Python']],
     model: null, media: null, hero: 'img/me3243.svg',
@@ -150,14 +144,11 @@ window.ENTRIES = [
       missions cut that to one, with almost no change to time-to-goal. On a real robot that is compute you get back. The next
       step would be hardware, to see whether smoother paths survive wheel slip and sensor noise that a simulator never shows.`,
     ],
-    skills: {
-      used: ['ROS 2', 'Python', 'Gazebo'],
-      gained: ['Path planning (Theta*)', 'Regulated Pure Pursuit', 'State machines', 'Matplotlib', 'Bash automation', 'Experiment design'],
-    },
+    skills: ['ROS 2', 'Path planning', 'Motion control', 'Python', 'Data analysis'],
   },
   {
     slug: 'amr', kind: 'project', title: 'Autonomous Mobile Robot (AMR) for modern warehouse intralogistics', year: '2026', org: 'CDE2310 Fundamentals of System Design',
-    thumb: 'img/amr.png', main: ['SOLIDWORKS', 'ROS 2', '3D printing', 'System integration'],
+    thumb: 'img/amr.png',
     short: 'Designing, implementing and validating an AMR workflow inspired by modern warehouse intralogistics, using the TurtleBot3 platform, self-designed mechanisms and ROS 2 Humble, deployed after simulation in Gazebo Fortress.',
     meta: [['Role', 'Payload mechanism & integration'], ['Period', 'Jan – Apr 2026'], ['Team', 'Group 10'], ['Stack', 'ROS 2 Humble · SOLIDWORKS']],
     model: 'turtlebot',
@@ -175,14 +166,11 @@ window.ENTRIES = [
       `On the side, I set up a GitHub Actions pipeline that used Gemini 2.5 Flash-Lite to write our changelog and pull-request
       notes, so nobody had to.`,
     ],
-    skills: {
-      used: ['SOLIDWORKS', '3D printing', 'Python', 'Git'],
-      gained: ['ROS 2 Humble', 'slam_toolbox', 'Gazebo', 'TF debugging', 'System integration', 'CONOPS', 'GitHub Actions', 'Gemini API'],
-    },
+    skills: ['SOLIDWORKS', '3D printing', 'ROS 2', 'Python', 'Systems engineering & integration', 'Git', 'GitHub Actions', 'Gemini API'],
   },
   {
     slug: 'claudius', kind: 'project', title: 'Claudius, my AI agent', year: '2026', org: 'Personal project',
-    thumb: 'img/claudius.svg', main: ['Claude Code', 'MCP', 'Python', 'Automation'],
+    thumb: 'img/claudius.svg',
     short: 'A personal AI agent with a long-term memory, reachable from Telegram.',
     meta: [['Role', 'Solo build'], ['Period', 'Jul 2026 – now'], ['Stack', 'Claude Code · MCP · Python · systemd']],
     model: null, media: null, hero: 'img/claudius.svg',
@@ -197,10 +185,7 @@ window.ENTRIES = [
       `The hard part was never the model. It was memory and boundaries: what the agent should remember, where it writes, and
       what it must never do without asking. Read-only by default turned out to be the most useful rule I set.`,
     ],
-    skills: {
-      used: ['Python', 'Linux', 'Git'],
-      gained: ['Claude Code', 'MCP', 'Agent skills', 'Context engineering', 'systemd', 'Workflow automation'],
-    },
+    skills: ['Knowledge management (LLMWiki)', 'MCP & API', 'Agent skills & persistent memory', 'AI workflow automation'],
   },
   {
     slug: 'teaching', kind: 'experience', title: 'TinkerTanker', year: '2023 – 25', org: 'Software Development Intern · Trainer',
@@ -224,11 +209,11 @@ window.ENTRIES = [
       schools. Explaining something to a class is the fastest way to find out you only half understand it, and students will
       find every edge case you missed.`,
     ],
-    skills: { used: ['JavaScript', 'Node.js', 'Google Apps Script', 'HTML', 'Mastodon API', 'Discord webhooks', 'Swift', 'micro:bit', 'Figma'], gained: ['API integration', 'Workflow automation', 'Classroom instruction', 'Public speaking'] },
+    skills: ['JavaScript (Apps Script)', 'API integration', 'Discord bots', 'Technical teaching & Classroom Instruction'],
   },
   {
     slug: 'fkh69', kind: 'project', title: 'FKH-69 MK II', year: '2022', org: 'SAFMC 2022 · Victoria Junior College',
-    thumb: 'img/fkh69.jpg', main: ['Team lead', 'Electronics', 'Flight testing'], hero: 'img/fkh69.jpg',
+    thumb: 'img/fkh69.jpg', hero: 'img/fkh69.jpg',
     short: 'A fixed-wing RC aircraft for the Singapore Amazing Flying Machine Competition.',
     meta: [['Role', 'Team lead'], ['Period', 'Jan – Mar 2022'], ['Category', 'C1 fixed wing']],
     model: null, media: null,
@@ -241,7 +226,7 @@ window.ENTRIES = [
       saved in the fuselage went back into battery or margin. It was also where I learnt that a plan only matters if the
       whole team can see it.`,
     ],
-    skills: { used: [], gained: ['Electronics', 'SWaP-C trade-offs', 'Flight testing', 'Project management'] },
+    skills: [],
   },
   {
     slug: 'mars', kind: 'project', title: 'Mars 2026', year: '2022', org: 'VJC Science Research Programme · SSEF finalist',
@@ -260,7 +245,7 @@ window.ENTRIES = [
       idea down so someone else can follow it.`,
       `School research isn't industry research, but this was where I first pictured myself doing this kind of work.`,
     ],
-    skills: { used: [], gained: ['Orbital mechanics', 'FreeFlyer', 'Mission simulation', 'Literature review', 'Research writing'] },
+    skills: [],
   },
   {
     slug: 'realtek', thumb: 'img/realtek.svg', kind: 'experience', title: 'IC design intern', year: '2022', org: 'Realtek Semiconductor',
@@ -271,7 +256,7 @@ window.ENTRIES = [
     body: [`Through the MOE STEM Talent Internship I worked on a Verilog project on the BASYS3 FPGA. It was my first look at
       hardware description languages, where you describe a circuit instead of writing steps, and it changed how I think about
       what a chip is doing.`],
-    skills: { used: [], gained: ['Verilog', 'FPGA basics'] },
+    skills: [],
   },
   {
     slug: 'oceanus', kind: 'experience', title: 'Project OceaNUS', year: '2025 – 26', org: 'Engineering Volunteer & Publicity Associate · NUS',
@@ -292,7 +277,7 @@ window.ENTRIES = [
       `Standing under a lamp post we had wired ourselves, in a village that had been dark at night, made sustainability feel
       concrete in a way no lecture had.`,
     ],
-    skills: { used: ['Photography', 'Videography', 'Content design'], gained: ['Fundraising', 'Community engagement', 'Solar installation basics'] },
+    skills: [],
   },
   {
     slug: 'ming-photo', kind: 'experience', title: 'MING.PHOTO', year: '2025 –', org: 'Founder and lead photographer',
@@ -309,6 +294,6 @@ window.ENTRIES = [
       schedule in the same week. Sport doesn't give you a second take, so I plan positions, backups and delivery before the
       event starts. That habit of preparing for the moment you only get once carries straight into field testing.`,
     ],
-    skills: { used: ['Lightroom', 'Photoshop', 'DaVinci Resolve'], gained: ['Client management', 'Pricing', 'Content distribution', 'AI workflow automation'] },
+    skills: ['AI workflow automation', 'Business operations', 'Process design', 'Content distribution and analytics', 'Client management'],
   },
 ];
