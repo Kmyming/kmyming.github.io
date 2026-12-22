@@ -131,7 +131,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 .split .lede,.split .prose{max-width:none}
 .split .lede{margin:18px 0 0}
 .split .prose{margin:0}.split .prose p:last-child{margin-bottom:0}
-.split.detail{margin:28px 0 0}
+.split.detail{margin:28px 0 0}.split.stick-l>.col:first-child,.split.stick-r>.col:last-child{align-self:start;position:sticky;top:76px}.split.stick-l .viewer,.split.stick-r .viewer{min-height:300px;max-height:calc(100vh - 400px)}
 .col{display:flex;flex-direction:column;gap:24px;min-width:0}
 .col .viewer{flex:1 1 auto;aspect-ratio:auto;min-height:460px;max-height:620px}
 .col .vctrl{margin-top:-14px}
@@ -165,7 +165,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=22"></script>
+<script src="content.js?v=23"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -535,7 +535,7 @@ function balance() {
   const [l, rt] = sp.children, media = l.querySelector('.photo,.viewer'); if (!media) return;
   const ex = [...sp.querySelectorAll('.skillset,.btns')].sort((a, b) => a.matches('.btns') - b.matches('.btns'));
   const put = n => ex.forEach((x, j) => (n >> j & 1 ? l : rt).appendChild(x));   // bit set = under the media
-  sp.style.gridTemplateColumns = ''; put(0); if (innerWidth <= 860) return;
+  sp.style.gridTemplateColumns = ''; sp.classList.remove('stick-l', 'stick-r'); put(0); if (innerWidth <= 860) return;
   // a short left column is filled by growing the media: viewers freely, photos up to ~12% crop, diagrams by padding in their own background
   const isV = media.matches('.viewer'), art = media.matches('.art');
   let best = null; sp.style.alignItems = 'start';
@@ -547,7 +547,10 @@ function balance() {
       const cost = (d > 0 ? d : Math.max(0, -d - room) + Math.min(-d, room) * 0.15) + Math.abs(0.5 - f) * 80;
       if (!best || cost < best.cost) best = {cost, n, cols: sp.style.gridTemplateColumns};
     } }
-  put(best.n); sp.style.gridTemplateColumns = best.cols; sp.style.alignItems = '';
+  put(best.n); sp.style.gridTemplateColumns = best.cols;
+  // a column much shorter than its neighbour rides along while the long one scrolls
+  const gap = l.offsetHeight - rt.offsetHeight; sp.style.alignItems = '';
+  sp.classList.toggle('stick-l', gap < -240); sp.classList.toggle('stick-r', gap > 240);
 }
 window.addEventListener('resize', balance); if (document.fonts) document.fonts.ready.then(balance);
 
