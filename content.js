@@ -41,11 +41,11 @@ window.SITE = {
     ['Victoria Junior College', 'GCE A-Levels · Physics, Chemistry, Mathematics, Economics, H3 Physics', '2021 – 2022'],
   ],
   skills: {
-    'Mechanical': ['SOLIDWORKS (CSWA)', 'Fusion 360', '3D printing', 'Laser cutting', 'Mechanism design', 'Rapid prototyping'],
-    'Robotics': ['ROS 2', 'slam_toolbox', 'Gazebo', 'RViz2', 'Spot SDK', 'Path planning', 'Motion control'],
-    'Electronics': ['KiCad (basic)', 'Raspberry Pi', 'Arduino', 'ESP32', 'RS485', 'Li-ion packs', 'Soldering & chip rework'],
-    'Software': ['Python', 'JavaScript', 'Bash', 'Linux', 'Docker', 'Git', 'GitHub Actions'],
-    'AI & tools': ['Claude Code', 'MCP', 'LLM wiki', 'Gemini API', 'Workflow automation'],
+    'Programming': ['Python', 'JavaScript', 'Responsive Web Design (freeCodeCamp Certified)'],
+    'Robotics & Software': ['ROS 2', 'SLAM Toolbox', 'Gazebo', 'RViz2', 'Spot SDK', 'Docker', 'Linux', 'Git', 'GitHub Actions'],
+    'Mechanical': ['CAD', 'SolidWorks (CSWA certified)', 'Fusion 360', '3D printing', 'laser cutting', 'rapid prototyping'],
+    'Electronics': ['Basic KiCad', 'Microcontroller & SBCs (Arduino, ESP32, Raspberry Pi)', 'Li-ion battery packs', 'sensors & motors', 'soldering & chip rework'],
+    'AI': ['Personal Knowledge Management (LLMWiki)', 'MCP & API', 'AI Workflow automation & Ops', 'Context Engineering'],
   },
   awards: [
     ['CDE Innovation Challenge, EUREKA Track: Finalist, Top 5', '2026'],

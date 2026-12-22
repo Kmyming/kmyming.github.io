@@ -165,7 +165,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=20"></script>
+<script src="content.js?v=21"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -234,12 +234,12 @@ function partsFromScene(scene, keyOf) {
 const nodeKey = (re, fallback) => o => { let n = o; while (n && !re.test(n.name || '')) n = n.parent; return n ? n.name : fallback; };
 let _bb2 = null, _tb = null;
 const loadBeachBoy2 = () => _bb2 ||= loadGLB('models/beachboy.glb?v=2').then(s => partsFromScene(s, o => { let n = o; while (n && !/__m\d+/.test(n.name || '')) n = n.parent; return SUB_OF((n ? n.name : o.name).split('__')[0]); }));
-const TB_NAME = {base: 'TurtleBot3 base', launcher: 'Launcher & magazine', camera: 'Camera mount'};
-const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb?v=3').then(s => {
+const TB_NAME = {base: 'TurtleBot3 base', launcher: 'Launcher', storage: 'Helix storage', camera: 'Camera mount'};
+const loadTurtle = () => _tb ||= loadGLB('models/turtlebot.glb?v=4').then(s => {
   s.rotation.x = Math.PI;  // SOLIDWORKS export comes out upside down
-  const key = nodeKey(/^(base|launcher|helix|camera)$/, 'base');
+  const key = nodeKey(/^(base|launcher|helix|storage|camera)$/, 'base');
   const r = partsFromScene(s, o => { const k = key(o); return k === 'helix' ? 'launcher' : k; });  // export's 'helix' node is only the payload ball
-  for (const [k, p] of Object.entries(r.parts)) p.ex = k === 'base' ? new T.Vector3() : p.centre.clone().setY(Math.max(p.centre.y, 0)).normalize().multiplyScalar(r.radius * 0.55);
+  for (const [k, p] of Object.entries(r.parts)) p.ex = k === 'base' ? new T.Vector3() : p.centre.clone().setY(Math.max(p.centre.y, 0)).normalize().multiplyScalar(r.radius * (k === 'storage' ? 0.28 : 0.55));
   return r;
 });
 /* Spot: articulated clone, posed by setting hip_y / knee joints (URDF frames, legs straight at zero) */
