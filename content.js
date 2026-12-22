@@ -164,20 +164,22 @@ window.ENTRIES = [
     thumb: 'img/amr.png',
     short: 'Designing, implementing and validating an AMR workflow inspired by modern warehouse intralogistics, using the TurtleBot3 platform, self-designed mechanisms and ROS 2 Humble, deployed after simulation in Gazebo Fortress.',
     meta: [['Role', 'Payload mechanism & integration'], ['Period', 'Jan – Apr 2026'], ['Team', 'Group 10'], ['Stack', 'ROS 2 Humble · SOLIDWORKS']],
-    model: 'turtlebot',
-    metrics: [['4', 'launcher body iterations'], ['1', 'ROS 2 package for the whole stack']],
+    layout: 'top', model: 'turtlebot',
+    metrics: [['A', 'CDE2310']],
+    facts: [['Tech stack', 'SLAM using slam_toolbox, nearest-frontier exploration, A* path planning, Pure Pursuit controller, ArUco marker detection via RPi Camera, payload storage & deployment via helix storage & Rack-and-Pinion Servo-driven launcher.']],
     links: [['Project site', 'https://kmyming.github.io/CDE2310_G10_2526/']],
     body: [
-      `The mission was to explore an unknown warehouse, find ArUco markers at each station and deliver ping-pong balls to
-      them. The team stack used slam_toolbox for mapping, frontier exploration, A* and Pure Pursuit.`,
-      `My part was the payload. I designed a servo-driven rack-and-pinion launcher with a spring, fed by a helix magazine, in
-      SOLIDWORKS. It went through four main bodies and two pushers on the printer before it fed reliably, and then I wrote
-      its ROS 2 node.`,
-      `The mechanism turned out to be the easy part. I pulled everyone's nodes into one package, and on the real robot it kept
-      losing itself. The cause was TF frames dropping, which broke the robot's idea of where it was. Fixing that closed most
-      of our sim-to-real gap and taught me that systems tend to fail at the joins between parts.`,
-      `On the side, I set up a GitHub Actions pipeline that used Gemini 2.5 Flash-Lite to write our changelog and pull-request
-      notes, so nobody had to.`,
+      `Undertook CDE2310 (Fundamentals of Systems Design), learning about systems design and engineering via a robotic system. The objective is to design, implement, and validate an Autonomous Mobile Robot (AMR) workflow inspired by modern warehouse intralogistics, using the TurtleBot3 platform, self-designed mechanisms and ROS 2 Humble, with deployment after simulation in Gazebo Fortress.`,
+      `Our tech stack: SLAM using slam_toolbox, nearest-frontier exploration, A* path planning, Pure Pursuit controller, ArUco marker detection via RPi Camera, payload storage & deployment via helix storage & Rack-and-Pinion Servo-driven launcher.`,
+      `What my work focused on:`,
+      { list: ["Mechanical subsystem payload design in SOLIDWORKS, designing a helix storage & spring-loaded rack-and-pinion ball launcher and iterating it through several 3D-printed prototypes."] },
+      `I iterated through multiple designs for the payload storage and launcher design, from doing a literature review of possible designs and initial concept designs during the Preliminary Design Review (PDR), to realising failures in my design during actual assembly and testing, and hence iterating on them till I hit the Factory Acceptance Test (FAT) standard for the mechanical subsystem. Some notable iterations were using a sector gear for the pinion, including a side wall on the launcher to prevent the ball from falling out during transfer, optimising the wall distance, pusher geometry and launcher to increase ball launch distance, and adding paper gates to prevent the balls from rolling off before launch.`,
+      { list: ["ROS 2 node development for mechanical subsystem & system integration into one ROS 2 package."] },
+      `I developed the ROS 2 node to actuate the launcher, using multithreading to time the launcher reload cycle and testing various timing configurations to optimise per the given delivery intervals. I also integrated the nodes developed by everybody for various tasks like navigation, FSM, ArUco marker detection into a single ROS 2 launch package.`,
+      { list: ["Developed general CONOPS and an automated agentic changelog & PR pipeline via GitHub Actions & Gemini 2.5 Flash Lite."] },
+      `Developed the general CONOPS during the conceptual design phase. I also sought to automate documentation by developing a simple CI pipeline with an automated agentic changelog & PR pipeline via GitHub Action using PR Agent & Gemini 2.5 Flash Lite. This allowed us to write our PR descriptions, and update our changelog automatically with every commit and PR, without us having to fuss over proper technical documentation of our project and focus on the building.`,
+      { list: ["Closed Sim2Real gaps during deployment by tracking down TF frame drops that broke the transform tree."] },
+      `The biggest challenge of this project was not the stack, but the deployment of the real-world robotics. Working with limited hardware, using a Turtlebot3 with an RPi4 and a OpenCR Board communicating with our laptop over our own hotspot, we had to optimise our stack to run within the limited compute. We faced many challenges during Sim2Real deployment. Some notable ones include Sim2Real transfer of our SLAM & Navigation stack, the hardware being barely able to keep up with running SLAM with OpenCV for ArUco marker detection, TF frame drops that broke the transform tree & stalled SLAM entirely.`,
     ],
     skills: ['SOLIDWORKS', '3D printing', 'ROS 2', 'Python', 'Systems engineering & integration', 'Git', 'GitHub Actions', 'Gemini API'],
   },
