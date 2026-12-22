@@ -169,7 +169,7 @@ window.ENTRIES = [
     facts: [['Tech stack', ['SLAM using slam_toolbox', 'Nearest-frontier exploration', 'A* path planning', 'Pure Pursuit controller', 'ArUco marker detection via RPi Camera', 'Payload storage & deployment via helix storage & Rack-and-Pinion Servo-driven launcher']]],
     links: [['Project site', 'https://kmyming.github.io/CDE2310_G10_2526/']],
     body: [
-      { row: 'left', w: '17%', figs: [{ img: 'img/amr-build.jpg', cap: 'final build of our AMR', ar: '3/4' }], text: [
+      { row: 'left', w: '28%', figs: [{ img: 'img/amr-build.jpg', cap: 'final build of our AMR', ar: '1/1', pos: '50% 62%' }], text: [
         `Undertook CDE2310 (Fundamentals of Systems Design), learning about systems design and engineering via a robotic system. The objective is to design, implement, and validate an Autonomous Mobile Robot (AMR) workflow inspired by modern warehouse intralogistics, using the TurtleBot3 platform, self-designed mechanisms and ROS 2 Humble, with deployment after simulation in Gazebo Fortress.`,
         `Our tech stack: SLAM using slam_toolbox, nearest-frontier exploration, A* path planning, Pure Pursuit controller, ArUco marker detection via RPi Camera, payload storage & deployment via helix storage & Rack-and-Pinion Servo-driven launcher.`,
       ] },
