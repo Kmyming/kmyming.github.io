@@ -329,14 +329,13 @@ window.ENTRIES = [
     desc: "Turned 8+ years of photography from a hobby into a profitable photography and videography business for sports, corporate & events. Notable events include HYROX Singapore, Singapore Floorball League, Pesta Sukan Basketball, National School Games, SIA Cabin Crew Games, PM Wong's Visit to AMGD.SG",
     meta: [['Role', 'Founder'], ['Period', 'Jan 2025 – now'], ['Clients', 'HYROX Singapore, Singapore Floorball League, SIA']],
     model: null, media: null, hero: 'img/mingphoto-floorball.jpg?v=2', heroAR: '1800/1119', heroAlt: 'VJC boys celebrating at the A Division floorball final, Our Tampines Hub',
-    metrics: [['300K+', 'likes across platforms'], ['8+', 'years shooting']],
+    metrics: [['1M+', 'views across platforms'], ['300K+', 'likes across platforms'], ['8+', 'years shooting']],
     links: [['Instagram', 'https://www.instagram.com/ming.photo/']],
     body: [
-      `MING.PHOTO is my photography and videography business for sports, corporate work and events, from HYROX Singapore and
-      the Singapore Floorball League to the SIA Cabin Crew Games.`,
-      `Running it next to a degree forced me to build systems: how I quote, how I hand over, how I keep several clients on
-      schedule in the same week. Sport doesn't give you a second take, so I plan positions, backups and delivery before the
-      event starts. That habit of preparing for the moment you only get once carries straight into field testing.`,
+      `MING.PHOTO is a hobby turned business for photography and videography, shooting sports, corporate work & events. With over 8 years of experience, I specialise in sports media, match photography & videography coverage, corporate work & event coverage, as well as the occasional product and portraiture photoshoots for brands, tourists & personal use.`,
+      `I've worked with a variety of clients & events, from producing short-form documentary series for Sunday Football League, to shooting high-stakes sporting events like HYROX Singapore & IVP/NSG/SUNIG Finals. Some notable clients & events include shooting PM Wong's visit to AMGD.SG, HYROX, Singapore Floorball League, SIA Cabin Crew Games, Pesta Sukan Basketball, IVP/NSG/SUNIG Games, Studs Up SG, KURA etc.`,
+      `As a solo founder, I manage the end-to-end operations, from the front-end client services, growth & content distribution strategy, to the backend AI workflow optimisation and systems building, as well as the end-to-end media production and delivery of high-quality visual assets.`,
+      `Check out my page and drop me a DM if you would like to engage me for my services!`,
     ],
     skills: ['AI workflow automation', 'Business operations', 'Process design', 'Content distribution and analytics', 'Client management'],
   },
