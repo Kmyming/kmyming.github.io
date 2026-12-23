@@ -106,7 +106,7 @@ window.ENTRIES = [
     metrics: [],
     facts: [['Diagnosed faults', 'Chemically dead battery packs, faulty left hind leg post-reduction iC-Haus iC-MU Hall encoder'],
       ['Repair work', 'Reverse engineered and rebuilt both battery packs, replacement of encoder IC using hotplate and reflow soldering']],
-    links: [['CDE News', 'https://cde.nus.edu.sg/news/operation-spot-bringing-a-robot-dog-back-to-life/'], ['Repo', 'https://github.com/eggsacc/spot-rehab']],
+    links: [['CDE News', 'https://cde.nus.edu.sg/news/operation-spot-bringing-a-robot-dog-back-to-life/'], ['Repo', 'https://github.com/eggsacc/spot-rehab'], ['UROP report', 'docs/spot-urop-report.pdf']],
     body: [
       `Over the summer, my friend and I were presented with a unique opportunity to work on a State-of-the-Art Quadruped, the Boston Dynamics SPOT as Robotics Research Interns under the Undergraduate Research Opportunity Programme (UROP), even being featured on CDE News. What made this unique was not just the robot, but what we were going to do. Instead of an application-based project with SPOT as our robotic platform, we were instead tasked to revive it, without vendor parts or joint-level API access. It was previously used in the NUS Beadz Lab as part of their IRBIS (Integrated Robotic BIM Inspection System) project, but was decommissioned due to battery failure and a faulty hind motor joint.`,
       { row: 'left', w: '20%', figs: [{ img: 'img/spot-battery-partial.jpg', cap: 'Battery Pack being assembled after spot welding' }, { img: 'img/spot-battery-welded.jpg', cap: 'fully welded and assembled battery pack' }], text: [
