@@ -145,7 +145,7 @@ window.ENTRIES = [
     meta: [['Role', 'Planner, controller & evaluation'], ['Period', 'Oct – Nov 2026'], ['Stack', 'ROS 2 · Gazebo · Python']],
     layout: 'top', model: null, media: null, hero: 'img/me3243-poster.jpg', heroAR: '842/1190', heroLink: true,
     metrics: [['−76%', 'RMS tracking error'], ['−10%', 'driven path length'], ['180 → 1', 'plans per run'], ['A', 'ME3243']],
-    links: [],
+    links: [['Final report', 'docs/me3243-report.pdf']],
     body: [
       `Worked on this project under ME3243 Robotic System Design. Our group implemented the baseline Dijkstra path planning and a pure pursuit motion controller, and developed improvements & an evaluation pipeline for results analysis. The final implementation used Theta* + SG Path Smoothing, Regulated Pure Pursuit + Rotate-to-heading, a Finite State Machine, with an evaluation node & pipeline for data analysis. This shortened driven paths by up to 10%, reducing RMS tracking error by up to 76% and reducing plans per run from 180 to 1 with minimal time to goal change.`,
       `What I did:`,
