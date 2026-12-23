@@ -217,7 +217,7 @@ window.ENTRIES = [
     short: 'Building classroom tools as an intern, then going back to teach Swift, micro:bit and Figma in schools.',
     desc: 'Taught technology education classes across several schools, automated proposal writing and built a class submission tracker, automating company operations and enhancing the learning experience.',
     meta: [['Roles', 'Software Development Intern, then Trainer'], ['Period', 'Feb 2023 · Feb – Jul 2025']],
-    layout: 'top', model: null, media: null, hero: 'img/tinkertanker.jpg', heroAR: '4/3', heroPos: '0% 50%', heroAlt: 'SwiftUI Name Card App lesson set up on a monitor, iPad and laptop',
+    layout: 'wrap', heroW: '50%', model: null, media: null, hero: 'img/tinkertanker.jpg', heroAR: '4/3', heroPos: '0% 50%', heroAlt: 'SwiftUI Name Card App lesson set up on a monitor, iPad and laptop',
     metrics: [],
     links: [],
     body: [
@@ -241,7 +241,7 @@ window.ENTRIES = [
   },
   {
     slug: 'fkh69', kind: 'project', title: 'FKH-69 MK II', year: '2022', org: 'SAFMC 2022 · Victoria Junior College',
-    thumb: 'img/fkh69.jpg', hero: 'img/fkh69-plane.jpg', layout: 'top',
+    thumb: 'img/fkh69.jpg', hero: 'img/fkh69-plane.jpg', layout: 'wrap', heroW: '52%',
     short: 'A fixed-wing RC aircraft for the Singapore Amazing Flying Machine Competition.',
     meta: [['Role', 'Team lead'], ['Period', 'Jan – Mar 2022'], ['Category', 'C1 fixed wing']],
     model: null, media: null,
@@ -268,7 +268,7 @@ window.ENTRIES = [
     slug: 'mars', kind: 'project', title: 'Mars 2026', year: '2022', org: 'VJC Science Research Programme · SSEF finalist',
     short: 'Finding the shortest feasible travel time to Mars with the FreeFlyer astrodynamics software.',
     meta: [['Role', 'Researcher'], ['Period', 'Dec 2021 – Mar 2022'], ['Shown at', 'SSEF 2022 (finalist) · International Elementz Fair 2022']],
-    layout: 'top', model: null, media: null, hero: 'img/mars-freeflyer.jpg', heroAlt: 'A Mars transfer simulated in FreeFlyer',
+    layout: 'wrap', heroW: '50%', model: null, media: null, hero: 'img/mars-freeflyer.jpg', heroAlt: 'A Mars transfer simulated in FreeFlyer',
     metrics: [],
     links: [['Read the paper', 'docs/mars-2026-research-paper.pdf']],
     body: [
@@ -282,7 +282,7 @@ window.ENTRIES = [
     skills: [],
   },
   {
-    slug: 'realtek', thumb: 'img/realtek-die.jpg', hero: 'img/realtek-die.jpg', heroAR: '1155/1214', layout: 'top', kind: 'experience', title: 'IC design intern', year: '2022', org: 'Realtek Semiconductor',
+    slug: 'realtek', thumb: 'img/realtek-die.jpg', hero: 'img/realtek-die.jpg', heroAR: '1155/1214', layout: 'wrap', heroW: '38%', kind: 'experience', title: 'IC design intern', year: '2022', org: 'Realtek Semiconductor',
     short: 'A Verilog project on a BASYS3 FPGA, through the MOE STEM Talent Internship.',
     desc: 'Built a Verilog project on a BASYS3 FPGA through the MOE STEM Talent Internship.',
     meta: [['Period', 'Dec 2022']],

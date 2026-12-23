@@ -164,6 +164,13 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 .fig figcaption{margin-top:8px;font-size:11px;line-height:1.5;text-transform:none;letter-spacing:.02em}
 .fig.left{float:left;margin-right:20px}.fig.right{float:right;margin-left:20px}
 @media(max-width:860px){.fig{float:none!important;width:100%!important;margin:4px 0 22px!important}}
+/* wrap layout: hero floats left, facts/skills then the write-up flow into the space beside it */
+.wrapd{margin-top:10px}.wrapd::after{content:'';display:block;clear:both}
+.wrapd .whero{float:left;width:var(--hw);margin:0 32px 18px 0}.wrapd .whero .photo{flex:none}
+.wside{display:flow-root;margin:0 0 22px}.wside .facts{grid-template-columns:1fr;gap:0;margin:0 0 22px;border-bottom:1px solid var(--border)}.wside .facts>div{padding:0 0 16px}.wside .facts p{font-size:clamp(16px,1.3vw,19px)}.wside .skillset{padding:0;border-top:0}.wside .btns{margin-top:18px}.wside>:last-child{margin-bottom:0!important}
+.wrapd .prose.wide{margin:0}.wrapd .prose::after{display:none}
+.wfig .gimgs{gap:10px}.fig.wfig{clear:both;margin-top:6px;margin-bottom:14px}
+@media(max-width:860px){.wrapd .whero{float:none;width:100%;margin:0 0 24px}}
 .fade{animation:fade .5s ease both}@keyframes fade{from{transform:translateY(10px)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}}
 </style>
@@ -189,7 +196,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=57"></script>
+<script src="content.js?v=58"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -528,6 +535,7 @@ const pages = {
     const facts = e.facts ? `<div class="facts">${e.facts.map(([h, t]) => `<div><div class="mono muted">${h}</div>${Array.isArray(t) ? `<ul>${t.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${t}</p>`}</div>`).join('')}</div>` : '';
     const mets = `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
     const item = p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : p.clear ? `<div style="clear:${p.clear};height:${p.gap || '14px'}"></div>` : p.list ? `<ul>${p.list.map(li => `<li>${gaps(li)}</li>`).join('')}</ul>`
+      : p.row && e.layout === 'wrap' ? `<figure class="fig wfig ${p.row}" style="--w:${p.w || '32%'}"><div class="gimgs">${p.figs.map(f => `<div class="gfig"><div class="gim"${f.ar ? ` style="--ar:${f.ar}"` : ''}><img src="${f.img}" alt="${esc(f.cap)}" style="object-position:${f.pos || '50% 50%'}"></div><figcaption class="mono muted">${esc(f.cap)}</figcaption></div>`).join('')}</div></figure>${p.text.map(item).join('')}`
       : p.row ? `<div class="grow ${p.row}" style="--iw:${p.w || '32%'}"><div class="gimgs">${p.figs.map(f => `<figure class="gfig"><div class="gim"${f.ar ? ` style="--ar:${f.ar}"` : ''}><img src="${f.img}" alt="${esc(f.cap)}" style="object-position:${f.pos || '50% 50%'}"></div><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`).join('')}</div><div class="gtxt">${p.text.map(item).join('')}</div></div>`
       : p.pair ? `<div class="gpair"${p.w ? ` style="max-width:${p.w};margin-left:auto;margin-right:auto"` : ''}>${p.pair.map(f => `<figure class="gfig"><div class="gim${f.fit ? ' ' + f.fit : ''}" style="aspect-ratio:${f.ar || '16/10'}"><img src="${f.img}" alt="${esc(f.cap)}" style="object-position:${f.pos || '50% 50%'}"></div><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`).join('')}</div>`
       : fig(p);
@@ -538,9 +546,10 @@ const pages = {
       <div class="dhead"><div class="mono muted" style="margin-top:26px">${esc(e.org)}</div>
         <h1 class="${e.title.length > 40 ? 'long' : ''}">${esc(e.title)}</h1><p class="lede">${esc(e.short)}</p></div>
       <div class="meta">${e.meta.map(([k, v]) => `<div><span class="mono muted">${k}</span><div>${esc(v)}</div></div>`).join('')}</div>
-      ${e.metrics.length && e.layout !== 'top' ? mets : ''}
-      ${e.facts && e.layout !== 'top' ? facts : ''}
-      ${e.layout === 'top' ? `<div class="split detail top"><div class="col">${media}</div><div class="col">${e.metrics.length ? mets : ''}${facts}${extras}</div></div>${prose.replace('class="prose"', 'class="prose wide"')}`
+      ${e.metrics.length && !/top|wrap/.test(e.layout) ? mets : ''}
+      ${e.facts && !/top|wrap/.test(e.layout) ? facts : ''}
+      ${e.layout === 'wrap' ? `<div class="wrapd"><div class="whero" style="--hw:${e.heroW || '50%'}">${media}</div><div class="wside">${e.metrics.length ? mets : ''}${facts}${extras}</div>${prose.replace('class="prose"', 'class="prose wide"')}</div>`
+        : e.layout === 'top' ? `<div class="split detail top"><div class="col">${media}</div><div class="col">${e.metrics.length ? mets : ''}${facts}${extras}</div></div>${prose.replace('class="prose"', 'class="prose wide"')}`
         : `<div class="split detail"><div class="col">${media || prose}</div><div class="col">${media ? prose : ''}${extras}</div></div>`}
       <div class="pager"><a href="#/work/${prev.slug}"><span class="mono muted">← Previous</span><b>${esc(short(prev))}</b></a><a href="#/work/${next.slug}"><span class="mono muted">Next →</span><b>${esc(short(next))}</b></a></div>
     </div>${footHTML()}`;
