@@ -18,21 +18,9 @@ window.SITE = {
     ['ming.photo', 'https://www.instagram.com/ming.photo/'],
   ],
   about: [
-    `I'm a Mechanical Engineering student at NUS on the Engineering Scholars Programme, minoring in Innovation &amp; Design and
-    Computer Science, with specialisations in Robotics and in Energy &amp; Sustainability. I spend most of my time building and
-    repairing robots: a Boston Dynamics Spot that arrived dead, a beach-cleaning machine for wet sand, a warehouse robot that
-    launches its own payloads. When I'm not doing that, I'm usually behind a camera.`,
-    `I'm a problem solver at heart, and I'm happiest when a problem is hard. Robotics gives me plenty of those. A robot fails
-    in the gaps between mechanical, electrical and software work, so fixing one means understanding all three and tracing
-    the fault back to its cause. Taking Spot apart and finding out why one leg froze on every boot was the most fun I've had
-    in engineering, precisely because we were wrong twice before we were right.`,
-    `I've loved animals for as long as I can remember, and that grew into caring about the places they live. It's why I
-    pushed for a beach-cleaning robot in CDE3301, why I spent a year with Project OceaNUS raising funds and building
-    solar-powered lamp posts in a village in Laos, and why I chose the Energy &amp; Sustainability specialisation. I want my
-    work to count for something bigger than the next product.`,
-    `My long-term goal is to bring these together: robots and engineered systems that protect wildlife, restore
-    ecosystems and make clean energy practical. I've been given more chances than most, from a scholarship to the people
-    who've taught me, and I see that as a responsibility. The best use I can make of it is to build things that do good.`,
+    `I'm a Mechanical Engineering student at NUS on the Engineering Scholars Programme, minoring in Innovation & Design and Computer Science, with specialisations in Robotics and in Energy & Sustainability. I've loved animals for as long as I can remember, and that grew into caring about the places they live. It's why I worked on BeachBoy, a beach-cleaning robot in CDE3301, why I spent a year with Project OceaNUS raising funds and building solar-powered lamp posts in a village in Laos, and why I chose the Energy & Sustainability specialisation. I want my work to count for something bigger than the next product.`,
+    `At heart, I am a problem solver, and what keeps me going is building solutions to the problems around me. I chose engineering for this purpose, to create real-world impact by delivering innovative solutions to the world's problems. Besides BeachBoy, I also worked on repairing a Boston Dynamics SPOT quadruped over the summer, an Autonomous Mobile Robot simulating warehouse intralogistics for CDE2310, Path Planning & Motion Control on a simulated TurtleBot3, Claudius, my personal AI Agent, and more. Working on these projects has developed my skillsets across the stack, such as from mechanical design, rapid prototyping, 3D printing & laser cutting, to embedded systems, microcontrollers & SBCs, software & ROS 2. Moving forward, I want to continue developing my skills especially in the areas of PCB Design, embedded systems & software, to pursue the path of being a robotics engineer. I also want to hone my skillsets valuable for energy & sustainability, wildlife conservation & nature technology, such as Machine Learning & AI, energy modelling & data analytics.`,
+    `My long-term goal is to bring these together, and provide solutions that protect our environment & wildlife. Ultimately, the biggest fulfilment for me is not the technicals of the project, but the real-world impact it brings. I want to build robots and engineered systems that protect wildlife, restore ecosystems, make clean energy practical, and leverage technology for ecology & zoology. I'm very privileged to be given the chances I have till now, and I see it as a responsibility for me to use my abilities to build things that do good.`,
   ],
   education: [
     ['National University of Singapore', 'B.Eng. Mechanical Engineering (Hons) · Engineering Scholars Programme · GPA 4.84 / 5.00', '2025 – 2028'],
