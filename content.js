@@ -196,18 +196,18 @@ window.ENTRIES = [
     slug: 'claudius', kind: 'project', title: 'Claudius, my AI agent', year: '2026', org: 'Personal project',
     thumb: 'img/claudius.svg',
     short: 'A personal AI agent with a long-term memory, reachable from Telegram.',
-    meta: [['Role', 'Solo build'], ['Period', 'Jul 2026 – now'], ['Stack', 'Claude Code · MCP · Python · systemd']],
+    meta: [['Role', 'Solo build'], ['Period', 'Jul 2026 – now'], ['Stack', 'Claude Code · LLMWiki · Telegram · exFAT · MCP & custom skills']],
     model: null, media: null, hero: 'img/claudius.svg',
     metrics: [],
     links: [],
     body: [
-      `I kept losing context between tools: project notes in one place, tasks in another, half-finished ideas everywhere. So I
-      built an agent that keeps its memory in a plain Markdown wiki and talks to me over Telegram.`,
-      `It tracks tasks across my projects, syncs deadlines to my calendar, keeps a log of what it did and runs skills I wrote for
-      it. One of them scans internship boards every day at noon, scores what it finds and sends me a short digest. It also
-      helped build this website.`,
-      `The hard part was never the model. It was memory and boundaries: what the agent should remember, where it writes, and
-      what it must never do without asking. Read-only by default turned out to be the most useful rule I set.`,
+      `Built my own personal AI agent, Claudius, with Claude Code as the harness, with LLMWiki as the Personal Knowledge Management (PKM) architecture. It is hosted locally on my laptop, is connected to Telegram so I can continue working even when I'm off my laptop, and the wiki is saved on a separate exFAT partition on my disk to allow for persistent memory access compatible with dual booting.`,
+      `I've been seeing many people build their own personal AI agents with Claude Code, Obsidian, Hermes, OpenClaw etc etc, and I wanted one as well to "10x my productivity". Using AI as a chatbot online felt very limiting, and the biggest caveat was the lack of persistent memory across sessions, tools & connections to various applications to automate my work.`,
+      `I explored various options to build my agent architecture. I looked at OpenRouter to route requests to different models to optimise costs, hosting on a VPS or on a local RPi for 24/7 availability, Obsidian vs LLMWiki vs Vector Databases for the PKM, Claude Code vs Codex vs Hermes vs OpenClaw etc for the harness. Eventually, I chose Claude Code as the harness hosted locally, LLMWiki on a separate exFAT partition for the PKM, and a custom gateway for Telegram access.`,
+      `To decide between the options, I had to first list out the requirements I wanted before building the solution, just as taught in CDE2310 & CDE3301. The biggest requirement I needed was an agent that can work on both Windows and Linux. The setup had to work on my main workspace, assisting in my personal automation & professional work etc on Windows, whilst retaining the same memory and work on robotics related work whilst on Linux. To do so, I had to create a memory that allows for read & write access on both Windows & Linux, while being able to link to files outside the wiki on both workspaces for the agent to access when given permission to. Hence, I created a separate exFAT partition on my disk, which is accessible through both OSes. On Windows, I also set up Claude Code on WSL instead, to reduce the extra set up required for Windows, as well as streamline my Telegram gateway.`,
+      `I tailored the Wiki and Telegram to fit my own needs, separating into projects and its corresponding topics within a Telegram Channel. This allowed me to work on multiple sessions remotely instead of just a single chat interface. Custom skills and tools were also essential, such as a daily Canvas scan via its API to keep track of my university submissions and deadlines, skills to keep track of my tasks and calendar, and a daily job scanner for potential internship roles.`,
+      `I also used it to automate certain workflows of MING.PHOTO, my freelance photography & videography business. I created a custom skill to update galleries in my photography portfolio page, and am in the midst of integrating my Content Calendar & planning on Notion, with Instagram and TikTok for a posting & content idea sourcing pipeline.`,
+      `The goal in the future is to dive further into the AI space, not just for my own personal use, but to really understand the technicals and possibly build solutions in energy, sustainability, wildlife conservation & Nature Tech. For now, the next step will be to develop my skills. Perhaps I might first start building a homelab to host my own local LLM to have a truly personal AI agent?`,
     ],
     skills: ['Knowledge management (LLMWiki)', 'MCP & API', 'Agent skills & persistent memory', 'AI workflow automation'],
   },
