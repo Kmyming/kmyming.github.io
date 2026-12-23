@@ -41,11 +41,11 @@ window.SITE = {
     ['Victoria Junior College', 'GCE A-Levels · Physics, Chemistry, Mathematics, Economics, H3 Physics', '2021 – 2022'],
   ],
   skills: {
-    'Robotics': ['ROS 2', 'SPOT SDK', 'Path planning', 'Motion control', 'Fault diagnosis'],
-    'Mechanical & Design': ['SOLIDWORKS', 'Fusion 360', '3D printing', 'Rapid prototyping', 'Design engineering', 'Systems design', 'Systems engineering & integration', 'Test & evaluation'],
-    'Electronics': ['Embedded systems (Raspberry Pi, RS485)', 'Basic KiCad PCB design', 'Li-ion battery packs', 'sensors & motors'],
-    'Software': ['Python', 'JavaScript (Apps Script)', 'Git', 'GitHub Actions', 'API integration', 'Discord bots', 'Data analysis'],
-    'AI': ['Knowledge management (LLMWiki)', 'MCP & API', 'Agent skills & persistent memory', 'AI workflow automation', 'Gemini API'],
+    'Robotics': ['ROS 2', 'SPOT SDK', 'Path planning', 'Motion control', 'Fault diagnosis', 'SLAM Toolbox', 'Gazebo', 'RViz2'],
+    'Mechanical & Design': ['SOLIDWORKS', 'Fusion 360', '3D printing', 'Rapid prototyping', 'Design engineering', 'Systems design', 'Systems engineering & integration', 'Test & evaluation', 'CAD', 'laser cutting'],
+    'Electronics': ['Embedded systems (Raspberry Pi, RS485)', 'Basic KiCad PCB design', 'Li-ion battery packs', 'sensors & motors', 'Microcontroller & SBCs (Arduino, ESP32, Raspberry Pi)', 'soldering & chip rework'],
+    'Software': ['Python', 'JavaScript (Apps Script)', 'Git', 'GitHub Actions', 'API integration', 'Discord bots', 'Data analysis', 'Docker', 'Linux', 'Responsive Web Design (freeCodeCamp Certified)'],
+    'AI': ['Knowledge management (LLMWiki)', 'MCP & API', 'Agent skills & persistent memory', 'AI workflow automation', 'Gemini API', 'Context Engineering'],
     'Business & Teaching': ['Business operations', 'Process design', 'Content distribution and analytics', 'Client management', 'Technical teaching & Classroom Instruction'],
   },
   awards: [
