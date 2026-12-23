@@ -41,11 +41,12 @@ window.SITE = {
     ['Victoria Junior College', 'GCE A-Levels · Physics, Chemistry, Mathematics, Economics, H3 Physics', '2021 – 2022'],
   ],
   skills: {
-    'Programming': ['Python', 'JavaScript', 'Responsive Web Design (freeCodeCamp Certified)'],
-    'Robotics & Software': ['ROS 2', 'SLAM Toolbox', 'Gazebo', 'RViz2', 'Spot SDK', 'Docker', 'Linux', 'Git', 'GitHub Actions'],
-    'Mechanical': ['CAD', 'SolidWorks (CSWA certified)', 'Fusion 360', '3D printing', 'laser cutting', 'rapid prototyping'],
-    'Electronics': ['Basic KiCad', 'Microcontroller & SBCs (Arduino, ESP32, Raspberry Pi)', 'Li-ion battery packs', 'sensors & motors', 'soldering & chip rework'],
-    'AI': ['Personal Knowledge Management (LLMWiki)', 'MCP & API', 'AI Workflow automation & Ops', 'Context Engineering'],
+    'Robotics': ['ROS 2', 'SPOT SDK', 'Path planning', 'Motion control', 'Fault diagnosis'],
+    'Mechanical & Design': ['SOLIDWORKS', 'Fusion 360', '3D printing', 'Rapid prototyping', 'Design engineering', 'Systems design', 'Systems engineering & integration', 'Test & evaluation'],
+    'Electronics': ['Embedded systems (Raspberry Pi, RS485)', 'Basic KiCad PCB design', 'Li-ion battery packs', 'sensors & motors'],
+    'Software': ['Python', 'JavaScript (Apps Script)', 'Git', 'GitHub Actions', 'API integration', 'Discord bots', 'Data analysis'],
+    'AI': ['Knowledge management (LLMWiki)', 'MCP & API', 'Agent skills & persistent memory', 'AI workflow automation', 'Gemini API'],
+    'Business & Teaching': ['Business operations', 'Process design', 'Content distribution and analytics', 'Client management', 'Technical teaching & Classroom Instruction'],
   },
   awards: [
     ['CDE Innovation Challenge, EUREKA Track: Finalist, Top 5', '2026'],
