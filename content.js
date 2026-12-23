@@ -305,17 +305,15 @@ window.ENTRIES = [
     desc: 'Ran publicity campaigns fundraising over $5,000, and helped build sustainable infrastructure & solar-powered lamp posts in Na Xath Village, Laos.',
     meta: [['Role', 'Engineering Volunteer & Publicity Associate'], ['Period', 'Aug 2025 – Jun 2026'], ['Where', 'Singapore · Na Xath, Lao PDR']],
     model: null, media: null, hero: 'img/oceanus.jpg', heroAR: '1/1', heroPos: '50% 67%', thumbPos: '50% 44%', heroAlt: 'Project OceaNUS AY 25/26 poster, Na Xath, Laos',
-    metrics: [['$5,000+', 'raised for the trip']],
+    metrics: [['$5,000+', 'raised for the trip'], ['20', 'solar lamp posts built'], ['1', 'school wall built']],
     links: [],
     body: [
-      `Project OceaNUS is a student-led community project started by NUS Environmental Engineering students, aiming to improve
-      living conditions in ASEAN communities with sustainable infrastructure.`,
-      `I was both an engineering volunteer and a publicity associate. I produced the publicity for our fundraising campaigns and
-      workshops, which raised over $5,000. On the overseas trip to Na Xath village in Lao PDR, we built sustainable infrastructure
-      and solar-powered lamp posts. Back home
-      we ran tree planting, mangrove clean-ups and upcycling workshops with Children's Wishing Well.`,
-      `Standing under a lamp post we had wired ourselves, in a village that had been dark at night, made sustainability feel
-      concrete in a way no lecture had.`,
+      `Project OceaNUS is a student-led community project started by NUS Environmental Engineering students, and our aim is to improve living conditions in ASEAN communities with sustainable infrastructure.`,
+      `I was both an engineering volunteer and a publicity associate. As a publicity associate, I produced the publicity material as well as merchandise designs for our fundraising campaigns and workshops, raising over $5,000. I also participated in local community immersion workshops such as tree planting, mangrove cleanups and upcycling workshops with organisations like NUS ToddyCats & Children's Wishing Well, spreading the word on sustainability and participating in activities that conserved the environment.`,
+      `This culminated in our main Overseas Community Immersion Programme (OCIP) trip to Lao PDR, where we built critical sustainable infrastructure like 20 solar-powered lamp posts and a school wall for their primary school in Na Xath Village. You could say that this trip was life-changing for a multitude of reasons.`,
+      `Installing infrastructure that was not just beneficial to the village, but also sustainable for the environment, made me realise that social issues are not mutually exclusive. We can uplift rural communities, whilst also ensuring environmental sustainability. The sustainable method may also be the most optimal solution for these rural communities as well. In this case, having lamp posts that were solar powered were much better than normal ones, as they did not have to depend on the inconsistent power grid, were easier to construct & maintain, had better reliability and lower cost whilst ensuring environmental sustainability. It made me realise engineering sustainability does not just benefit the environment, but can have a much larger positive social impact as well.`,
+      `Seeing the lamp posts light up the otherwise pitch dark roads, the wall keeping the cows out of the school giving the students a more conducive place to study, made me realise the real world impact I can have with my engineering skillset. It deepened my resolve to use engineering for good use, to deliver these kinds of real-world impacts on communities, the environment and wildlife conservation.`,
+      `Not only that, immersing myself in a completely different culture, living environment, and once-in-a-lifetime situations changed my perspective on life and awakened dreams I had long forgotten about. It made me realise the immense privilege I have in Singapore, as a University student being able to study what I wanted in NUS. With this immense privilege, it is only right I use it to do better for the world. It emboldened my resolve to use engineering & robotics to make real-world impact in energy & sustainability, wildlife conservation and nature technology, to create a better world for all of us to live in.`,
     ],
     skills: [],
   },
