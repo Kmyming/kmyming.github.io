@@ -168,7 +168,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 .wrapd{margin-top:10px}.wrapd::after{content:'';display:block;clear:both}
 .wrapd .whero{float:left;width:var(--hw);margin:0 32px 18px 0}.wrapd .whero .photo{flex:none}
 .wside{display:flow-root;margin:0 0 22px}.wside .facts{grid-template-columns:1fr;gap:0;margin:0 0 22px;border-bottom:1px solid var(--border)}.wside .facts>div{padding:0 0 16px}.wside .facts p{font-size:clamp(16px,1.3vw,19px)}.wside .skillset{padding:0;border-top:0}.wside .btns{margin-top:18px}.wside>:last-child{margin-bottom:0!important}
-.wrapd .prose.wide{margin:0}.wrapd .prose::after{display:none}
+.wside .metrics{grid-template-columns:1fr;gap:0;margin:0 0 22px;border-bottom:1px solid var(--border)}.wside .metrics>div{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--border)}.wside .metrics>div:first-child{border-top:0;padding-top:0}.wside .metrics b{flex:none;min-width:3.3em;white-space:nowrap;font-size:clamp(30px,3.2vw,46px)}.wside .metrics span{font-size:14px;margin-top:0}.wrapd .prose.wide{margin:0}.wrapd .prose::after{display:none}
 .wfig .gimgs{gap:10px}.fig.wfig{clear:both;margin-top:6px;margin-bottom:14px}
 @media(max-width:860px){.wrapd .whero{float:none;width:100%;margin:0 0 24px}}
 /* label above the figure (AMR: course code over the grade), tighter gap to the facts below */
@@ -198,7 +198,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=64"></script>
+<script src="content.js?v=65"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -533,7 +533,7 @@ const pages = {
         <div class="vctrl">${VIEW_CHIPS[e.model].map(([l, v, k], j) => `<button class="chip mono ${j ? '' : 'on'}" data-v="${v}" ${k ? `data-k="${k}"` : ''}>${l}</button>`).join('')}</div>`
       : e.hero ? `<div class="photo ${/\.svg/.test(e.hero) ? 'art' : ''}" style="aspect-ratio:${e.heroAR || (/\.svg|fkh69/.test(e.hero) ? '4/3' : '16/9')}">${e.heroLink ? `<a href="${e.hero}" target="_blank" rel="noopener" title="Open full size">` : ''}<img src="${e.hero}" alt="${esc(e.heroAlt || e.title)}"${e.heroPos ? ` style="object-position:${e.heroPos}"` : ''}>${e.heroLink ? '</a>' : ''}</div>`
       : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
-    const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}${f.mt ? `;margin-top:${f.mt}` : ''}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
+    const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}${f.mt ? `;margin-top:${f.mt}` : ''}${f.cl ? `;clear:${f.cl}` : ''}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
     const facts = e.facts ? `<div class="facts">${e.facts.map(([h, t]) => `<div><div class="mono muted">${h}</div>${Array.isArray(t) ? `<ul>${t.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${t}</p>`}</div>`).join('')}</div>` : '';
     const mets = `<div class="metrics${e.metricsStack ? ' stack' : ''}">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
     const item = p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : p.clear ? `<div style="clear:${p.clear};height:${p.gap || '14px'}"></div>` : p.list ? `<ul>${p.list.map(li => `<li>${gaps(li)}</li>`).join('')}</ul>`
