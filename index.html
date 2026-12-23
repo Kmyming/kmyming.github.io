@@ -171,6 +171,8 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 .wrapd .prose.wide{margin:0}.wrapd .prose::after{display:none}
 .wfig .gimgs{gap:10px}.fig.wfig{clear:both;margin-top:6px;margin-bottom:14px}
 @media(max-width:860px){.wrapd .whero{float:none;width:100%;margin:0 0 24px}}
+/* label above the figure (AMR: course code over the grade), tighter gap to the facts below */
+.split.top .metrics.stack>div{flex-direction:column-reverse;align-items:flex-start;gap:2px;padding-bottom:12px}.split.top .metrics.stack span{font-size:13px}.split.top .col .metrics.stack{margin-bottom:-4px}
 .fade{animation:fade .5s ease both}@keyframes fade{from{transform:translateY(10px)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}}
 </style>
@@ -196,7 +198,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 <main id="app"></main>
 
 <script src="three.bundle.js"></script>
-<script src="content.js?v=60"></script>
+<script src="content.js?v=61"></script>
 <script>
 'use strict';
 const T = window.THREE, S = window.SITE, E = window.ENTRIES;
@@ -533,7 +535,7 @@ const pages = {
       : e.media ? `<div class="ph mono">${esc(e.media)}</div>` : '';
     const fig = f => `<figure class="fig ${f.side || ''}" style="--w:${f.w || '100%'}${f.mt ? `;margin-top:${f.mt}` : ''}"><img src="${f.img}" alt="${esc(f.cap)}"><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`;
     const facts = e.facts ? `<div class="facts">${e.facts.map(([h, t]) => `<div><div class="mono muted">${h}</div>${Array.isArray(t) ? `<ul>${t.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${t}</p>`}</div>`).join('')}</div>` : '';
-    const mets = `<div class="metrics">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+    const mets = `<div class="metrics${e.metricsStack ? ' stack' : ''}">${e.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
     const item = p => typeof p === 'string' ? `<p>${gaps(p)}</p>` : p.clear ? `<div style="clear:${p.clear};height:${p.gap || '14px'}"></div>` : p.list ? `<ul>${p.list.map(li => `<li>${gaps(li)}</li>`).join('')}</ul>`
       : p.row && e.layout === 'wrap' ? `<figure class="fig wfig ${p.row}" style="--w:${p.w || '32%'}"><div class="gimgs">${p.figs.map(f => `<div class="gfig"><div class="gim"${f.ar ? ` style="--ar:${f.ar}"` : ''}><img src="${f.img}" alt="${esc(f.cap)}" style="object-position:${f.pos || '50% 50%'}"></div><figcaption class="mono muted">${esc(f.cap)}</figcaption></div>`).join('')}</div></figure>${p.text.map(item).join('')}`
       : p.row ? `<div class="grow ${p.row}" style="--iw:${p.w || '32%'}"><div class="gimgs">${p.figs.map(f => `<figure class="gfig"><div class="gim"${f.ar ? ` style="--ar:${f.ar}"` : ''}><img src="${f.img}" alt="${esc(f.cap)}" style="object-position:${f.pos || '50% 50%'}"></div><figcaption class="mono muted">${esc(f.cap)}</figcaption></figure>`).join('')}</div><div class="gtxt">${p.text.map(item).join('')}</div></div>`

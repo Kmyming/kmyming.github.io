@@ -165,7 +165,7 @@ window.ENTRIES = [
     short: 'Designing, implementing and validating an AMR workflow inspired by modern warehouse intralogistics, using the TurtleBot3 platform, self-designed mechanisms and ROS 2 Humble, deployed after simulation in Gazebo Fortress.',
     meta: [['Role', 'Payload mechanism & integration'], ['Period', 'Jan – Apr 2026'], ['Team', 'Group 10'], ['Stack', 'ROS 2 Humble · SOLIDWORKS']],
     layout: 'top', model: 'turtlebot',
-    metrics: [['A', 'CDE2310']],
+    metricsStack: true, metrics: [['A', 'CDE2310']],
     facts: [['Tech stack', ['SLAM using slam_toolbox', 'Nearest-frontier exploration', 'A* path planning', 'Pure Pursuit controller', 'ArUco marker detection via RPi Camera', 'Payload storage & deployment via helix storage & Rack-and-Pinion Servo-driven launcher']]],
     links: [['Project site', 'https://kmyming.github.io/CDE2310_G10_2526/']],
     body: [
