@@ -173,6 +173,7 @@ footer{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));border-t
 @media(max-width:860px){.wrapd .whero{float:none;width:100%;margin:0 0 24px}}
 /* label above the figure (AMR: course code over the grade), tighter gap to the facts below */
 .split.top .metrics.stack>div{flex-direction:column-reverse;align-items:flex-start;gap:2px;padding-bottom:12px}.split.top .metrics.stack span{font-size:13px}.split.top .col .metrics.stack{margin-bottom:-4px}
+.aboutsplit{margin:0 0 30px}.aboutsplit::after{content:'';display:block;clear:both}.aboutsplit .photo{float:left;width:47%;aspect-ratio:auto;height:520px;margin:6px 40px 14px 0}.aboutsplit .prose{max-width:none;margin:0}.aboutsplit .prose p:last-child{margin-bottom:0}@media(max-width:860px){.aboutsplit .photo{float:none;width:100%;height:auto!important;aspect-ratio:3/2;margin:0 0 24px}}
 .fade{animation:fade .5s ease both}@keyframes fade{from{transform:translateY(10px)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}}
 </style>
@@ -558,7 +559,7 @@ const pages = {
   },
   about() {
     return `<div class="page fade"><div class="dhead"><h1>Hi, I'm Ming.</h1></div>
-      <div class="split aboutsplit" style="margin:0 0 30px"><div class="col"><div class="photo" style="aspect-ratio:3/2"><img src="img/portrait.jpg" alt="Kow Ming Yuan" style="object-position:52% 50%"></div></div>
+      <div class="aboutsplit"><div class="photo"><img src="img/portrait.jpg" alt="Kow Ming Yuan" style="object-position:52% 50%"></div>
       <div class="prose">${S.about.map(p => `<p>${p}</p>`).join('')}</div></div>
       <div class="about-sec"><h2 class="h2 mono muted">Education</h2>${S.education.map(([a, b, c]) => `<div class="edu"><b>${a}</b><span class="mono muted">${c}</span><span style="grid-column:1/-1">${b}</span></div>`).join('')}</div>
       <div class="about-sec"><h2 class="h2 mono muted">Toolkit</h2><div class="grid5" style="margin-top:18px">${Object.entries(S.skills).map(([k, v]) => `<div><h4 class="mono muted">${k}</h4><div class="chips">${chips(v)}</div></div>`).join('')}</div></div>
@@ -576,13 +577,10 @@ const footHTML = () => `<footer class="mono muted"><span>© 2026 Kow Ming Yuan</
 // pick the media column width and where the skills/links go so the least space is left empty
 function balance() {
   const ab = $('.aboutsplit');
-  if (ab) {  // about: photo ends level with the bottom of the second paragraph
+  if (ab) {  // about: photo floats beside the first two paragraphs; the rest run full width under it
     const ph = ab.querySelector('.photo'), ps = ab.querySelectorAll('.prose p');
-    ph.style.height = ''; ph.style.aspectRatio = ''; ab.style.alignItems = '';
-    if (innerWidth > 860 && ps[1]) {
-      ab.style.alignItems = 'start'; ph.style.aspectRatio = 'auto';
-      ph.style.height = Math.round(ps[1].getBoundingClientRect().bottom - ph.getBoundingClientRect().top) + 'px';
-    }
+    ph.style.height = '';
+    if (innerWidth > 860 && ps[1]) for (let k = 0; k < 4; k++) ph.style.height = Math.ceil(ps[1].getBoundingClientRect().bottom - ph.getBoundingClientRect().top) + 'px';
   }
   const sp = $('.split.detail'); if (!sp) return;
   if (sp.classList.contains('top')) {
