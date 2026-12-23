@@ -558,7 +558,7 @@ const pages = {
   },
   about() {
     return `<div class="page fade"><div class="dhead"><h1>Hi, I'm Ming.</h1></div>
-      <div class="split" style="margin:0 0 30px"><div class="col"><div class="photo" style="aspect-ratio:3/2"><img src="img/portrait.jpg" alt="Kow Ming Yuan" style="object-position:52% 50%"></div></div>
+      <div class="split aboutsplit" style="margin:0 0 30px"><div class="col"><div class="photo" style="aspect-ratio:3/2"><img src="img/portrait.jpg" alt="Kow Ming Yuan" style="object-position:52% 50%"></div></div>
       <div class="prose">${S.about.map(p => `<p>${p}</p>`).join('')}</div></div>
       <div class="about-sec"><h2 class="h2 mono muted">Education</h2>${S.education.map(([a, b, c]) => `<div class="edu"><b>${a}</b><span class="mono muted">${c}</span><span style="grid-column:1/-1">${b}</span></div>`).join('')}</div>
       <div class="about-sec"><h2 class="h2 mono muted">Toolkit</h2><div class="grid5" style="margin-top:18px">${Object.entries(S.skills).map(([k, v]) => `<div><h4 class="mono muted">${k}</h4><div class="chips">${chips(v)}</div></div>`).join('')}</div></div>
@@ -575,6 +575,15 @@ const footHTML = () => `<footer class="mono muted"><span>© 2026 Kow Ming Yuan</
 
 // pick the media column width and where the skills/links go so the least space is left empty
 function balance() {
+  const ab = $('.aboutsplit');
+  if (ab) {  // about: photo ends level with the bottom of the second paragraph
+    const ph = ab.querySelector('.photo'), ps = ab.querySelectorAll('.prose p');
+    ph.style.height = ''; ph.style.aspectRatio = ''; ab.style.alignItems = '';
+    if (innerWidth > 860 && ps[1]) {
+      ab.style.alignItems = 'start'; ph.style.aspectRatio = 'auto';
+      ph.style.height = Math.round(ps[1].getBoundingClientRect().bottom - ph.getBoundingClientRect().top) + 'px';
+    }
+  }
   const sp = $('.split.detail'); if (!sp) return;
   if (sp.classList.contains('top')) {
     const [l, r] = sp.children, v = l.querySelector('.viewer,.photo,img');

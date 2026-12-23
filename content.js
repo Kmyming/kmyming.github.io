@@ -34,7 +34,7 @@ window.SITE = {
     'Electronics': ['Embedded systems (Raspberry Pi, RS485)', 'Basic KiCad PCB design', 'Li-ion battery packs', 'sensors & motors', 'Microcontroller & SBCs (Arduino, ESP32, Raspberry Pi)', 'soldering & chip rework'],
     'Software': ['Python', 'JavaScript (Apps Script)', 'Git', 'GitHub Actions', 'API integration', 'Discord bots', 'Data analysis', 'Docker', 'Linux', 'Responsive Web Design (freeCodeCamp Certified)'],
     'AI': ['Knowledge management (LLMWiki)', 'MCP & API', 'Agent skills & persistent memory', 'AI workflow automation', 'Gemini API', 'Context Engineering'],
-    'Business & Teaching': ['Business operations', 'Process design', 'Content distribution and analytics', 'Client management', 'Technical teaching & Classroom Instruction'],
+    'Business & Teaching': ['Business operations', 'Content distribution and analytics', 'Client management', 'Technical teaching & Classroom Instruction'],
   },
   awards: [
     ['CDE Innovation Challenge, EUREKA Track: Finalist, Top 5', '2026'],
@@ -326,6 +326,6 @@ window.ENTRIES = [
       `As a solo founder, I manage the end-to-end operations, from the front-end client services, growth & content distribution strategy, to the backend AI workflow optimisation and systems building, as well as the end-to-end media production and delivery of high-quality visual assets.`,
       `Check out my page and drop me a DM if you would like to engage me for my services!`,
     ],
-    skills: ['AI workflow automation', 'Business operations', 'Process design', 'Content distribution and analytics', 'Client management'],
+    skills: ['AI workflow automation', 'Business operations', 'Content distribution and analytics', 'Client management'],
   },
 ];
