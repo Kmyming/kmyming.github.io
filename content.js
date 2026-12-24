@@ -24,7 +24,7 @@ window.SITE = {
   ],
   education: [
     ['National University of Singapore', 'B.Eng. Mechanical Engineering (Hons) · Engineering Scholars Programme · GPA 4.84 / 5.00', '2025 – 2028'],
-    ['University of Waterloo', 'Exchange · Feedback control, thermodynamics, mechanics of machines', 'Jan – Apr 2027'],
+    ['University of Waterloo', 'Exchange · Feedback control systems, thermodynamics, mechanics of machines, computer organisation, HVAC systems, equipment & energy efficiency', 'Jan – Apr 2027'],
     ['Hanyang University', 'Winter School · Numerical Analysis (A+)', '2025 – 2026'],
     ['Victoria Junior College', 'GCE A-Levels · Physics, Chemistry, Mathematics, Economics, H3 Physics', '2021 – 2022'],
   ],
