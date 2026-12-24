@@ -29,7 +29,7 @@ window.SITE = {
     ['Victoria Junior College', 'GCE A-Levels · Physics, Chemistry, Mathematics, Economics, H3 Physics', '2021 – 2022'],
   ],
   skills: {
-    'Robotics': ['ROS 2', 'SPOT SDK', 'Path planning', 'Motion control', 'Fault diagnosis', 'SLAM Toolbox', 'Gazebo', 'RViz2'],
+    'Robotics': ['ROS 2', 'SPOT SDK', 'Behaviour trees', 'gRPC', 'Autonomous navigation', 'Path planning', 'Motion control', 'Fault diagnosis', 'SLAM Toolbox', 'Gazebo', 'RViz2'],
     'Mechanical & Design': ['SOLIDWORKS', 'Fusion 360', '3D printing', 'Rapid prototyping', 'Design engineering', 'Systems design', 'Systems engineering & integration', 'Test & evaluation', 'CAD', 'laser cutting'],
     'Electronics': ['Embedded systems (Raspberry Pi, RS485)', 'Basic KiCad PCB design', 'Li-ion battery packs', 'sensors & motors', 'Microcontroller & SBCs (Arduino, ESP32, Raspberry Pi)', 'soldering & chip rework'],
     'Software': ['Python', 'JavaScript (Apps Script)', 'Git', 'GitHub Actions', 'API integration', 'Discord bots', 'Data analysis', 'Docker', 'Linux', 'Responsive Web Design (freeCodeCamp Certified)'],
@@ -125,7 +125,7 @@ window.ENTRIES = [
       `The proudest moment of the project is seeing SPOT fully repaired for the first time, being able to move with no issues. Now, it is still in operation at NUS IDP Hub for demonstration purposes.`,
       { img: 'img/spot-team.jpg', cap: 'Nicholas, our Supervisor (left), Yizhang (middle) and I (right) with fully repaired SPOT', side: '', w: '36%' },
     ],
-    skills: ['Fault diagnosis', 'ROS 2', 'SPOT SDK', 'Basic KiCad PCB design', 'Li-ion battery packs', 'sensors & motors'],
+    skills: ['Fault diagnosis', 'ROS 2', 'SPOT SDK', 'Behaviour trees', 'gRPC', 'Basic KiCad PCB design', 'Li-ion battery packs', 'sensors & motors'],
   },
   {
     slug: 'me3243', kind: 'project', title: 'Path planning & motion control', year: '2026', org: 'ME3243 Robotic System Design',
@@ -146,7 +146,7 @@ window.ENTRIES = [
       { w: '75%', pair: [{ img: 'img/me3243-nodes.jpg', cap: 'ROS 2 node graph', fit: 'contain', ar: '16/9' }, { img: 'img/me3243-pipeline.jpg', cap: 'testing pipeline with the evaluator node, bash scripting and analysis & plotting scripting', fit: 'contain', ar: '16/9' }] },
       { w: '75%', pair: [{ img: 'img/me3243-fsm.jpg', cap: 'Behavior node state machine', fit: 'contain', ar: '16/9' }, { img: 'img/me3243-runs.jpg', cap: 'baseline vs fully improved runs', fit: 'contain', ar: '16/9' }] },
     ],
-    skills: ['ROS 2', 'Path planning', 'Motion control', 'Python', 'Data analysis'],
+    skills: ['ROS 2', 'Autonomous navigation', 'Path planning', 'Motion control', 'Python', 'Data analysis'],
   },
   {
     slug: 'amr', kind: 'project', title: 'Autonomous Mobile Robot (AMR) for modern warehouse intralogistics', year: '2026', org: 'CDE2310 Fundamentals of System Design',
